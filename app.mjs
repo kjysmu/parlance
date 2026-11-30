@@ -1,10 +1,10 @@
-import { byId, formats, isTranslation, levels, modes, normalize, questions, skillKorean, topics, wordFormats } from "./catalog.mjs?v=3";
-import { inContext, questionFor } from "./exercises.mjs?v=3";
+import { byId, formats, isTranslation, levels, modes, normalize, questions, skillKorean, topics, wordFormats } from "./catalog.mjs?v=3.1";
+import { inContext, questionFor } from "./exercises.mjs?v=3.1";
 import {
   advance, checkAnswer, currentStreak, dailyExpression, dailyTheme, dateKey, findAttempt,
   attempts, drillLengths, getAttempt, getSaved, history, isSaved, newAttempt, practicePool, preferences,
   score, selectAnswer, setPreference, storageAvailable, toggleSaved, typeAnswer
-} from "./study.mjs?v=3";
+} from "./study.mjs?v=3.1";
 import { icon } from "./icons.mjs";
 
 const main = document.querySelector("#main");

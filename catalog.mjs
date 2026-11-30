@@ -1,8 +1,8 @@
 import { questions as scenarios, modes } from "./lessons.mjs";
-import everyday from "./content-everyday.mjs";
-import outside from "./content-outside.mjs";
-import people from "./content-people.mjs";
-import scenarioKorean from "./legacy-ko.mjs";
+import everyday from "./content-everyday.mjs?v=3.1";
+import outside from "./content-outside.mjs?v=3.1";
+import people from "./content-people.mjs?v=3.1";
+import scenarioKorean from "./legacy-ko.mjs?v=3.1";
 
 export { modes };
 export const levels = {

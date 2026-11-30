@@ -1,5 +1,5 @@
-import { byId, formats, groupKey, groups, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=3";
-import { dailyItems, directionAt, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=3";
+import { byId, formats, groupKey, groups, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=3.1";
+import { dailyItems, directionAt, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=3.1";
 
 const prefix = "parlance.v1.";
 const dayMs = 86400000;
