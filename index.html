@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f6">
+    <meta name="description" content="Learn everyday English with a fresh daily mix, level-based quizzes, and optional Korean translations for words, expressions, and conversations.">
+    <title>Parlance · Practice studio</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+    <link rel="preload" href="./assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles.css?v=2">
+    <script type="module" src="./app.mjs?v=2"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="masthead">
+      <div class="mast-inner wrap">
+        <a class="brand" href="#practice" aria-label="Parlance home"><img src="./assets/mark.svg" width="37" height="37" alt=""><span>Parlance</span></a>
+        <nav id="nav" aria-label="Main navigation"></nav>
+        <div class="header-actions">
+          <button class="language-toggle" id="korean-toggle" type="button" data-act="korean" aria-pressed="false" aria-label="한국어 번역 보기"><span lang="ko">한국어</span><span class="switch-track" aria-hidden="true"></span></button>
+          <a class="streak" id="streak" href="#progress" aria-label="View your practice streak"></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1"></main>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <noscript><p class="wrap">Enable JavaScript to take a quiz and save your progress.</p></noscript>
+  </body>
+</html>
