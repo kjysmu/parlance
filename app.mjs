@@ -1,10 +1,10 @@
-import { byId, formats, levels, modes, normalize, questions, skillKorean, topics } from "./catalog.mjs";
-import { inContext, questionFor } from "./exercises.mjs";
+import { byId, formats, isTranslation, levels, modes, normalize, questions, skillKorean, topics, wordFormats } from "./catalog.mjs?v=3";
+import { inContext, questionFor } from "./exercises.mjs?v=3";
 import {
   advance, checkAnswer, currentStreak, dailyExpression, dailyTheme, dateKey, findAttempt,
   attempts, drillLengths, getAttempt, getSaved, history, isSaved, newAttempt, practicePool, preferences,
   score, selectAnswer, setPreference, storageAvailable, toggleSaved, typeAnswer
-} from "./study.mjs?v=2";
+} from "./study.mjs?v=3";
 import { icon } from "./icons.mjs";
 
 const main = document.querySelector("#main");
@@ -35,6 +35,9 @@ function choices(table, selected, allLabel) {
 }
 function picker(id, label, body, setting = "") {
   return `<label class="picker" for="${id}"><span>${label}</span><span class="select-wrap"><select id="${id}" ${setting ? `data-pref="${setting}"` : ""}>${body}</select>${icon("chevron",15)}</span></label>`;
+}
+function wordFormatPicker(id, label) {
+  return `<label class="daily-level word-format"><span class="sr">${label}</span><select id="${id}" data-pref="wordFormat">${choices(wordFormats,prefs.wordFormat)}</select>${icon("chevron",13)}</label>`;
 }
 function libraryKey() { return JSON.stringify([library.tab,normalize(library.search),library.mode,library.level,library.topic]); }
 
@@ -102,15 +105,16 @@ function practicePage() {
   }).join("");
   const lengths = Object.fromEntries(drillLengths.map(n => [n,[String(n) + " questions",n + "문항"]]));
   const mixed = findAttempt("mix");
+  const setLabel = Object.hasOwn(wordFormats,prefs.format) ? "word quiz" : "practice set";
   const drafts = attempts().filter(a => !a.finished).sort((a,b)=>b.started-a.started);
   return `${pageHeading("Practice studio","Everyday English in " + Object.keys(topics).length + " topics, from first words to fine distinctions.",date)}
     <section class="daily-card" aria-labelledby="daily-title">
       <div class="daily-art"><img src="./assets/cafe-conversation.jpg" alt="Two friends talking over coffee under a striped café awning" width="1350" height="900" fetchpriority="high"></div>
       <div class="daily-copy">
-        <div class="daily-tags"><span class="daily-label">${icon("sun",17)} Daily mix</span><label class="daily-level"><span class="sr">Daily mix level</span><select id="daily-level" data-pref="dailyLevel">${choices(levels,prefs.dailyLevel)}</select>${icon("chevron",13)}</label></div>
+        <div class="daily-tags"><span class="daily-label">${icon("sun",17)} Daily mix</span><label class="daily-level"><span class="sr">Daily mix level</span><select id="daily-level" data-pref="dailyLevel">${choices(levels,prefs.dailyLevel)}</select>${icon("chevron",13)}</label>${wordFormatPicker("daily-format","Daily quiz direction")}</div>
         <h2 id="daily-title">${styledTitle(theme.title)}</h2><p>${esc(dailyNotes[theme.topic])}</p>
         <div class="daily-actions"><button class="button primary" type="button" data-act="start" data-kind="daily">${icon(daily?.finished ? "book" : "play",15)}${dailyCta}</button>${meta(5,4)}</div>
-        <span class="daily-reset">New questions at midnight in Korea</span>
+        <span class="daily-reset">New words at midnight in Korea</span>
       </div></section>
     <section class="skill-section" aria-labelledby="skills-title"><h2 class="section-title" id="skills-title">Build a practice set</h2>
       <div class="builder"><div class="builder-fields">
@@ -119,7 +123,7 @@ function practicePage() {
         ${picker("practice-format","Question style",choices(formats,prefs.format),"format")}
         ${picker("practice-length","Set length",choices(lengths,String(prefs.length)),"length")}
       </div><div class="builder-footer"><span>${number.format(practicePool("mix").length)} entries match your settings</span>
-        <button type="button" class="button primary small" data-act="start" data-kind="mix">${icon("play",13)}${mixed ? "Resume mixed set" : "Start mixed set"} · ${mixed?.deck.length || size("mix")}</button></div></div>
+        <button type="button" class="button primary small" data-act="start" data-kind="mix">${icon("play",13)}${mixed ? "Resume" : "Start"} ${setLabel} · ${mixed?.deck.length || size("mix")}</button></div></div>
       <h3 class="skills-subtitle">Focus on one skill</h3><div class="skill-grid">${cards}</div></section>
     ${drafts.length ? `<details class="draft-list"><summary>Paused practice (${drafts.length}) ${icon("chevron",16)}</summary>${drafts.map(a => `<a href="#study/${esc(a.id)}"><span>${esc(a.title)} · ${esc(levels[a.level]?.[0] || "Practice")}</span><small>${a.answers.length} / ${a.deck.length} answered</small></a>`).join("")}</details>` : ""}
     <section class="spotlight" aria-labelledby="expression-title">
@@ -148,10 +152,11 @@ function phrasebookPage() {
 const searchIndex = new Map(questions.map(q => {
   const term = normalize(q.term);
   const headword = term.replace(/^(?:a|an|the) /,"");
-  const definition = normalize([q.meaning,q.ko.meaning].join(" "));
+  const termKo = normalize(q.ko.term);
+  const definition = normalize([q.meaning,q.ko.meaning,termKo].join(" "));
   const text = normalize([term,definition,q.example,q.ko.example,q.samples?.[1]?.example,
     q.samples?.[1]?.translation,q.usage,q.ko.usage,...topics[q.topic].slice(0,2)].join(" "));
-  return [q.id,{term,headword,definition,text}];
+  return [q.id,{term,headword,termKo,definition,text}];
 }));
 const alphabetical = new Intl.Collator("en");
 const sortedEntries = [...questions].sort((a,b) => alphabetical.compare(searchIndex.get(a.id).headword,searchIndex.get(b.id).headword));
@@ -163,9 +168,9 @@ function libraryMatches() {
     (!query || searchIndex.get(q.id).text.includes(query)));
   if (!query) return matches;
   function rank(q) {
-    const {term,headword,definition} = searchIndex.get(q.id);
-    if (term === query || headword === query) return 0;
-    if (term.startsWith(query) || headword.startsWith(query)) return 1;
+    const {term,headword,termKo,definition} = searchIndex.get(q.id);
+    if (term === query || headword === query || termKo === query) return 0;
+    if (term.startsWith(query) || headword.startsWith(query) || termKo.startsWith(query)) return 1;
     if (term.includes(query) || definition.includes(query)) return 2;
     return 3;
   }
@@ -183,11 +188,11 @@ function libraryContent() {
   }
   const visible = matches.slice(0,library.limit);
   const draft = findAttempt("collection",libraryKey());
-  target.innerHTML = `<div class="library-bar"><p class="library-count" role="status">${number.format(matches.length)} ${matches.length === 1 ? "entry" : "entries"}</p><button type="button" class="button subtle small" data-act="start" data-kind="collection">${icon("play",12)}${draft ? "Resume this quiz" : "Quiz these entries"} · ${draft?.deck.length || Math.min(matches.length,prefs.length)}</button></div>
+  target.innerHTML = `<div class="library-bar"><p class="library-count" role="status">${number.format(matches.length)} ${matches.length === 1 ? "entry" : "entries"}</p><div class="library-quiz-actions">${wordFormatPicker("library-format","Phrasebook quiz direction")}<button type="button" class="button subtle small" data-act="start" data-kind="collection">${icon("play",12)}${draft ? "Resume this quiz" : "Quiz these entries"} · ${draft?.deck.length || Math.min(matches.length,prefs.length)}</button></div></div>
     <div class="phrase-grid">${visible.map(q => `<article class="phrase-card ${q.mode}">
       <div class="phrase-top"><span class="type-label"><span></span>${modes[q.mode].title}</span>${saveControl(q,true)}</div>
-      <h2>${esc(q.term)}</h2><div class="entry-meta">${esc(levels[q.level][0])} <i>·</i> ${esc(topics[q.topic][0])}</div>
-      <p>${esc(q.meaning)}${korean(q.ko.meaning)}</p><div class="phrase-example"><p class="example">“${esc(q.example)}”${korean(q.ko.example)}</p>${listenControl(q)}</div>
+      <h2>${esc(q.term)}${korean(q.ko.term)}</h2><div class="entry-meta">${esc(levels[q.level][0])} <i>·</i> ${esc(topics[q.topic][0])}</div>
+      <p>${esc(q.meaning)}${q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p><div class="phrase-example"><p class="example">“${esc(q.example)}”${korean(q.ko.example)}</p>${listenControl(q)}</div>
       ${q.samples?.[1] ? `<details class="usage-details"><summary>Another example${q.usage ? " & usage note" : ""}</summary><div class="phrase-example"><p class="example">“${esc(q.samples[1].example)}”${korean(q.samples[1].translation)}</p>${listenControl(q,1)}</div>${q.usage ? `<p class="usage-note">${esc(q.usage)}${korean(q.ko.usage)}</p>` : ""}</details>` : ""}
     </article>`).join("")}</div>${matches.length > visible.length ? `<div class="more"><button class="button subtle" type="button" data-act="more">Show more entries</button></div>` : ""}`;
 }
@@ -239,6 +244,7 @@ function markedLine(q) {
   return `${esc(q.before)}<mark>${esc(q.surface)}</mark>${esc(q.after)}`;
 }
 function sceneText(q,item) {
+  if (Object.hasOwn(wordFormats,item.form)) return `<p class="quiz-term" lang="${item.form === "ko-en" ? "ko" : "en"}">${esc(q.scene)}</p>`;
   if (item.form === "contrast") {
     const other = inContext(byId[item.peers[0]],item.peerSamples?.[0]);
     return [q,other].map((entry,i) => `<p class="scene-line"><span class="line-no">${i+1}</span><span>${markedLine(entry)}${korean(entry.ko.example)}</span></p>`).join("");
@@ -248,15 +254,18 @@ function sceneText(q,item) {
   return `<p>${text}${korean(q.ko.scene)}</p>`;
 }
 function reasoning(q,item,answer) {
-  let html = `<p>${esc(q.note)}${korean(q.ko.note)}</p>`;
+  let html = item.form === "definition" && !q.usage ? "" : `<p>${esc(q.note)}${korean(q.ko.note)}</p>`;
   if (item.form === "contrast" && q.usage) html += `<p class="comparison">${esc(q.usage)}${korean(q.ko.usage)}</p>`;
-  if (answer > 0 && ["meaning","gap","use"].includes(item.form)) {
+  if (answer > 0 && (Object.hasOwn(wordFormats,item.form) || ["meaning","gap","use"].includes(item.form))) {
     const other = byId[item.peers[answer-1]];
     html += `<p class="comparison"><strong>${esc(other.term)}</strong> · ${esc(other.meaning)}${korean(other.ko.meaning)}</p>`;
   }
   return html;
 }
 function modelAnswer(q) {
+  if (isTranslation(q.form)) {
+    return `<p class="answer-detail"><span>Matching pair</span><strong lang="en">${esc(q.term)}</strong><strong lang="ko">${esc(q.ko.term)}</strong></p>`;
+  }
   return `<p class="answer-detail"><span>${q.form === "recall" ? "Target wording" : "Best answer"}</span><strong>${esc(q.options[0])}</strong>${korean(q.ko.options[0])}</p>`;
 }
 function exampleTools(q,item) {
@@ -275,7 +284,7 @@ function quizPage(a) {
     const right = answered && choice === 0;
     const wrong = answered && choice === selection && !right;
     return `<label class="option ${right ? "right" : wrong ? "wrong" : ""}"><input type="radio" name="choice" value="${choice}" ${selection === choice ? "checked" : ""} ${answered ? "disabled" : ""}>
-      <span class="option-letter">${letters[displayIndex]}</span><span class="option-text">${esc(q.options[choice])}${korean(q.ko.options[choice])}</span>
+      <span class="option-letter">${letters[displayIndex]}</span><span class="option-text" lang="${q.form === "en-ko" ? "ko" : "en"}">${esc(q.options[choice])}${korean(q.ko.options[choice])}</span>
       ${right || wrong ? `<span class="option-result">${icon(right ? "check" : "cross",17)}<span class="sr">${right ? "Correct answer" : "Your answer, incorrect"}</span></span>` : ""}</label>`;
   }).join("");
   const targetWords = typed ? q.surface.trim().split(/\s+/) : [];
@@ -284,14 +293,14 @@ function quizPage(a) {
     ${answered ? "" : `<details class="word-hint"><summary>Show word pattern</summary><p>${esc(wordPattern)}</p></details>`}` : "";
   const feedback = answered ? `<div class="feedback ${correct ? "positive" : "negative"}" tabindex="-1" id="feedback">
     <h3>${icon(correct ? "check" : "book",19)}${correct ? "That’s right." : typed ? "Compare your wording" : "A closer look"}</h3>
-    ${!correct || typed ? modelAnswer(q) : ""}${reasoning(q,current,selection)}
+    ${!correct || typed || Object.hasOwn(wordFormats,q.form) ? modelAnswer(q) : ""}${reasoning(q,current,selection)}
     <div class="feedback-example">${exampleTools(q,current)}</div></div>` : "";
   return `<div class="study-shell" data-session="${esc(a.id)}" data-index="${a.index}">
     <div class="study-top"><span class="eyebrow">${icon(a.kind === "daily" ? "sun" : "book",17)}${kindLabel(a.kind)}</span><a class="pause-link" href="${pauseTarget}">${icon("pause",15)}Pause session</a></div>
     <h1 class="study-title">${esc(a.title)}</h1><p class="study-meta">${esc(levels[q.level][0])} · ${esc(topics[q.topic][0])}</p>
     <div class="question-position"><span>Question <b>${a.index + 1}</b> of ${a.deck.length}</span><span class="type-label ${q.mode}"><span></span>${modes[q.mode].title}</span></div>
     <div class="segments" aria-hidden="true">${a.deck.map((_,i) => `<i class="${i < a.index || (i === a.index && answered) ? "done" : i === a.index ? "current" : ""}"></i>`).join("")}</div>
-    <section class="question-panel"><div class="situation"><span class="eyebrow">${q.form ? formats[q.form][0] : "The situation"}</span>${sceneText(q,current)}
+    <section class="question-panel"><div class="situation"><span class="eyebrow">${Object.hasOwn(wordFormats,q.form) ? (q.form === "ko-en" ? "한국어" : "English") : formats[q.form]?.[0] || "The situation"}</span>${sceneText(q,current)}
       ${q.hint ? `<div class="meaning-cue"><strong>Meaning</strong> ${esc(q.hint)}${korean(q.ko.hint)}</div>` : ""}</div>
       <fieldset class="answer-set"><legend>${esc(q.ask)}${korean(q.ko.ask)}</legend>${typed ? written : `<div class="options">${options}</div>`}</fieldset>
       ${feedback}<div class="quiz-actions">${typed && !answered ? `<button type="button" class="text-button" data-act="skip">Show target answer</button>` : `<span class="keyboard-note">${answered ? "" : "Use A–D to choose an answer."}</span>`}

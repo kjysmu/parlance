@@ -1,4 +1,4 @@
-import { byId, formats, groupKey, groups, levels, modes, normalize, topics } from "./catalog.mjs";
+import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=3";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -20,26 +20,42 @@ function seeded(text) {
   };
 }
 
-const formIds = Object.keys(formats).filter(f => f !== "mixed");
-export function makeItem(entry, format = "mixed", random = Math.random, sampleIndex) {
+export function directionAt(format, index) {
+  return format === "both" ? (index % 2 === 0 ? "en-ko" : "ko-en") : format;
+}
+const koreanKey = term => normalize(term).replace(/[\s.,!?…]/g,"");
+export function makeItem(entry, format = "definition", random = Math.random, sampleIndex) {
   const order = shuffle([0,1,2,3],random);
-  if (!entry.surface) return {id:entry.id,order};
+  if (!entry.surface && !Object.hasOwn(wordFormats,format)) return {id:entry.id,order};
   const peers = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.id !== entry.id);
-  const form = format === "mixed" ? formIds[Math.floor(random()*formIds.length)] : format;
-  const distractors = shuffle(peers,random).slice(0,3);
-  return {id:entry.id, form, sample:sampleIndex ?? Math.floor(random()*entry.samples.length),
+  let form = format;
+  if (form === "mixed") form = questionForms[Math.floor(random()*questionForms.length)];
+  if (form === "both") form = directionAt(form,Math.floor(random()*2));
+  let candidates = shuffle(peers,random);
+  if (isTranslation(form)) {
+    const seen = new Set([koreanKey(entry.ko.term)]);
+    candidates = candidates.filter(peer => {
+      const key = koreanKey(peer.ko.term);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+  const distractors = candidates.slice(0,3);
+  return {id:entry.id, form, sample:sampleIndex ?? Math.floor(random()*(entry.samples?.length || 1)),
     peers:distractors.map(q => q.id), peerSamples:distractors.map(q => Math.floor(random()*q.samples.length)),order};
 }
 
 // A level has a fixed tour of its topics. Each topic interleaves three skills,
-// so every core item gets a turn before a new pass changes its exercise format.
+// so every core item gets a turn before a new pass changes the feedback example.
 const topicIds = Object.keys(topics);
 const epoch = Date.UTC(2026,11,1) / 86400000;
 const modulo = (n,m) => ((n % m) + m) % m;
 const dayOffset = key => Date.parse(key + "T00:00:00Z") / 86400000 - epoch;
 export function topicOfDay(key) { return topicIds[modulo(dayOffset(key),topicIds.length)]; }
-export function dailyItems(key, level = "advanced") {
+export function dailyItems(key, level = "advanced", format = "definition") {
   if (!Object.hasOwn(levels,level)) level = "advanced";
+  if (!Object.hasOwn(wordFormats,format)) format = "definition";
   const topic = topicOfDay(key);
   const visit = Math.floor(dayOffset(key) / topicIds.length);
   const skillLines = Object.keys(modes).map(mode => {
@@ -52,14 +68,13 @@ export function dailyItems(key, level = "advanced") {
     for (const line of skillLines) if (line[i]) queue.push(line[i]);
   }
   const generation = seeded("daily-v1/" + key + "/" + level);
-  const steps = shuffle(formIds,seeded("forms-v1/" + topic + "/" + level));
-  return shuffle(Array.from({length:5}, (_,i) => {
+  const slots = shuffle(Array.from({length:5}, (_,i) => {
     const position = visit * 5 + i;
     const lap = Math.floor(position / queue.length);
     const entry = queue[modulo(position,queue.length)];
-    const form = steps[modulo(position + lap,steps.length)];
-    return makeItem(entry,form,generation,modulo(lap + i,entry.samples.length));
+    return {entry,sample:modulo(lap + i,entry.samples.length)};
   }),generation);
+  return slots.map(({entry,sample},i) => makeItem(entry,directionAt(format,i + dayOffset(key)),generation,sample));
 }
 
 export function inContext(entry, index = 0) {
@@ -74,7 +89,21 @@ export function questionFor(item) {
   const ko = {...q.ko};
   let scene, ask, options, hint;
   let note = q.usage || q.meaning;
-  if (item.form === "meaning") {
+  if (Object.hasOwn(wordFormats,item.form)) {
+    const fromKorean = item.form === "ko-en";
+    const toKorean = item.form === "en-ko";
+    const prompts = {
+      definition:["What does this mean?","어떤 뜻인가요?"],
+      "en-ko":["Choose the matching Korean word or expression.","뜻이 같은 한국어 단어나 표현을 고르세요."],
+      "ko-en":["Choose the matching English word or expression.","뜻이 같은 영어 단어나 표현을 고르세요."]
+    };
+    [ask,ko.ask] = prompts[item.form];
+    scene = fromKorean ? q.ko.term : q.term;
+    options = group.map(e => fromKorean ? e.term : toKorean ? e.ko.term : e.meaning);
+    ko.scene = "";
+    ko.options = item.form === "definition" ? group.map(e => e.ko.meaning) : [];
+    ko.note = q.ko.usage || q.ko.meaning;
+  } else if (item.form === "meaning") {
     scene = q.example; ko.scene = q.ko.example;
     ask = `What does “${q.surface}” communicate here?`;
     ko.ask = `이 문장에서 “${q.surface}”는 어떤 뜻이나 의도를 전하나요?`;

@@ -176,6 +176,8 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
 .situation { background: #f1eddf; padding: 24px 29px 22px; border-bottom: 1px solid #e2ddcf; }
 .situation .eyebrow { color: #73563a; }
 .situation p { margin-top: 7px; max-width: 65ch; font: 400 1.6rem/1.3 var(--serif); letter-spacing: -.008em; }
+.situation .quiz-term { max-width: 30ch; font-size: clamp(2.15rem, 5vw, 3.1rem); line-height: 1.1; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.situation .quiz-term[lang="ko"] { font: 500 clamp(1.6rem, 4.4vw, 2.4rem)/1.35 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break: keep-all; }
 .answer-set { border: 0; margin: 23px 29px 0; padding: 0; min-width: 0; }
 .answer-set legend { padding: 0; font: 600 1.07rem/1.45 var(--sans); }
 .options { margin-top: 16px; display: grid; gap: 9px; }
@@ -253,7 +255,9 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
 .library-tools { align-items: end; }
 .library-tools .search-field { max-width: none; min-width: 0; }
 .library-filters { display: grid; grid-template-columns: minmax(115px,1fr) minmax(150px,1.25fr) minmax(95px,.85fr); gap: 9px; max-width: 63%; }
-.library-bar { margin: 13px 0; }
+.library-bar { flex-wrap: wrap; margin: 13px 0; }
+.library-quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.library-quiz-actions .word-format select { background: var(--paper); border-color: var(--line); color: var(--forest); }
 .library-count { margin: 0; }
 .entry-meta { font-size: .83rem; margin: -1px 0 9px; }
 .entry-meta i { font-style: normal; margin: 0 3px; }

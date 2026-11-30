@@ -1,5 +1,5 @@
-import { byId, formats, groupKey, groups, levels, modes, questions, topics } from "./catalog.mjs";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs";
+import { byId, formats, groupKey, groups, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=3";
+import { dailyItems, directionAt, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=3";
 
 const prefix = "parlance.v1.";
 const dayMs = 86400000;
@@ -62,20 +62,25 @@ export function dateKey(date = new Date()) {
 export const dayNumber = key => Date.parse(key + "T00:00:00Z") / dayMs;
 export const drillLengths = [6, 12, 24];
 
-const defaultPrefs = {level:"advanced", dailyLevel:"advanced", topic:"all", length:6, format:"mixed", korean:false};
+const quizEdition = 3;
+const defaultPrefs = {level:"advanced", dailyLevel:"advanced", topic:"all", length:6, format:"definition", wordFormat:"definition", korean:false};
 export function preferences() {
   const value = {...defaultPrefs, ...read("preferences")};
   if (!Object.hasOwn(levels,value.level)) value.level = defaultPrefs.level;
   if (!Object.hasOwn(levels,value.dailyLevel)) value.dailyLevel = defaultPrefs.dailyLevel;
   if (!Object.hasOwn(topics,value.topic)) value.topic = "all";
   if (!drillLengths.includes(value.length)) value.length = defaultPrefs.length;
-  if (!Object.hasOwn(formats,value.format)) value.format = "mixed";
+  if (value.edition !== quizEdition || !Object.hasOwn(formats,value.format)) value.format = defaultPrefs.format;
+  if (!Object.hasOwn(wordFormats,value.wordFormat)) value.wordFormat = defaultPrefs.wordFormat;
   value.korean = value.korean === true;
   return value;
 }
 export function setPreference(key,value) {
   if (!Object.hasOwn(defaultPrefs,key)) return;
-  write("preferences",{...preferences(),[key]:value});
+  const next = {...preferences(),[key]:value,edition:quizEdition};
+  if (key === "wordFormat") next.format = value;
+  if (key === "format" && Object.hasOwn(wordFormats,value)) next.wordFormat = value;
+  write("preferences",next);
 }
 
 export function dailyTheme(key = dateKey()) {
@@ -89,7 +94,7 @@ export function dailyExpression(key = dateKey(), level = preferences().dailyLeve
 }
 export function practicePool(kind, settings = preferences()) {
   return questions.filter(q => q.level === settings.level && (settings.topic === "all" || q.topic === settings.topic) &&
-    (kind === "mix" || q.mode === kind) && (settings.format === "mixed" || q.surface));
+    (kind === "mix" || q.mode === kind) && (Object.hasOwn(wordFormats,settings.format) || settings.format === "mixed" || q.surface));
 }
 function drillScope(prefs) { return [prefs.level,prefs.topic,prefs.length,prefs.format].join("/"); }
 
@@ -98,7 +103,7 @@ export function getAttempt(id) {
   if (!record || record.id !== id || !Array.isArray(record.deck) || !record.deck.length ||
       !Array.isArray(record.answers) || !Number.isInteger(record.index) || record.index < 0 ||
       record.index >= record.deck.length || !record.deck.every(q => byId[q.id] && Array.isArray(q.order) && q.order.length === 4 &&
-        (!q.form || (Object.hasOwn(formats,q.form) && q.form !== "mixed" && Array.isArray(q.peers) && q.peers.length === 3 && q.peers.every(id => byId[id]))))) return null;
+        (!q.form || (questionForms.includes(q.form) && Array.isArray(q.peers) && q.peers.length === 3 && q.peers.every(id => byId[id]))))) return null;
   return record;
 }
 
@@ -114,11 +119,13 @@ export function history() { return attempts().filter(a => a.finished).sort((a, b
 export function findAttempt(kind, sourceId, prefs = preferences()) {
   const candidates = attempts().filter(a => {
     if (a.kind !== kind) return false;
-    if (kind === "daily") return a.day === dateKey() && a.edition === 2 && a.level === prefs.dailyLevel;
+    if (kind === "review") return !a.finished && a.sourceId === sourceId;
+    if (a.edition !== quizEdition) return false;
+    if (kind === "daily") return a.day === dateKey() && a.level === prefs.dailyLevel && a.wordFormat === prefs.wordFormat;
     if (a.finished) return false;
-    if (kind === "review" || kind === "collection") return a.sourceId === sourceId;
-    if (kind === "saved") return true;
-    return (a.scope || drillScope(defaultPrefs)) === drillScope(prefs);
+    if (kind === "collection") return a.sourceId === sourceId && a.wordFormat === prefs.wordFormat;
+    if (kind === "saved") return a.wordFormat === prefs.wordFormat;
+    return a.scope === drillScope(prefs);
   });
   return candidates.sort((a,b) => timestamp(b) - timestamp(a))[0];
 }
@@ -132,9 +139,12 @@ function balancedDeck(pool, prefs) {
     });
   }
   const sorted = shuffle(pool).sort((a,b) => (counts.get(a.id) || 0) - (counts.get(b.id) || 0));
-  const styles = shuffle(Object.keys(formats).filter(key => key !== "mixed"));
+  const styles = shuffle(questionForms);
   let fresh = 0;
-  return sorted.slice(0,prefs.length).map(q => makeItem(q, prefs.format === "mixed" && q.surface ? styles[fresh++ % styles.length] : prefs.format));
+  return sorted.slice(0,prefs.length).map((q,i) => {
+    const form = prefs.format === "mixed" && q.surface ? styles[fresh++ % styles.length] : directionAt(prefs.format,i);
+    return makeItem(q,form);
+  });
 }
 
 export function newAttempt(kind, sourceId, collection) {
@@ -145,10 +155,10 @@ export function newAttempt(kind, sourceId, collection) {
   let id;
   if (kind === "daily") {
     level = prefs.dailyLevel;
-    id = ["daily2",day,level].join("-");
+    id = ["daily" + quizEdition,day,level,prefs.wordFormat].join("-");
     const existing = getAttempt(id);
     if (existing) return existing;
-    deck = dailyItems(day,level);
+    deck = dailyItems(day,level,prefs.wordFormat);
     title = dailyTheme(day).title;
   } else if (kind === "review") {
     const original = getAttempt(sourceId);
@@ -158,18 +168,18 @@ export function newAttempt(kind, sourceId, collection) {
     level = original.level;
   } else if (kind === "saved" || kind === "collection") {
     const pool = kind === "saved" ? getSaved() : collection || [];
-    deck = balancedDeck(pool,{...prefs,format:"mixed"});
+    deck = balancedDeck(pool,{...prefs,format:prefs.wordFormat});
     title = kind === "saved" ? "Saved phrases" : "Phrasebook practice";
     const bands = new Set(deck.map(item => byId[item.id].level));
     level = bands.size === 1 ? [...bands][0] : undefined;
   } else if (kind === "mix" || Object.hasOwn(modes,kind)) {
     deck = balancedDeck(practicePool(kind,prefs),prefs);
-    title = kind === "mix" ? (topics[prefs.topic]?.[0] || "Mixed practice") : modes[kind].title;
+    title = kind === "mix" ? (topics[prefs.topic]?.[0] || (Object.hasOwn(wordFormats,prefs.format) ? "Word practice" : "Mixed practice")) : modes[kind].title;
   } else return null;
   if (!deck.length) return null;
   id ??= globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
-  const record = {id,kind,title,level,day,started:Date.now(),deck,answers:[],index:0,selected:null,finished:null,edition:2,
-    scope:drillScope(prefs),written:{},draft:""};
+  const record = {id,kind,title,level,day,started:Date.now(),deck,answers:[],index:0,selected:null,finished:null,edition:quizEdition,
+    scope:drillScope(prefs),wordFormat:prefs.wordFormat,written:{},draft:""};
   if (sourceId) record.sourceId = sourceId;
   write("attempt." + id,record);
   return record;

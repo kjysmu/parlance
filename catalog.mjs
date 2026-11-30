@@ -29,11 +29,20 @@ export const topics = {
   plans: ["Invitations & plans", "초대와 약속", "Making plans"],
   wellbeing: ["Wellbeing & exercise", "컨디션과 운동", "Finding a routine"]
 };
+export const wordFormats = {
+  definition: ["English definitions", "영어 뜻 고르기"],
+  "en-ko": ["English → 한국어"],
+  "ko-en": ["한국어 → English"],
+  both: ["Both directions", "양방향 번역"]
+};
 export const formats = {
+  ...wordFormats,
   mixed: ["Mixed formats", "여러 유형"], meaning: ["Meaning in context", "문맥 속 뜻"],
   gap: ["Fill the gap", "빈칸 채우기"], use: ["Choose the right line", "알맞은 문장"],
   contrast: ["Compare two lines", "두 문장 비교"], recall: ["Type from memory", "직접 입력"]
 };
+export const questionForms = Object.keys(formats).filter(id => id !== "mixed" && id !== "both");
+export const isTranslation = form => form === "en-ko" || form === "ko-en";
 export const skillKorean = {vocabulary:"어휘", expressions:"표현", conversation:"회화"};
 const skillCodes = { v:"vocabulary", e:"expressions", c:"conversation" };
 export const normalize = value => String(value).normalize("NFKC").toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g," ").trim();
@@ -43,6 +52,17 @@ function sample(marked, translation, term) {
   if (!match || !translation) throw Error("Incomplete example: " + term);
   const [,before,surface,after] = match;
   return {before,surface,after,example:before + surface + after,translation};
+}
+function entryData(line) {
+  const fields = line.split("|").map(s => s.trim());
+  if (fields.length === 5) {
+    const [term,termKo,meaning,marked,translation] = fields;
+    return {term,termKo,meaning,gloss:termKo,samples:[sample(marked,translation,term)]};
+  }
+  if (fields.length !== 8 && fields.length !== 10) throw Error("Incomplete entry: " + fields[0]);
+  const termKo = fields.pop();
+  const [term,meaning,gloss,first,firstKo,second,secondKo,usage,usageKo] = fields;
+  return {term,termKo,meaning,gloss,samples:[sample(first,firstKo,term),sample(second,secondKo,term)],usage,usageKo};
 }
 function parsePack(source) {
   let topic, level, short;
@@ -55,21 +75,19 @@ function parsePack(source) {
       if (!topics[topic] || !levels[level] || !skillCodes[short]) throw Error("Unknown content category: " + line);
       continue;
     }
-    const [term, meaning, gloss, marked, translation, other, otherKo, usage, usageKo] = line.split("|").map(s => s.trim());
-    if (!term || !gloss || !meaning) throw Error("Incomplete language entry: " + term);
-    const samples = [sample(marked,translation,term)];
-    if (other) samples.push(sample(other,otherKo,term));
+    const {term,termKo,meaning,gloss,samples,usage,usageKo} = entryData(line);
+    if (!term || !termKo || !gloss || !meaning) throw Error("Incomplete language entry: " + term);
     const slug = normalize(term).replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     const id = ["lex",topic,level,short,slug].join("-");
     entries.push({id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,
-      ko:{meaning:gloss,example:translation,usage:usageKo}});
+      ko:{term:termKo,meaning:gloss,example:samples[0].translation,usage:usageKo}});
   }
   return entries;
 }
 
 const translated = new Map(scenarioKorean.trim().split("\n").map(line => {
-  const [id, meaning, example, scene, ask, alternatives, note] = line.split("|");
-  return [id, {meaning, example, scene, ask, options:alternatives.split("~"), note}];
+  const [id, meaning, example, scene, ask, alternatives, note, term] = line.split("|");
+  return [id, {term, meaning, example, scene, ask, options:alternatives.split("~"), note}];
 }));
 const scenarioTopics = {room:"friends",plans:"plans",repair:"family",favor:"neighborhood",catchup:"friends",compromise:"plans"};
 const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncommittal faint-praise go-that-far hesitation leeway hold-you-to-it " +
