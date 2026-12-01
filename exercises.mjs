@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=7";
+import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=8";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];

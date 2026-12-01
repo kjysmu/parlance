@@ -1,59 +1,24 @@
-import { byId, formats, frequencies, groupKey, groups, latestIds, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=7";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=7";
+import { byId, formats, frequencies, groupKey, groups, latestIds, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=8";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=8";
 
-const prefix = "parlance.v1.";
+import { createProfileStore } from "./profile-store.mjs?v=8";
+import { buildExam, examFocus, examResult } from "./journey.mjs?v=8";
+
 const dayMs = 86400000;
-const memory = new Map();
-let cachedAttempts;
-let cachedMistakes;
-let cachedRatings;
-let cardDays = new Map();
-let lastGradeTime = 0;
-const deckCache = new Map();
 let storage;
-try {
-  storage = globalThis.localStorage;
-} catch { /* Practice still works for this visit when storage is restricted. */ }
+try { storage = globalThis.localStorage; } catch { /* Keep practice available for this visit. */ }
+export const profile = createProfileStore(storage);
+const read = profile.read, keys = profile.keys;
+export const storageAvailable = profile.available;
+let cachedAttempts, cachedMistakes, cachedRatings;
+let cardDays = new Map(), lastGradeTime = 0;
+const deckCache = new Map();
 
-function write(key, value) {
-  if (key.startsWith("attempt.")) {
-    cachedAttempts = undefined;
-    cachedMistakes = undefined;
-  }
+function write(key,value,volatile = false) {
+  if (key.startsWith("attempt.")) cachedAttempts = cachedMistakes = undefined;
   if (key.startsWith("flash.")) cachedRatings = undefined;
-  if (storage) {
-    try {
-      storage.setItem(prefix + key, JSON.stringify(value));
-      memory.delete(key);
-      return;
-    } catch { /* Keep this change in memory and retain access to previously saved work. */ }
-  }
-  memory.set(key, value);
+  profile.write(key,value,volatile);
 }
-
-function read(key) {
-  if (memory.has(key)) return memory.get(key);
-  if (storage) {
-    try {
-      const raw = storage.getItem(prefix + key);
-      return raw === null ? undefined : JSON.parse(raw);
-    } catch { return undefined; }
-  }
-}
-
-function keys(group) {
-  const matching = new Set([...memory.keys()].filter(key => key.startsWith(group)));
-  if (storage) {
-    try {
-      for (const key of Object.keys(storage)) {
-        if (key.startsWith(prefix + group)) matching.add(key.slice(prefix.length));
-      }
-    } catch { /* In-memory records remain available. */ }
-  }
-  return [...matching];
-}
-
-export const storageAvailable = () => Boolean(storage) && !memory.size;
 export const showDialogueCue = () => read("dialogueCue") !== false;
 export const setDialogueCue = visible => write("dialogueCue",Boolean(visible));
 export function isSaved(id) { return read("saved." + id) === true; }
@@ -238,10 +203,7 @@ function saveAttempt(record) {
     write("deck." + record.id,packDeck(deck));
     deckCache.set(record.id,deck);
   }
-  if (memory.has("deck." + record.id)) {
-    cachedAttempts = cachedMistakes = undefined;
-    memory.set(key,progress);
-  } else write(key,progress);
+  write(key,progress,profile.volatile("deck." + record.id));
 }
 
 function validQuizItem(item) {
@@ -268,19 +230,19 @@ export function getAttempt(id) {
 export function attempts() {
   return cachedAttempts ??= keys("attempt.").map(key => getAttempt(key.slice(8))).filter(Boolean);
 }
-globalThis.addEventListener?.("storage", e => {
-  if (e.key === null || e.key.startsWith(prefix + "attempt.")) cachedAttempts = cachedMistakes = undefined;
-  if (e.key === null || e.key.startsWith(prefix + "flash.")) cachedRatings = undefined;
-  if (e.key === null) { deckCache.clear(); flashDecks.clear(); }
-  else if (e.key.startsWith(prefix + "flashdeck.")) flashDecks.delete(e.key.slice((prefix + "flashdeck.").length));
-  else if (e.key.startsWith(prefix + "deck.")) deckCache.delete(e.key.slice((prefix + "deck.").length));
+profile.subscribe(reason => {
+  if (reason === "write") return;
+  cachedAttempts = cachedMistakes = cachedRatings = undefined;
+  deckCache.clear(); flashDecks.clear(); cardDays = new Map(); lastGradeTime = 0;
 });
+globalThis.addEventListener?.("storage",e => profile.onStorage(e.key));
 
 // Derive the notebook from graded answers, including paused sessions and older records.
 export function getMistakes() {
   if (cachedMistakes) return cachedMistakes;
   const mistakes = new Map(), correctAt = new Map();
   for (const a of attempts()) {
+    if (a.kind === "exam" && !a.finished) continue;
     a.answers.forEach((answer,index) => {
       const item = a.deck[index];
       if (!item) return;
@@ -328,11 +290,12 @@ function attemptConfig(kind,prefs) {
 }
 export function findAttempt(kind, sourceId, prefs = preferences()) {
   if (kind === "daily") return getAttempt(dailySelection(prefs).id) || undefined;
+  if (kind === "exam") return attempts().filter(a => a.kind === "exam" && !a.finished).sort((a,b) => b.started - a.started)[0];
   const config = attemptConfig(kind,prefs);
   const scope = configScope(config);
   const candidates = attempts().filter(a => {
     if (a.finished || a.kind !== kind) return false;
-    if (kind === "review" || kind === "mistake" || kind === "reply") return a.sourceId === sourceId;
+    if (kind === "review" || kind === "mistake" || kind === "reply" || kind === "exam-practice") return a.sourceId === sourceId;
     if (a.edition !== quizEdition) return false;
     const same = a.scope === scope && (!["collection","speaking-collection"].includes(kind) || a.sourceId === sourceId);
     if (!same && !legacyScopeMatches(a,config,sourceId)) return false;
@@ -403,7 +366,12 @@ export function newAttempt(kind, sourceId, collection) {
   const prefs = preferences();
   const config = attemptConfig(kind,prefs);
   let deck, title, id, wordFormat, dailyFrequencies;
-  if (kind === "daily") {
+  if (kind === "exam") {
+    const paused = findAttempt("exam");
+    if (paused) return paused;
+    deck = buildExam(attempts().filter(a => a.kind === "exam"));
+    title = "English skill check";
+  } else if (kind === "daily") {
     const selection = dailySelection(prefs);
     id = selection.id;
     const existing = getAttempt(id);
@@ -418,6 +386,13 @@ export function newAttempt(kind, sourceId, collection) {
     deck = dailyItems(day,selection.bands,selection.forms,anchors,dailyFrequencies);
     wordFormat = selection.format;
     title = dailyFrequencies.length ? "Daily frequency mix" : dailyTheme(day).title;
+  } else if (kind === "exam-practice") {
+    const original = getAttempt(sourceId), result = examResult(original);
+    if (!result) return null;
+    const {level,skill,forms} = examFocus(result), seen = new Set(original.deck.map(item => item.id));
+    const pool = questions.filter(q => q.level === level && q.mode === skill && q.surface && !seen.has(q.id) && (skill !== "conversation" || q.dialogue));
+    deck = balancedDeck(pool,{levels:[level],skills:[skill],topics:[],forms,length:12});
+    title = "Exam follow-up practice";
   } else if (kind === "review") {
     const original = getAttempt(sourceId);
     if (!original?.finished) return null;
@@ -510,6 +485,7 @@ export function checkAnswer(id, index, skip = false) {
     if (!item.order.includes(a.selected)) return a;
     markAnswered(a,index,a.selected);
   }
+  if (a.kind === "exam") return advanceRecord(a,index);
   saveAttempt(a);
   return a;
 }
@@ -542,7 +518,7 @@ export function getFlashSet(id) {
   if (!Array.isArray(cards) || !cards.length || record.ratings.length > cards.length || !cards.every(key => byId[key])) return null;
   return {...record,cards};
 }
-function flashSets() {
+export function flashSets() {
   return keys("flash.").map(key => getFlashSet(key.slice(6))).filter(Boolean).sort((a,b) => b.started - a.started);
 }
 export function pausedCards() { return flashSets().filter(s => !s.finished); }
@@ -556,10 +532,7 @@ function saveFlash(record) {
     if (!read("flashdeck." + record.id)) write("flashdeck." + record.id,cards);
     flashDecks.set(record.id,cards);
   }
-  if (memory.has("flashdeck." + record.id)) {
-    cachedRatings = undefined;
-    memory.set("flash." + record.id,progress);
-  } else write("flash." + record.id,progress);
+  write("flash." + record.id,progress,profile.volatile("flashdeck." + record.id));
 }
 export function getCardRatings() {
   if (cachedRatings) return cachedRatings;

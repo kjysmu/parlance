@@ -1,0 +1,115 @@
+/* Practice and assessment share the studio's typography and paper palette. */
+:root {
+  --level-paper: #edf3e9;
+  --level-line: #c9d8c9;
+  --level-emblem: #dce8d7;
+  --exam-paper: #f7eee4;
+  --exam-line: #e7d4be;
+  --exam-ink: #79482f;
+}
+:root[data-theme="dark"] {
+  --level-paper: #23342b;
+  --level-line: #466451;
+  --level-emblem: #304c3b;
+  --exam-paper: #332c25;
+  --exam-line: #635142;
+  --exam-ink: #f2bf98;
+}
+.account-link { display:inline-flex; justify-content:center; align-items:center; gap:6px; min-height:35px; padding:5px 12px; border:1px solid var(--level-line); border-radius:25px; background:var(--level-paper); color:var(--forest); font-weight:650; font-size:.875rem; white-space:nowrap; }
+.account-link:hover,.account-link[aria-current] { background:var(--level-emblem); }
+.journey-strip { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; margin:22px 0 30px; }
+.level-panel,.exam-link,.account-card,.exam-start,.exam-breakdown,.account-import,.first-exam { border:1px solid var(--line); border-radius:17px; }
+.level-panel,.exam-link { display:flex; align-items:center; gap:19px; padding:21px 24px; }
+.level-panel { background:var(--level-paper); border-color:var(--level-line); color:var(--forest); }
+.level-seal,.exam-symbol,.account-seal,.first-exam > span { width:56px; height:56px; display:grid; place-items:center; border:1px solid var(--level-line); border-radius:50%; background:var(--level-emblem); color:var(--forest); flex:none; }
+.level-body { flex:1; min-width:0; }
+.minor-heading { font-size:.75rem; font-weight:700; line-height:1.4; }
+.level-line,.level-name { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; }
+.level-line strong { font-size:.79rem; font-variant-numeric:tabular-nums; }
+.level-panel h2,.exam-link h2 { margin:3px 0; font-size:2.05rem; line-height:1.02; color:var(--ink); letter-spacing:-.025em; }
+.level-name > span,.goal-line,.exam-link p { font-size:.82rem; line-height:1.5; }
+.level-name > span,.goal-line,.exam-link p,.exam-note,.exam-breakdown > p,.first-exam p,.account-card p,.account-import p,.account-body > small,.journey-heading p,.exam-start p { color:var(--muted); }
+.xp-track { display:block; width:100%; height:6px; border:0; overflow:hidden; border-radius:6px; appearance:none; background:var(--level-line); color:var(--forest); accent-color:var(--forest); }
+.xp-track::-webkit-progress-bar { background:var(--level-line); border-radius:6px; }
+.xp-track::-webkit-progress-value { background:var(--forest); border-radius:6px; }
+.xp-track::-moz-progress-bar { background:var(--forest); border-radius:6px; }
+.level-panel .xp-track { margin:8px 0 9px; }
+.goal-line { display:flex; flex-wrap:wrap; align-items:center; gap:1px 5px; }
+.goal-line > span:first-child { display:inline-flex; align-items:center; gap:5px; margin-right:3px; }
+.goal-line b { color:var(--ink); }
+.exam-link,.exam-start { background:var(--exam-paper); border-color:var(--exam-line); }
+.exam-link { color:var(--exam-ink); }
+.exam-link > div { flex:1; }
+.exam-link > .icon { margin-left:auto; }
+.exam-link:hover { border-color:var(--exam-ink); }
+.exam-link h2 { margin:5px 0; }
+.exam-symbol { background:transparent; border-color:var(--exam-line); color:var(--exam-ink); }
+.journey-page { max-width:820px; margin-inline:auto; }
+.journey-back { display:inline-flex; align-items:center; gap:6px; color:var(--forest); font-size:.9rem; font-weight:600; }
+.journey-back:hover { text-decoration:underline; }
+.journey-heading { margin:23px 0 25px; }
+.journey-heading h1 { font-size:clamp(2.9rem,6vw,4.3rem); letter-spacing:-.04em; line-height:1.08; overflow-wrap:anywhere; }
+.journey-heading .eyebrow { margin-bottom:9px; }
+.journey-heading p { margin-top:10px; max-width:65ch; }
+.journey-page h2,.exam-breakdown h2 { font-size:clamp(1.6rem,3vw,2.15rem); line-height:1.15; letter-spacing:-.025em; }
+.exam-start,.first-exam,.account-card { display:flex; align-items:center; gap:22px; padding:clamp(20px,3.5vw,35px); }
+.exam-start { justify-content:space-between; }
+.exam-start p,.first-exam p,.account-import p { margin-top:7px; }
+.exam-note,.exam-breakdown > p { font-size:.88rem; line-height:1.55; margin-top:12px; }
+.first-exam,.exam-breakdown,.account-import { background:var(--surface); margin-top:26px; }
+.first-exam > span { border-color:var(--line); background:var(--paper); }
+.exam-breakdown,.account-import { padding:clamp(17px,3vw,26px); }
+.exam-breakdown header,.exam-totals,.band-marks,.account-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.exam-breakdown header { justify-content:space-between; margin-bottom:19px; }
+.band-stamp { background:var(--level-paper); border:1px solid var(--level-line); color:var(--forest); border-radius:30px; padding:4px 10px; font-size:.84rem; font-weight:650; }
+.exam-skill-list { display:grid; gap:10px; }
+.exam-skill-list > div { display:grid; grid-template-columns:minmax(75px,1fr) minmax(45px,2.6fr) 46px; gap:13px; align-items:center; font-size:.9rem; }
+.exam-skill-list b { text-align:right; }
+.band-marks { margin-top:19px; padding-top:13px; border-top:1px solid var(--line); font-size:.8rem; color:var(--muted); }
+.band-marks b { color:var(--ink); margin-left:2px; white-space:nowrap; }
+.exam-followup { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:18px; padding-top:15px; border-top:1px solid var(--line); }
+.exam-followup strong,.exam-followup small { display:block; }
+.exam-followup small { margin-top:2px; color:var(--muted); }
+.xp-guide { margin:-13px 0 19px; color:var(--muted); font-size:.88rem; }
+.xp-guide summary { width:fit-content; font-weight:600; color:var(--forest); }
+.xp-guide p { max-width:80ch; margin-top:8px; }
+.exam-history { margin-top:30px; }
+.exam-totals { margin:12px 0; color:var(--muted); font-size:.9rem; }
+.exam-totals b { color:var(--forest); }
+.situation .scene { margin:8px 0 0; font-family:var(--serif); font-size:clamp(1.55rem,3.4vw,2.15rem); line-height:1.25; white-space:pre-line; overflow-wrap:anywhere; }
+.situation .scene:lang(ko) { font-family:var(--sans); font-size:1.48rem; line-height:1.5; }
+.study-shell[data-result] > .level-panel,.study-shell[data-result] > .exam-breakdown { margin:18px 0 24px; }
+.account-card { align-items:flex-start; border-color:var(--level-line); background:var(--level-paper); }
+.account-body { flex:1; min-width:0; }
+.account-body h2 { overflow-wrap:anywhere; }
+.account-body > p { margin-top:7px; max-width:57ch; }
+.account-status { display:flex; align-items:center; gap:7px; margin:16px 0 2px; font-size:.9rem; font-weight:600; color:var(--forest); }
+.account-actions { margin-top:17px; }
+.account-import button { margin-top:10px; }
+.account-level-title { margin:27px 0 12px; }
+.account-progress { margin-top:18px; }
+@media(max-width:760px) {
+  .journey-strip { grid-template-columns:1fr; gap:10px; }
+  .level-panel,.exam-link { padding:17px 19px; gap:15px; }
+  .exam-link h2 { font-size:1.7rem; }
+  .level-seal,.exam-symbol { height:45px; width:45px; }
+}
+@media(max-width:540px) {
+  .account-link { min-width:37px; min-height:37px; padding:0; }
+  .account-link > span { display:none; }
+  .journey-heading { margin:18px 0 20px; }
+  .exam-start { align-items:flex-start; flex-direction:column; gap:16px; }
+  .account-card,.first-exam { gap:13px; }
+  .account-seal,.first-exam > span { width:39px; height:39px; }
+  .account-seal .icon { width:24px; }
+  .account-card { flex-direction:column; }
+  .account-actions { gap:8px; }
+  .journey-strip { margin:15px 0 23px; }
+}
+@media(max-width:380px) {
+  .account-link { min-width:32px; }
+  .level-panel,.exam-link { padding:14px; gap:9px; }
+  .level-name > span { font-size:.72rem; }
+  .level-seal { width:36px; height:36px; }
+  .level-seal .icon { width:24px; }
+}

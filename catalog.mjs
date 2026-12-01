@@ -18,6 +18,9 @@ import realLifePeople from "./real-life-people.mjs?v=6";
 import rentingHobbies from "./renting-hobbies.mjs?v=7";
 import favorsMisunderstandings from "./favors-misunderstandings.mjs?v=7";
 import callsNews from "./calls-news.mjs?v=7";
+import careersFeedback from "./careers-feedback.mjs?v=8";
+import ticketsShortbreaks from "./tickets-shortbreaks.mjs?v=8";
+import volunteeringGroups from "./volunteering-groups.mjs?v=8";
 import usageFrequency from "./usage-frequency.mjs?v=6";
 
 export { modes };
@@ -33,18 +36,23 @@ export const topics = {
   home: ["Home & housemates", "집과 공동생활", "Under one roof"],
   housing: ["Renting & moving","집 구하기와 이사","Finding a place"],
   work: ["At work", "직장 생활", "Talking shop"],
+  interviews: ["Jobs & interviews","취업과 면접","Talking about your work"],
   outdoors: ["Weather & outdoors", "날씨와 야외 활동", "In the open air"],
   shopping: ["Shopping & returns", "쇼핑과 반품", "At the counter"],
   family: ["Family & relationships", "가족과 관계", "Around the family table"],
   digital: ["Digital life", "디지털 생활", "Keeping in touch"],
+  groupchats: ["Group chats & texting","단체 채팅과 문자","Catching up on the chat"],
   phone: ["Phone calls & voicemail","전화와 음성 메시지","On the phone"],
   food: ["Cooking & groceries", "요리와 장보기", "In the kitchen"],
   study: ["Classes & learning", "수업과 학습", "Learning together"],
   travel: ["Travel & stays", "여행과 숙박", "Away from home"],
+  shortbreaks: ["Day trips & short breaks","당일치기와 짧은 여행","Getting away for a day"],
   money: ["Everyday money", "일상 속 돈 이야기", "Splitting the bill"],
   culture: ["Books, film & music", "책·영화·음악", "After the show"],
+  tickets: ["Tickets & live events","티켓과 공연 관람","Going to a live show"],
   hobbies: ["Hobbies & making things","취미와 만들기","Making something together"],
   neighborhood: ["Neighborhood life", "이웃과 동네 생활", "Around the neighborhood"],
+  volunteering: ["Volunteering & community work","봉사와 지역 활동","Lending a hand"],
   services: ["Appointments & repairs", "예약과 수리", "Sorting things out"],
   plans: ["Invitations & plans", "초대와 약속", "Making plans"],
   wellbeing: ["Wellbeing & exercise", "컨디션과 운동", "Finding a routine"],
@@ -54,6 +62,7 @@ export const topics = {
   pets: ["Pets & animals", "반려동물과 동물", "Out with the dog"],
   smalltalk: ["Small talk & introductions","가벼운 대화와 첫인사","Breaking the ice"],
   opinions: ["Opinions & disagreements","의견과 이견","Seeing it differently"],
+  feedback: ["Feedback & encouragement","피드백과 격려","Giving someone feedback"],
   news: ["Talking about the news","뉴스 이야기","Did you hear about it?"],
   clothes: ["Clothes & personal style","옷과 스타일","Finding your style"],
   hosting: ["Celebrations & hosting","축하와 손님맞이","Having people over"],
@@ -148,8 +157,8 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
 const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries,
-  realLifeEveryday,realLifeOutside,realLifePeople];
-const latest = [rentingHobbies,favorsMisunderstandings,callsNews].flatMap(parsePack);
+  realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews];
+const latest = [careersFeedback,ticketsShortbreaks,volunteeringGroups].flatMap(parsePack);
 export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
 export const latestIds = new Set(latest.map(q => q.id));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
