@@ -15,6 +15,9 @@ import drivingDeliveries from "./driving-deliveries.mjs?v=5";
 import realLifeEveryday from "./real-life-everyday.mjs?v=6";
 import realLifeOutside from "./real-life-outside.mjs?v=6";
 import realLifePeople from "./real-life-people.mjs?v=6";
+import rentingHobbies from "./renting-hobbies.mjs?v=7";
+import favorsMisunderstandings from "./favors-misunderstandings.mjs?v=7";
+import callsNews from "./calls-news.mjs?v=7";
 import usageFrequency from "./usage-frequency.mjs?v=6";
 
 export { modes };
@@ -24,28 +27,34 @@ export const levels = {
 };
 export const topics = {
   friends: ["Friends & catch-ups", "친구와 근황", "Catching up"],
+  boundaries: ["Favors & boundaries","부탁과 선 긋기","Asking a favor"],
   dining: ["Cafés & restaurants", "카페와 외식", "A table for two"],
   transport: ["Getting around", "교통과 길 찾기", "Getting from A to B"],
   home: ["Home & housemates", "집과 공동생활", "Under one roof"],
+  housing: ["Renting & moving","집 구하기와 이사","Finding a place"],
   work: ["At work", "직장 생활", "Talking shop"],
   outdoors: ["Weather & outdoors", "날씨와 야외 활동", "In the open air"],
   shopping: ["Shopping & returns", "쇼핑과 반품", "At the counter"],
   family: ["Family & relationships", "가족과 관계", "Around the family table"],
   digital: ["Digital life", "디지털 생활", "Keeping in touch"],
+  phone: ["Phone calls & voicemail","전화와 음성 메시지","On the phone"],
   food: ["Cooking & groceries", "요리와 장보기", "In the kitchen"],
   study: ["Classes & learning", "수업과 학습", "Learning together"],
   travel: ["Travel & stays", "여행과 숙박", "Away from home"],
   money: ["Everyday money", "일상 속 돈 이야기", "Splitting the bill"],
   culture: ["Books, film & music", "책·영화·음악", "After the show"],
+  hobbies: ["Hobbies & making things","취미와 만들기","Making something together"],
   neighborhood: ["Neighborhood life", "이웃과 동네 생활", "Around the neighborhood"],
   services: ["Appointments & repairs", "예약과 수리", "Sorting things out"],
   plans: ["Invitations & plans", "초대와 약속", "Making plans"],
   wellbeing: ["Wellbeing & exercise", "컨디션과 운동", "Finding a routine"],
   stories: ["Stories & reactions", "이야기와 반응", "Telling the story"],
+  misunderstandings: ["Apologies & misunderstandings","사과와 오해 풀기","Clearing the air"],
   games: ["Sports & games", "스포츠와 게임", "Game night"],
   pets: ["Pets & animals", "반려동물과 동물", "Out with the dog"],
   smalltalk: ["Small talk & introductions","가벼운 대화와 첫인사","Breaking the ice"],
   opinions: ["Opinions & disagreements","의견과 이견","Seeing it differently"],
+  news: ["Talking about the news","뉴스 이야기","Did you hear about it?"],
   clothes: ["Clothes & personal style","옷과 스타일","Finding your style"],
   hosting: ["Celebrations & hosting","축하와 손님맞이","Having people over"],
   driving: ["Driving & parking","운전과 주차","Behind the wheel"],
@@ -65,7 +74,14 @@ export const formats = {
   mixed: ["Mixed formats", "여러 유형"], meaning: ["Meaning in context", "문맥 속 뜻"],
   gap: ["Fill the gap", "빈칸 채우기"], use: ["Choose the right line", "알맞은 문장"],
   contrast: ["Compare two lines", "두 문장 비교"], recall: ["Type from memory", "직접 입력"],
-  sentence: ["Speak & write", "말하기·쓰기"]
+  sentence: ["Speak & write", "말하기·쓰기"], tone: ["Choose the tone","말투 고르기"]
+};
+export const tones = {
+  softer:["Softer","더 완곡하게","Which reply sounds softer?","어느 쪽이 더 완곡하게 들리나요?"],
+  direct:["More direct","더 직접적으로","Which reply is more direct?","어느 쪽이 의사를 더 직접적으로 전하나요?"],
+  casual:["More casual","더 편하게","Which reply sounds more casual?","어느 쪽이 더 편한 말투인가요?"],
+  formal:["More formal","더 격식 있게","Which reply sounds more formal?","어느 쪽이 더 격식 있는 말투인가요?"],
+  warmer:["Warmer","더 다정하게","Which reply sounds warmer?","어느 쪽이 더 다정하게 들리나요?"]
 };
 export const questionForms = Object.keys(formats).filter(id => id !== "mixed" && id !== "both");
 export const isTranslation = form => form === "en-ko" || form === "ko-en";
@@ -86,9 +102,15 @@ function sample(marked, translation, term) {
 }
 function entryData(line) {
   const fields = line.split("|").map(s => s.trim());
-  if (fields.length === 5) {
-    const [term,termKo,meaning,marked,translation] = fields;
-    return {term,termKo,meaning,gloss:termKo,samples:[sample(marked,translation,term)]};
+  if ([5,6,11].includes(fields.length)) {
+    const [term,termKo,meaning,marked,translation,usageCode,key,reply,replyKo,note,noteKo] = fields;
+    const context = sample(marked,translation,term);
+    const result = {term,termKo,meaning,gloss:termKo,samples:[context],usageCode};
+    if (fields.length === 11) {
+      if (!Object.hasOwn(tones,key) || !context.dialogue || !reply || !replyKo || !note || !noteKo) throw Error("Incomplete tone comparison: " + term);
+      result.tone = {key,reply,replyKo,note,noteKo};
+    }
+    return result;
   }
   if (fields.length !== 8 && fields.length !== 10) throw Error("Incomplete entry: " + fields[0]);
   const termKo = fields.pop();
@@ -106,11 +128,11 @@ function parsePack(source) {
       if (!topics[topic] || !levels[level] || !skillCodes[short]) throw Error("Unknown content category: " + line);
       continue;
     }
-    const {term,termKo,meaning,gloss,samples,usage,usageKo} = entryData(line);
+    const {term,termKo,meaning,gloss,samples,usage,usageKo,usageCode,tone} = entryData(line);
     if (!term || !termKo || !gloss || !meaning) throw Error("Incomplete language entry: " + term);
     const slug = normalize(term).replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     const id = ["lex",topic,level,short,slug].join("-");
-    entries.push({id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,
+    entries.push({id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,usageCode,tone,
       ko:{term:termKo,meaning:gloss,example:samples[0].translation,usage:usageKo}});
   }
   return entries;
@@ -125,20 +147,25 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "conciliatory dismissive take-on-board rubbed-wrong-way see-how-that-sounded presumptuous discretionary imposition " +
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
-const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries];
-const latest = [realLifeEveryday,realLifeOutside,realLifePeople].flatMap(parsePack);
+const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries,
+  realLifeEveryday,realLifeOutside,realLifePeople];
+const latest = [rentingHobbies,favorsMisunderstandings,callsNews].flatMap(parsePack);
 export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
 export const latestIds = new Set(latest.map(q => q.id));
+export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const questions = [...lexicon, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)
 }))];
 const useLabels = {E:"everyday",C:"common",S:"situational"};
 const usage = new Map(usageFrequency.trim().split("\n").map(line => line.split("|")));
 for (const entry of questions) {
-  const value = usage.get(entry.term);
+  // All numeric grades, including those embedded in newer packs, use the same
+  // CC BY-SA 4.0 OpenSubtitles ranks credited in usage-frequency.mjs.
+  const value = entry.usageCode ?? usage.get(entry.term);
   if (value === undefined) throw Error("Missing usage classification for " + entry.term);
   if (Object.hasOwn(useLabels,value)) entry.frequency = useLabels[value];
   else {
+    if (!/^\d+$/.test(value)) throw Error("Invalid usage classification for " + entry.term);
     const rank = Number(value);
     entry.frequencyRank = rank;
     entry.frequency = rank && rank <= 2000 ? "everyday" : rank && rank <= 8000 ? "common" : "situational";

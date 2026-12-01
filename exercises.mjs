@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=6";
+import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=7";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -24,11 +24,20 @@ export function directionAt(format, index) {
   return format === "both" ? (index % 2 === 0 ? "en-ko" : "ko-en") : format;
 }
 const koreanKey = term => normalize(term).replace(/[\s.,!?…]/g,"");
+export function supportsForm(entry,form) {
+  if (form === "tone") return Boolean(entry.tone);
+  return Boolean(entry.surface) || form === "sentence" || Object.hasOwn(wordFormats,form);
+}
 export function makeItem(entry, format = "definition", random = Math.random, sampleIndex) {
-  const order = shuffle([0,1,2,3],random);
-  if (!entry.surface && format !== "sentence" && !Object.hasOwn(wordFormats,format)) return {id:entry.id,order};
   let form = format;
-  if (form === "mixed") form = questionForms[Math.floor(random()*questionForms.length)];
+  if (form === "mixed") {
+    const available = questionForms.filter(id => supportsForm(entry,id));
+    form = available[Math.floor(random()*available.length)];
+  }
+  if (form === "tone" && entry.tone) return {id:entry.id,form,sample:0,peers:[],peerSamples:[],order:shuffle([0,1],random)};
+  if (form === "tone") form = "definition";
+  const order = shuffle([0,1,2,3],random);
+  if (!supportsForm(entry,form)) return {id:entry.id,order};
   if (form === "sentence") return {id:entry.id,form,sample:sampleIndex ?? Math.floor(random()*(entry.samples?.length || 1)),order,peers:[],peerSamples:[]};
   const peers = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.id !== entry.id);
   if (form === "both") form = directionAt(form,Math.floor(random()*2));
@@ -132,6 +141,12 @@ export function questionFor(item) {
     return {...q,form:item.form,scene:q.dialogue?.replyKo ?? q.ko.example,model:q.dialogue?.reply ?? q.example,
       ask:"How would you say this in English?",note:q.usage || q.meaning,options:[],
       ko:{...q.ko,scene:"",ask:"영어로 어떻게 말할 수 있을까요?",note:q.ko.usage || q.ko.meaning,options:[]}};
+  }
+  if (item.form === "tone") {
+    const {key,reply,replyKo,note,noteKo} = q.tone;
+    const [,,ask,askKo] = tones[key];
+    return {...q,form:item.form,scene:q.dialogue.partner,ask,options:[reply,q.dialogue.reply],note,
+      ko:{...q.ko,scene:q.dialogue.partnerKo,ask:askKo,options:[replyKo,q.dialogue.replyKo],note:noteKo}};
   }
   const group = [q,...item.peers.map((id,i) => inContext(byId[id],item.peerSamples?.[i]))];
   const ko = {...q.ko};

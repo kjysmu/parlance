@@ -1,13 +1,13 @@
-import { byId, formats, frequencies, isTranslation, latestIds, levels, modes, normalize, questions, skillKorean, topics, wordFormats } from "./catalog.mjs?v=6";
-import { inContext, questionFor } from "./exercises.mjs?v=6";
+import { byId, formats, frequencies, isTranslation, latestIds, levels, modes, normalize, questions, skillKorean, toneIds, tones, topics, wordFormats } from "./catalog.mjs?v=7";
+import { inContext, questionFor } from "./exercises.mjs?v=7";
 import {
   activityFor, advance, checkAnswer, completedCardSets, currentStreak, dailyExpression, dailyTheme, dateKey, findAttempt,
   attempts, dailySelection, dayNumber, flashActivity, flashCounts, flipCard, getAttempt, getCardRatings, getFlashSet, getMistakes, getSaved,
   history, isSaved, lengthPresets, matchingEntries, pausedCards, rateCard, startCards,
   newAttempt, optionsFor, preferences, rateSentence, revealSentence, setActivity, setOptions, setSize,
-  score, selectAnswer, setPreference, storageAvailable, toggleSaved, typeAnswer
-} from "./study.mjs?v=6";
-import { icon } from "./icons.mjs?v=6";
+  score, selectAnswer, setPreference, setDialogueCue, showDialogueCue, storageAvailable, toggleSaved, typeAnswer
+} from "./study.mjs?v=7";
+import { icon } from "./icons.mjs?v=7";
 import { createRecorder } from "./voice.mjs?v=6";
 
 const main = document.querySelector("#main");
@@ -15,12 +15,18 @@ const nav = document.querySelector("#nav");
 const notice = document.querySelector("#notice");
 const library = {search:"",limit:12};
 const dialog = document.querySelector("#option-dialog");
+const themeChoice = document.getElementById("theme-choice");
+document.getElementById("theme-symbol").innerHTML = ["screen","sun","moon"].map(symbol => `<span class="theme-${symbol}">${icon(symbol,17)}</span>`).join("");
 let editing = null;
 let reviewView = {id:null,limit:24};
 let prefs = preferences();
 const letters = ["A", "B", "C", "D"];
-const dateFormat = new Intl.DateTimeFormat("en-US", { timeZone:"Asia/Seoul", weekday: "long", month: "long", day: "numeric" });
-const shortDate = new Intl.DateTimeFormat("en-US", { timeZone:"Asia/Seoul", month: "short", day: "numeric" });
+function calendar(locale) {
+  const format = options => new Intl.DateTimeFormat(locale,{timeZone:"Asia/Seoul",...options});
+  return {long:format({weekday:"long",month:"long",day:"numeric"}),short:format({month:"short",day:"numeric"}),weekday:format({weekday:"short"})};
+}
+const englishDates = calendar("en-US"), koreanDates = calendar("ko-KR");
+const dates = () => prefs.korean ? koreanDates : englishDates;
 const number = new Intl.NumberFormat("en-US");
 const sections = [["practice", "Practice", "practice"], ["phrasebook", "Phrasebook", "book"], ["cards","Flashcards","cards"], ["progress", "Progress", "progress"]];
 const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
@@ -37,21 +43,24 @@ function korean(value) {
   return prefs.korean && value ? `<span class="ko-text" lang="ko">${esc(value)}</span>` : "";
 }
 const filterTables = {
-  levels, topics, frequencies, forms:formats, fronts:wordFormats,
+  levels, topics, frequencies, tones, forms:formats, fronts:wordFormats,
   examples:{sentence:["Single sentences","예문"],dialogue:["Two-person dialogues","두 사람의 대화"]},
   skills:Object.fromEntries(Object.entries(modes).map(([id,m]) => [id,[m.title,skillKorean[id]]])),
-  sources:{latest:["Latest additions","최근 추가"],bookmarks:["Bookmarks","북마크"],mistakes:["Mistakes","오답노트"],learning:["Study again","다시 볼 단어"],due:["Due now","오늘 복습"],known:["Known","아는 단어"]},
+  sources:{latest:["Latest additions","최근 추가"],tone:["Tone pairs","말투 비교"],bookmarks:["Bookmarks","북마크"],mistakes:["Mistakes","오답노트"],learning:["Study again","다시 볼 단어"],due:["Due now","오늘 복습"],known:["Known","아는 단어"]},
   status:{pending:["To review","복습할 항목"],reviewed:["Answered correctly since","다시 맞힌 항목"]}
 };
 const filterNames = {
   skills:["Skills","유형","All skills"], levels:["Levels","레벨","All levels"], topics:["Topics","주제","All topics"],
   forms:["Question styles","문제 유형","All styles"], sources:["Study from","출제 범위","All entries"],
   status:["Review status","복습 상태","All mistakes"], length:["Set length","문제 수"],
-  examples:["Example type","예문 형태","All examples"], frequencies:["Usage frequency","사용 빈도","All frequencies"], fronts:["Card front","카드 앞면","Both directions"]
+  tones:["Reply tone","대답의 말투","All tones"], examples:["Example type","예문 형태","All examples"], frequencies:["Usage frequency","사용 빈도","All frequencies"], fronts:["Card front","카드 앞면","Both directions"]
 };
 function bilingual(en,ko) { return prefs.korean && ko ? ko : en; }
-const allKo = {examples:"모든 예문",levels:"모든 레벨",topics:"모든 주제",skills:"모든 유형",forms:"모든 문제 유형",sources:"전체 항목",status:"전체 오답",frequencies:"모든 빈도",fronts:"양방향"};
+const allKo = {tones:"모든 말투",examples:"모든 예문",levels:"모든 레벨",topics:"모든 주제",skills:"모든 유형",forms:"모든 문제 유형",sources:"전체 항목",status:"전체 오답",frequencies:"모든 빈도",fronts:"양방향"};
 function allLabel(field) { return bilingual(filterNames[field][2],allKo[field]); }
+function toneFields(config) {
+  return config.tones.length || config.sources.includes("tone") || config.forms?.includes("tone") ? ["tones"] : [];
+}
 function matchingCount(count) { return bilingual(number.format(count) + " matching " + (count === 1 ? "entry" : "entries"),"조건에 맞는 항목 " + number.format(count) + "개"); }
 function filterTitle(area,field) {
   if (area === "daily" && field !== "frequencies") return field === "levels" ? bilingual("Daily mix levels","오늘의 레벨") : bilingual("Daily quiz directions","출제 방향");
@@ -92,7 +101,7 @@ function chips(area,field,counts) {
   return ["",...Object.keys(table)].map(id => {
     const active = id ? value.includes(id) : !value.length;
     const label = id ? bilingual(...table[id]) : all;
-    const symbol = modes[id]?.icon || ({latest:"book",bookmarks:"bookmark",mistakes:"retry",learning:"cards",due:"clock",known:"check"})[id];
+    const symbol = modes[id]?.icon || ({latest:"book",tone:"chat",bookmarks:"bookmark",mistakes:"retry",learning:"cards",due:"clock",known:"check"})[id];
     return `<button type="button" class="choice-chip ${esc(id)}" id="${area}-${field}-${id || "all"}" data-act="chip" data-area="${area}" data-field="${field}" data-value="${id}" aria-pressed="${active}">${symbol ? icon(symbol,17) : ""}${esc(label)}${counts ? `<small>${number.format(counts[id])}</small>` : ""}</button>`;
   }).join("");
 }
@@ -130,7 +139,7 @@ function cardStatus(rating) {
   if (!rating) return "";
   const state = rating.state === "learning" ? bilingual("Study again","다시 볼 단어") : bilingual("Known","아는 단어");
   const due = rating.due <= dayNumber(dateKey()) ? bilingual("Due now","오늘 복습")
-    : bilingual("Next review","다음 복습") + " " + shortDate.format(new Date(rating.due * 86400000));
+    : bilingual("Next review","다음 복습") + " " + dates().short.format(new Date(rating.due * 86400000));
   return state + " · " + due;
 }
 function frequencyHelp() {
@@ -204,7 +213,13 @@ const dailyNotes = {
   clothes:"Talk about how something fits, feels, and looks on you.",
   hosting:"Welcome someone in and make them feel at home.",
   driving:"Talk to a passenger or find a place to park.",
-  deliveries:"Send a parcel, check a delivery, or sort out a mix-up."
+  deliveries:"Send a parcel, check a delivery, or sort out a mix-up.",
+  housing:"Ask about a viewing, negotiate a moving date, or hand over the keys.",
+  hobbies:"Compare techniques, share something you made, or try a new hobby together.",
+  boundaries:"Ask for a hand, say what you can manage, or turn a favor down.",
+  misunderstandings:"Own a mistake or clear up a remark that came out wrong.",
+  phone:"Return a missed call, leave a message, or check that you heard someone correctly.",
+  news:"Tell someone what you heard and ask where the story came from."
 };
 
 const dailyNotesKo = {
@@ -221,7 +236,13 @@ const dailyNotesKo = {
   pets:"이웃의 반려동물에 대해 묻거나 돌봄을 부탁해 보세요.",smalltalk:"처음 만난 사람에게 말을 걸고 어색하지 않게 대화를 이어 가세요.",
   opinions:"제안의 장단점을 따져 보고 다른 생각을 조심스럽게 전해 보세요.",clothes:"옷의 착용감과 어울리는 스타일을 이야기해 보세요.",
   hosting:"집에 온 손님에게 필요한 것을 묻고 편하게 머물도록 도와주세요.",driving:"동승자와 길을 확인하거나 주차할 곳을 찾아보세요.",
-  deliveries:"택배를 보내고 배송 일정을 확인하거나 잘못 온 물건을 문의해 보세요."
+  deliveries:"택배를 보내고 배송 일정을 확인하거나 잘못 온 물건을 문의해 보세요.",
+  housing:"집을 보러 가거나 이사 날짜를 조율하고 열쇠를 건네는 말을 연습하세요.",
+  hobbies:"만든 작품을 소개하고 만드는 요령을 나누거나 새로운 취미를 제안해 보세요.",
+  boundaries:"도움을 청하거나 어디까지 도울 수 있는지 상대에게 이야기해 보세요.",
+  misunderstandings:"실수를 인정하고 의도와 다르게 전해진 말을 풀어 보세요.",
+  phone:"부재중 전화에 답하고 음성 메시지를 남기거나 잘 들었는지 확인해 보세요.",
+  news:"들은 소식을 전하고 어디서 나온 이야기인지 물어보세요."
 };
 
 function practicePage() {
@@ -229,14 +250,14 @@ function practicePage() {
   const daily = findAttempt("daily");
   const featured = dailyExpression();
   const dailyCta = daily ? daily.finished ? bilingual("Review daily mix","오늘의 정답 보기") : bilingual("Resume daily mix","오늘의 퀴즈 이어 풀기") : bilingual("Start daily mix","오늘의 퀴즈 시작");
-  const date = `<div class="today-date">${icon("calendar",17)}<time datetime="${dateKey()}">${dateFormat.format(new Date())} · KST</time></div>`;
+  const date = `<div class="today-date">${icon("calendar",17)}<time datetime="${dateKey()}">${dates().long.format(new Date())} · KST</time></div>`;
   const mode = activityFor("practice");
   const config = prefs.practice;
   const allSkills = matchingEntries({...config,skills:[]},questions,mode === "quiz");
   const skillCounts = {"":allSkills.length,vocabulary:0,expressions:0,conversation:0};
   for (const q of allSkills) skillCounts[q.mode]++;
   const poolSize = config.skills.length ? config.skills.reduce((sum,skill) => sum + skillCounts[skill],0) : allSkills.length;
-  const moreFields = ["frequencies","examples","sources",...(prefs.practice.sources.includes("mistakes") ? ["status"] : [])];
+  const moreFields = ["frequencies","examples","sources",...toneFields(config),...(prefs.practice.sources.includes("mistakes") ? ["status"] : [])];
   const activeFilters = moreFields.filter(field => prefs.practice[field].length).map(field => selectedLabel("practice",field));
   const dailyOptions = dailySelection(prefs);
   const dailyCount = dailyOptions.bands.length * 5;
@@ -258,6 +279,7 @@ function practicePage() {
         <div class="refine-row"><details class="refine" id="refine-practice" data-disclosure><summary>${icon("list",16)}${bilingual("More filters","필터 더 보기")}${activeFilters.length ? `<small>${esc(activeFilters.join(" · "))}</small>` : ""}${icon("chevron",14)}</summary><div class="builder-fields">${moreFields.map(f => configPicker("practice",f)).join("")}</div></details></div>
         <div class="studio-footer"><div class="pool-summary"><strong role="status">${matchingCount(poolSize)}</strong>${mode === "speaking" ? dialogueShortcut("practice") : ""}${!poolSize ? `<button type="button" data-act="reset-practice" class="text-button">${bilingual("Clear content filters","학습 내용 필터 초기화")}</button>` : ""}</div>${modeStart("practice",poolSize)}</div></div>
       </div></section>
+    <a class="tone-feature" href="#phrasebook/tone"><span class="tone-emblem" aria-hidden="true">${icon("chat",23)}</span><span><strong>${bilingual("Practice tone","상황에 맞는 말투 연습")}</strong><small>${bilingual("How would you soften a refusal or make a reply warmer? Compare two ways to say it.","거절을 조금 더 부드럽게 하려면 어떻게 말할까요? 같은 상황에서 두 가지 대답을 비교해 보세요.")}</small></span>${icon("chevron",17)}</a>
     ${reviewLinks()}
     ${drafts.length ? `<details class="draft-list"><summary>Paused practice (${drafts.length}) ${icon("chevron",16)}</summary>${drafts.map(a => `<a href="#study/${esc(a.id)}"><span>${esc(sessionTitle(a))} · ${esc(levels[a.level]?.[0] || "Practice")}</span><small>${a.answers.length} / ${a.deck.length} answered</small></a>`).join("")}</details>` : ""}
     <section class="spotlight" aria-labelledby="expression-title">
@@ -267,9 +289,9 @@ function practicePage() {
 }
 
 function phrasebookPage() {
-  const fields = ["levels","topics","skills","frequencies","examples",...(prefs.library.sources.includes("mistakes") ? ["status"] : [])];
+  const fields = ["levels","topics","skills","frequencies","examples",...toneFields(prefs.library),...(prefs.library.sources.includes("mistakes") ? ["status"] : [])];
   const selected = fields.filter(f => prefs.library[f].length).map(f => selectedLabel("library",f));
-  const counts = {"":questions.length,latest:latestIds.size,bookmarks:getSaved().length,mistakes:getMistakes().size,...flashCounts()};
+  const counts = {"":questions.length,latest:latestIds.size,tone:toneIds.size,bookmarks:getSaved().length,mistakes:getMistakes().size,...flashCounts()};
   return `${pageHeading(bilingual("Phrasebook","표현집"),bilingual("Browse the library, revisit mistakes, or quiz yourself on your bookmarks.","단어를 찾고, 오답이나 북마크한 표현으로 퀴즈를 풀어 보세요."))}
     <div class="collection-chips chips" role="group" aria-label="Phrase collections">${chips("library","sources",counts)}</div>
     <div class="library-search-line"><label class="search-field">${icon("search",19)}<input id="phrase-search" type="search" autocomplete="off" value="${esc(library.search)}" placeholder="${bilingual("Search English or 한국어","영어 또는 한국어로 검색")}" aria-label="${bilingual("Search English or Korean","영어 또는 한국어로 검색")}"></label>
@@ -278,18 +300,25 @@ function phrasebookPage() {
       <div class="library-filter-row">${fields.map(f => configPicker("library",f)).join("")}</div></details>
     <div id="library-content"></div>`;
 }
-const searchIndex = new Map(questions.map(q => {
-  const term = normalize(q.term);
-  const headword = term.replace(/^(?:a|an|the) /,"");
-  const termKo = normalize(q.ko.term);
-  const definition = normalize([q.meaning,q.ko.meaning,termKo].join(" "));
-  const text = normalize([term,definition,q.example,q.ko.example,q.samples?.[1]?.example,
-    q.samples?.[1]?.translation,q.usage,q.ko.usage,...topics[q.topic].slice(0,2)].join(" "));
-  return [q.id,{term,headword,termKo,definition,text}];
-}));
-const alphabetical = new Intl.Collator("en");
-const sortedEntries = [...questions].sort((a,b) => alphabetical.compare(searchIndex.get(a.id).headword,searchIndex.get(b.id).headword));
+let libraryIndex;
+function getLibraryIndex() {
+  if (libraryIndex) return libraryIndex;
+  const searchIndex = new Map(questions.map(q => {
+    const term = normalize(q.term);
+    const headword = term.replace(/^(?:a|an|the) /,"");
+    const termKo = normalize(q.ko.term);
+    const definition = normalize([q.meaning,q.ko.meaning,termKo].join(" "));
+    const text = normalize([term,definition,q.example,q.ko.example,q.samples?.[1]?.example,
+      q.samples?.[1]?.translation,q.usage,q.ko.usage,q.tone?.reply,q.tone?.replyKo,...topics[q.topic].slice(0,2)].join(" "));
+    return [q.id,{term,headword,termKo,definition,text}];
+  }));
+  const alphabetical = new Intl.Collator("en");
+  const sortedEntries = [...questions].sort((a,b) => alphabetical.compare(searchIndex.get(a.id).headword,searchIndex.get(b.id).headword));
+  libraryIndex = {searchIndex,sortedEntries};
+  return libraryIndex;
+}
 function libraryMatches(config = prefs.library) {
+  const {searchIndex,sortedEntries} = getLibraryIndex();
   const query = normalize(library.search);
   const matches = matchingEntries(config,sortedEntries,false).filter(q => !query || searchIndex.get(q.id).text.includes(query));
   if (!query) {
@@ -316,6 +345,14 @@ function exampleMarkup(q) {
   const d = q.dialogue;
   return `<div class="dialogue-lines"><p><b aria-label="${bilingual("Speaker A","화자 A")}">A</b><span>${esc(d.partner)}${korean(d.partnerKo)}</span></p><p><b aria-label="${bilingual("Speaker B","화자 B")}">B</b><span>${esc(d.reply)}${korean(d.replyKo)}</span></p></div>`;
 }
+function toneComparison(q) {
+  if (!q.tone) return "";
+  const {key,reply,replyKo,note,noteKo} = q.tone;
+  return `<details class="tone-comparison"><summary>${icon("chat",15)}${bilingual("Compare tone","말투 비교")}${icon("chevron",14)}</summary><div class="tone-alternative">
+    <span class="turn-label">${bilingual(...tones[key].slice(0,2))}</span><p lang="en">${esc(reply)}${korean(replyKo)}</p>
+    ${canSpeak ? `<button type="button" class="button subtle small audio-action" data-act="voice" data-value="alternate" data-id="${q.id}">${icon("audio",15)}${bilingual("Hear this version","이 말투 듣기")}</button>` : ""}
+    <p class="tone-note">${esc(note)}${korean(noteKo)}</p></div></details>`;
+}
 function mistakeDetails(q) {
   if (!prefs.library.sources.includes("mistakes")) return "";
   const record = getMistakes().get(q.id);
@@ -323,12 +360,12 @@ function mistakeDetails(q) {
   const last = questionFor(record.item);
   const sentence = record.item.form === "sentence", typed = sentence || record.item.form === "recall";
   const chosen = typed ? record.written || (sentence ? bilingual("Spoken practice","말로 연습") : "Skipped") : last.options[record.answer];
-  const date = record.time > 0 ? shortDate.format(new Date(record.time)) : "";
+  const date = record.time > 0 ? dates().short.format(new Date(record.time)) : "";
   return `<details class="mistake-detail"><summary>${icon(record.status === "pending" ? "retry" : "check",15)}
     <strong>${record.status === "pending" ? bilingual("To review","복습할 항목") : bilingual("Reviewed","다시 맞힘")}</strong><span>${sentence ? bilingual("Marked","복습 표시") : bilingual("Missed","오답")} ${record.count}×${date ? " · " + esc(date) : ""}</span></summary>
     <div class="mistake-body">${sentence ? sceneText(last,record.item) : `<p class="past-prompt">${esc(last.scene)}</p>`}<p>${esc(bilingual(last.ask,last.ko.ask))}</p>
     <p class="answer-detail"><span>${bilingual("Your answer","내가 고른 답")}</span>${esc(chosen)}${typed ? "" : korean(last.ko.options[record.answer])}</p>
-    ${modelAnswer(last)}<button class="button subtle small" type="button" data-act="retry-one" data-id="${q.id}">${icon("retry",14)}${bilingual("Retry this question","이 문제 다시 풀기")}</button></div></details>`;
+    ${modelAnswer(last)}${record.item.form === "tone" ? reasoning(last,record.item,record.answer) : ""}<button class="button subtle small" type="button" data-act="retry-one" data-id="${q.id}">${icon("retry",14)}${bilingual("Retry this question","이 문제 다시 풀기")}</button></div></details>`;
 }
 function libraryContent() {
   const target = document.querySelector("#library-content");
@@ -352,26 +389,26 @@ function libraryContent() {
       <div class="phrase-top"><span class="type-label"><span></span>${bilingual(modes[q.mode].title,skillKorean[q.mode])}</span>${saveControl(q,true)}</div>
       <h2>${esc(q.term)}${korean(q.ko.term)}</h2><div class="entry-meta">${esc(bilingual(...levels[q.level]))} <i>·</i> ${esc(bilingual(...topics[q.topic].slice(0,2)))} ${frequencyTag(q)}</div>
       <p>${esc(q.meaning)}${q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p><div class="phrase-example">${exampleMarkup(q)}${listenControl(q)}</div>
-      ${q.dialogue ? `<button type="button" class="practice-reply" data-act="single-reply" data-id="${q.id}">${icon("chat",16)}${bilingual("Practice this reply","이 대답 연습하기")}</button>` : ""}
+      ${toneComparison(q)}${q.dialogue ? `<button type="button" class="practice-reply" data-act="single-reply" data-id="${q.id}">${icon("chat",16)}${bilingual("Practice this reply","이 대답 연습하기")}</button>` : ""}
       ${getCardRatings().has(q.id) ? `<p class="entry-review">${icon("cards",14)}${esc(cardStatus(getCardRatings().get(q.id)))}</p>` : ""}${mistakeDetails(q)}${q.samples?.[1] ? `<details class="usage-details"><summary>Another example${q.usage ? " & usage note" : ""}</summary><div class="phrase-example"><p class="example">“${esc(q.samples[1].example)}”${korean(q.samples[1].translation)}</p>${listenControl(q,1)}</div>${q.usage ? `<p class="usage-note">${esc(q.usage)}${korean(q.ko.usage)}</p>` : ""}</details>` : ""}
     </article>`).join("")}</div>${matches.length > visible.length ? `<div class="more"><button class="button subtle" type="button" data-act="more">${bilingual("Show more entries","항목 더 보기")}</button></div>` : ""}`;
 }
 
 function cardsPage() {
-  const counts = {"":questions.length,latest:latestIds.size,bookmarks:getSaved().length,mistakes:getMistakes().size,...flashCounts()};
+  const counts = {"":questions.length,latest:latestIds.size,tone:toneIds.size,bookmarks:getSaved().length,mistakes:getMistakes().size,...flashCounts()};
   const config = prefs.cards;
   const pool = matchingEntries(config,questions,false), count = setSize(config.length,pool.length);
   const paused = pausedCards();
   return `${pageHeading(bilingual("Flashcards","플래시카드"),bilingual("Recall the word, turn the card over, then choose what to study again.","뜻을 떠올리고 카드를 뒤집은 뒤, 다시 볼 단어를 고르세요."))}
     <section class="card-builder"><header><span class="card-mark">${icon("cards",29)}</span><h2>${bilingual("Build a card deck","카드 세트 만들기")}</h2></header>
       <fieldset class="skill-select"><legend>${bilingual("Study from","학습할 항목")}</legend><div class="chips">${chips("cards","sources",counts)}</div></fieldset>
-      <div class="builder-fields">${["levels","skills","topics","frequencies","examples","fronts"].map(f => configPicker("cards",f)).join("")}${config.sources.includes("mistakes") ? configPicker("cards","status") : ""}</div>
+      <div class="builder-fields">${["levels","skills","topics","frequencies","examples",...toneFields(config),"fronts"].map(f => configPicker("cards",f)).join("")}${config.sources.includes("mistakes") ? configPicker("cards","status") : ""}</div>
       <div class="builder-footer"><div class="set-size">${configPicker("cards","length")}<span class="match-count">${matchingCount(pool.length)}</span></div>
         <button class="button primary" type="button" data-act="start-cards" data-area="cards" ${count ? "" : "disabled"}>${icon("play",16)}${bilingual("Study " + number.format(count) + (count === 1 ? " card" : " cards"),"카드 " + number.format(count) + "장 학습")}</button></div>
       ${!count ? `<p class="card-help">${config.sources.includes("learning") || config.sources.includes("due") ? "No cards to review in this selection. Choose All entries to study new cards." : "Try another source or change your filters."}</p>` : ""}
     </section>
     <details class="review-timing"><summary>${bilingual("When will my cards come back?","언제 다시 복습하나요?")}</summary><p>${bilingual("Study again puts a card first in your next deck. Know it schedules the next review in 1, 3, 7, 14, 30, then 60 days as you remember it on different days.","‘다시 볼래요’를 고르면 다음 세트에서 먼저 나와요. 다른 날에도 계속 ‘알아요’를 고르면 복습 간격이 1일, 3일, 7일, 14일, 30일, 60일로 늘어나요.")}</p></details>
-    ${paused.length ? `<section class="recent"><h2 class="section-title">Paused decks</h2><div class="history-list">${paused.map(s => `<a class="history-row" href="#cards/${esc(s.id)}"><span class="history-mark">${icon("cards",20)}</span><span><strong>${esc(byId[s.cards[s.ratings.length]].term)}</strong><small>Next card · ${shortDate.format(new Date(s.started))}</small></span><b>${s.ratings.length} / ${number.format(s.cards.length)}</b></a>`).join("")}</div></section>` : ""}`;
+    ${paused.length ? `<section class="recent"><h2 class="section-title">${bilingual("Paused decks","학습 중인 카드 세트")}</h2><div class="history-list">${paused.map(s => `<a class="history-row" href="#cards/${esc(s.id)}"><span class="history-mark">${icon("cards",20)}</span><span><strong>${esc(byId[s.cards[s.ratings.length]].term)}</strong><small>${bilingual("Next card","다음 카드")} · ${dates().short.format(new Date(s.started))}</small></span><b>${s.ratings.length} / ${number.format(s.cards.length)}</b></a>`).join("")}</div></section>` : ""}`;
 }
 function cardSession(s) {
   const index = s.ratings.length;
@@ -397,22 +434,26 @@ function cardSession(s) {
     <section class="study-card ${s.revealed ? "revealed" : ""}" aria-label="Flashcard"><div class="card-top"><span class="type-label ${q.mode}"><span></span>${modes[q.mode].title}</span>${frequencyTag(q)}${saveControl(q,true,!s.revealed)}</div>
       <div class="flash-word"><span class="eyebrow">${promptLanguage}</span><h2 lang="${fromKorean ? "ko" : "en"}">${esc(front)}</h2>${tools}</div>
       ${s.revealed ? `<div class="card-answer" aria-live="polite"><span class="eyebrow">${answerLanguage}</span><h3 lang="${fromKorean ? "en" : "ko"}">${esc(back)}</h3><p>${esc(q.meaning)}${q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p>
-        <div class="phrase-example">${exampleMarkup(q)}${listenControl(q)}</div></div>` : ""}
+        <div class="phrase-example">${exampleMarkup(q)}${listenControl(q)}</div>${toneComparison(q)}</div>` : ""}
       <div class="turn-card"><button type="button" class="button subtle" data-act="flip">${icon("retry",16)}${s.revealed ? bilingual("Show front","앞면 보기") : bilingual("Show answer","정답 보기")}</button></div>
     </section><div class="card-ratings"><button type="button" class="rate-again" data-act="rate" data-value="learning">${icon("retry",17)}${bilingual("Study again","다시 볼래요")}</button><button type="button" class="rate-known" data-act="rate" data-value="known">${icon("check",17)}${bilingual("Know it","알아요")}</button></div>
-    <div class="card-foot"><span>${reviewDate ? esc(cardStatus(reviewDate)) : bilingual("New card","새 카드")}</span><span class="keyboard-note">Space to flip · ← Study again · → Know it</span></div></div>`;
+    <div class="card-foot"><span>${reviewDate ? esc(cardStatus(reviewDate)) : bilingual("New card","새 카드")}</span><span class="keyboard-note">${bilingual("Space to flip · ← Study again · → Know it","스페이스바로 뒤집기 · ← 다시 보기 · → 알아요")}</span></div></div>`;
 }
 function dayOffset(offset) { return new Date(Date.parse(dateKey() + "T12:00:00+09:00") + offset * 86400000); }
 
 function sessionTitle(a) {
   if (["speaking","speaking-collection"].includes(a.kind)) return bilingual(...activities.speaking.name);
+  if (a.title === "Tone practice") return bilingual("Tone practice","말투 연습");
   if (a.kind === "reply") return bilingual("Practice this reply","이 대답 연습하기");
   if (a.kind === "mistake" || a.kind === "review") return bilingual(a.title,"다시 연습하기");
-  return a.title;
+  const translated = {"Your practice set":"내 연습 세트","Phrasebook practice":"표현집 연습","Bookmark practice":"북마크 연습","Mistake notebook":"오답노트","Daily frequency mix":"오늘의 빈도별 퀴즈"};
+  return bilingual(a.title,translated[a.title]);
 }
+const sessionKinds = {daily:["Daily mix","오늘의 퀴즈"],mix:["Mixed practice","맞춤 연습"],collection:["Phrasebook practice","표현집 연습"],
+  review:["Mistake review","오답 복습"],saved:["Bookmarks","북마크"],mistake:["Mistake review","오답 복습"]};
 function kindLabel(kind) {
   if (["speaking","speaking-collection","reply"].includes(kind)) return bilingual("Sentence practice","문장 연습");
-  return ({daily:"Daily mix", mix:"Mixed practice", collection:"Phrasebook practice", review:"Mistake review", saved:"Bookmarks", mistake:"Mistake review"})[kind] || modes[kind]?.title || "Practice";
+  return modes[kind] ? bilingual(modes[kind].title,skillKorean[kind]) : bilingual(...(sessionKinds[kind] || ["Practice","연습"]));
 }
 
 function progressPage() {
@@ -437,7 +478,7 @@ function progressPage() {
     let n = 0, right = 0;
     for (const a of records) a.deck.forEach((item, i) => { if (item.form !== "sentence" && byId[item.id].mode === key) { n++; if (a.answers[i] === 0) right++; } });
     const pct = n ? Math.round(right / n * 100) : 0;
-    return `<div class="skill-stat ${key}"><div><span>${mode.title}</span><span>${n ? pct + "%" : "No answers yet"}</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
+    return `<div class="skill-stat ${key}"><div><span>${bilingual(mode.title,skillKorean[key])}</span><span>${n ? pct + "%" : bilingual("No answers yet","아직 푼 문제가 없어요")}</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
   }).join("");
   const sessions = [
     ...records.map(a => ({time:a.finished,href:"#results/" + a.id,title:sessionTitle(a),kind:kindLabel(a.kind),
@@ -447,34 +488,43 @@ function progressPage() {
       symbol:"cards",count:number.format(s.ratings.length) + bilingual(" cards","장")}))
   ].sort((a,b) => b.time - a.time);
   const historyRows = sessions.map(s => `<a href="${esc(s.href)}" class="history-row"><span class="history-mark">${icon(s.symbol,22)}</span><span><strong>${esc(s.title)}</strong>
-    <small>${shortDate.format(new Date(s.time))} · ${esc(s.kind)}</small></span><b>${esc(s.count)}</b></a>`).join("");
+    <small>${dates().short.format(new Date(s.time))} · ${esc(s.kind)}</small></span><b>${esc(s.count)}</b></a>`).join("");
   return `${pageHeading(bilingual("Your progress","학습 기록"),bilingual("Your quizzes, speaking practice, and flashcards in this browser.","이 브라우저에 저장된 퀴즈, 문장 연습, 플래시카드 기록이에요."))}
     <div class="stats-grid progress-stats">
       <div class="stat"><span>${icon("list",19)}${bilingual("Sessions completed","완료한 세션")}</span><strong>${number.format(sessions.length)}</strong></div>
-      <div class="stat"><span>${icon("check",19)}${bilingual("Quiz accuracy","퀴즈 정답률")}</span><strong>${total ? Math.round(correct / total * 100) + "%" : "—"}</strong><small>${correct} of ${total} correct</small></div>
+      <div class="stat"><span>${icon("check",19)}${bilingual("Quiz accuracy","퀴즈 정답률")}</span><strong>${total ? Math.round(correct / total * 100) + "%" : "—"}</strong><small>${bilingual(correct + " of " + total + " correct",total + "문제 중 " + correct + "개 정답")}</small></div>
       <div class="stat"><span>${icon("chat",19)}${bilingual("Speaking practice","문장 연습")}</span><strong>${number.format(spoken)}</strong><small>${bilingual(ready + " marked ready to say","말할 수 있는 문장 " + ready + "개")}</small></div>
-      <div class="stat"><span>${icon("flame",19)}Current streak</span><strong>${streak} <small>${streak === 1 ? "day" : "days"}</small></strong></div>
+      <div class="stat"><span>${icon("flame",19)}${bilingual("Current streak","연속 학습")}</span><strong>${streak} <small>${bilingual(streak === 1 ? "day" : "days","일")}</small></strong></div>
     </div>
     ${reviewLinks()}
-    <section class="card-progress"><h2 class="section-title">Flashcard review</h2><div class="pile-links">${[["learning","Study again"],["due","Due now"],["known","Known"]].map(([id,label]) => `<a href="#cards/${id}"><span>${bilingual(label,filterTables.sources[id][1])}</span><strong>${number.format(cardCounts[id])}</strong></a>`).join("")}</div></section>
+    <section class="card-progress"><h2 class="section-title">${bilingual("Flashcard review","플래시카드 복습")}</h2><div class="pile-links">${[["learning","Study again"],["due","Due now"],["known","Known"]].map(([id,label]) => `<a href="#cards/${id}"><span>${bilingual(label,filterTables.sources[id][1])}</span><strong>${number.format(cardCounts[id])}</strong></a>`).join("")}</div></section>
     <div class="progress-grid">
-      <section class="panel"><h2>Last 7 days</h2><p class="panel-caption">${bilingual("Quiz answers, speaking prompts, and flashcards studied","완료한 퀴즈 문항, 문장 연습, 학습한 플래시카드")}</p>
-        <div class="week-chart">${week.map((d,i) => `<div class="day-bar ${i === 6 ? "is-today" : ""}" aria-label="${dateFormat.format(d.date)}: ${d.count} items studied"><span>${d.count}</span><div class="bar-space"><i style="height:${Math.max(2, d.count / max * 100)}%;opacity:${d.count ? "1" : ".22"}"></i></div><small>${d.date.toLocaleDateString("en-US",{weekday:"short",timeZone:"Asia/Seoul"})}</small></div>`).join("")}</div>
+      <section class="panel"><h2>${bilingual("Last 7 days","최근 7일")}</h2><p class="panel-caption">${bilingual("Quiz answers, speaking prompts, and flashcards studied","완료한 퀴즈 문항, 문장 연습, 학습한 플래시카드")}</p>
+        <div class="week-chart">${week.map((d,i) => `<div class="day-bar ${i === 6 ? "is-today" : ""}" aria-label="${dates().long.format(d.date)} · ${bilingual(d.count + " items studied",d.count + "개 학습")}"><span>${d.count}</span><div class="bar-space"><i style="height:${Math.max(2, d.count / max * 100)}%;opacity:${d.count ? "1" : ".22"}"></i></div><small>${dates().weekday.format(d.date)}</small></div>`).join("")}</div>
       </section>
-      <section class="panel"><h2>Accuracy by skill</h2><p class="panel-caption">Includes daily mixes and review sessions</p>${skillRows}</section>
+      <section class="panel"><h2>${bilingual("Accuracy by skill","유형별 정답률")}</h2><p class="panel-caption">${bilingual("Includes daily mixes and review sessions","오늘의 퀴즈와 복습 세트를 포함해요.")}</p>${skillRows}</section>
     </div>
-    <section class="recent"><h2 class="section-title">${bilingual("Session history","세션 기록")}</h2>${sessions.length ? `<div class="history-list">${historyRows}</div>` : `<div class="empty compact"><h3>Your first session starts here</h3><p>${bilingual("Finish a quiz, speaking set, or flashcard deck to revisit it here.","퀴즈, 문장 연습, 플래시카드 세트를 마치면 여기서 다시 볼 수 있어요.")}</p><button type="button" class="button primary" data-act="start" data-kind="daily">${icon("play",15)}Start daily mix</button></div>`}</section>`;
+    <section class="recent"><h2 class="section-title">${bilingual("Session history","세션 기록")}</h2>${sessions.length ? `<div class="history-list">${historyRows}</div>` : `<div class="empty compact"><h3>${bilingual("Your first session starts here","첫 세션을 시작해 보세요")}</h3><p>${bilingual("Finish a quiz, speaking set, or flashcard deck to revisit it here.","퀴즈, 문장 연습, 플래시카드 세트를 마치면 여기서 다시 볼 수 있어요.")}</p><button type="button" class="button primary" data-act="start" data-kind="daily">${icon("play",15)}${bilingual("Start daily mix","오늘의 퀴즈 시작")}</button></div>`}</section>`;
 }
 
 function markedLine(q) {
   return `${esc(q.before)}<mark>${esc(q.surface)}</mark>${esc(q.after)}`;
 }
-function sceneText(q,item) {
+function partnerTurn(q,item) {
+  const {partner,partnerKo} = q.dialogue;
+  const listen = canSpeak ? `<button class="round-button" type="button" data-act="voice" data-value="partner" data-id="${q.id}" data-sample="${item.sample ?? 0}" aria-label="${bilingual("Listen to your partner","상대방 대사 듣기")}">${icon("audio",16)}</button>` : "";
+  return `<div class="partner-turn"><div class="turn-label">${icon("chat",16)}${bilingual("Your partner","상대방")}${listen}</div><p lang="en">${esc(partner)}</p>${korean(partnerKo)}</div>`;
+}
+function sceneText(q,item,practiceCue = false) {
   if (item.form === "sentence") {
-    const d = q.dialogue;
-    return `<div class="sentence-cue">${d ? `<div class="partner-turn"><div class="turn-label">${icon("chat",16)}${bilingual("Your partner","상대방")}${canSpeak ? `<button class="round-button" type="button" data-act="voice" data-value="partner" data-id="${q.id}" data-sample="${item.sample ?? 0}" aria-label="${bilingual("Listen to your partner","상대방 대사 듣기")}">${icon("audio",16)}</button>` : ""}</div><p lang="en">${esc(d.partner)}</p>${korean(d.partnerKo)}</div>` : ""}
-      <div class="cue-turn"><span class="turn-label">${d ? bilingual("Your reply · 한국어","내 대답 · 한국어") : bilingual("Say this in English","영어로 말해 보세요")}</span><p lang="ko">${esc(q.scene)}</p></div></div>`;
+    const d = q.dialogue, toggle = d && practiceCue;
+    const showCue = !toggle || showDialogueCue();
+    return `<div class="sentence-cue">${d ? partnerTurn(q,item) : ""}
+      <div class="cue-turn"><div class="cue-heading"><span class="turn-label">${d ? bilingual("Your reply","내 대답") : bilingual("Say this in English","영어로 말해 보세요")}</span>
+        ${toggle ? `<button type="button" class="cue-toggle" data-act="toggle-cue" aria-expanded="${showCue}" aria-controls="reply-cue">${showCue ? bilingual("Hide Korean cue","한국어 힌트 숨기기") : bilingual("Show Korean cue","한국어 힌트 보기")}</button>` : ""}</div>
+        ${showCue ? `<p${toggle ? ' id="reply-cue"' : ""} lang="ko">${esc(q.scene)}</p>` : `<span id="reply-cue" hidden></span><p class="open-reply">${bilingual("Answer your partner in your own words.","자신의 말로 상대방에게 답해 보세요.")}</p>`}</div></div>`;
   }
+  if (item.form === "tone") return `<div class="tone-partner">${partnerTurn(q,item)}</div>`;
   if (Object.hasOwn(wordFormats,item.form)) return `<p class="quiz-term" lang="${item.form === "ko-en" ? "ko" : "en"}">${esc(q.scene)}</p>`;
   if (item.form === "contrast") {
     const other = inContext(byId[item.peers[0]],item.peerSamples?.[0]);
@@ -496,6 +546,7 @@ function reasoning(q,item,answer) {
   return html;
 }
 function modelAnswer(q) {
+  if (q.form === "tone") return `<p class="answer-detail"><span>${bilingual(...tones[q.tone.key].slice(0,2))}</span><strong lang="en">${esc(q.options[0])}</strong>${korean(q.ko.options[0])}</p>`;
   if (q.form === "sentence") return `<p class="answer-detail"><span>${bilingual("One way to say it","이렇게 말할 수 있어요")}</span><strong lang="en">${esc(q.model)}</strong></p>`;
   if (isTranslation(q.form)) {
     return `<p class="answer-detail"><span>${bilingual("Matching pair","같은 뜻의 표현")}</span><strong lang="en">${esc(q.term)}</strong><strong lang="ko">${esc(q.ko.term)}</strong></p>`;
@@ -503,7 +554,11 @@ function modelAnswer(q) {
   return `<p class="answer-detail"><span>${q.form === "recall" ? bilingual("Target wording","목표 표현") : bilingual("Best answer","정답")}</span><strong>${esc(q.options[0])}</strong>${korean(q.ko.options[0])}</p>`;
 }
 function exampleTools(q,item) {
-  if (item.form === "sentence") return `<div class="entry-tools">${modelAudio(q,item)}${saveControl(q)}</div>`;
+  if (item.form === "tone") {
+    const audio = canSpeak ? [["model",bilingual("Original reply","원래 대답")],["alternate",bilingual(...tones[q.tone.key].slice(0,2))]].map(([part,label]) => `<button type="button" class="button subtle small audio-action" data-act="voice" data-value="${part}" data-id="${q.id}">${icon("audio",15)}${esc(label)}</button>`).join("") : "";
+    return `<div class="entry-tools">${audio}${saveControl(q)}</div>`;
+  }
+  if (item.form === "sentence") return `${toneComparison(q)}<div class="entry-tools">${modelAudio(q,item)}${saveControl(q)}</div>`;
   return `${exampleMarkup(q)}<div class="entry-tools">${listenControl(q,item.sample)}${saveControl(q)}</div>`;
 }
 
@@ -533,9 +588,9 @@ function refreshRecorder() {
 function sentencePanel(a,q,item) {
   const revealed = a.revealedIndex === a.index;
   return `<section class="question-panel sentence-panel" aria-label="${bilingual("Sentence practice","문장 연습")}">
-    ${sceneText(q,item)}
+    ${sceneText(q,item,!revealed)}
     ${revealed ? `<div class="model-compare" tabindex="-1" id="sentence-model">${a.draft?.trim() ? `<p class="your-version"><span>${bilingual("Your version","내가 쓴 문장")}</span><span lang="en">${esc(a.draft.trim())}</span></p>` : ""}
-      ${modelAnswer(q)}<div class="entry-tools">${modelAudio(q,item)}</div><div id="local-recording" tabindex="-1">${recorderControls()}</div></div>
+      ${modelAnswer(q)}<div class="entry-tools">${modelAudio(q,item)}</div>${toneComparison(q)}<div id="local-recording" tabindex="-1">${recorderControls()}</div></div>
       <div class="sentence-decision"><p>${bilingual("Did your version get the idea across?","내가 한 말로 뜻이 잘 전달됐나요?")}</p>
       <div class="decision-buttons"><button type="button" class="button subtle" data-act="sentence-rate" data-value="again">${icon("retry",16)}${bilingual("Review again","다시 연습할래요")}</button>
       <button type="button" class="button primary" data-act="sentence-rate" data-value="ready">${icon("check",16)}${bilingual("I could say this","말할 수 있어요")}</button></div></div>`
@@ -571,13 +626,13 @@ function quizPage(a) {
     ${answered ? "" : `<details class="word-hint"><summary>Show word pattern</summary><p>${esc(wordPattern)}</p></details>`}` : "";
   const feedback = answered ? `<div class="feedback ${correct ? "positive" : "negative"}" tabindex="-1" id="feedback">
     <h3>${icon(correct ? "check" : "book",19)}${correct ? bilingual("That’s right.","맞았어요.") : typed ? bilingual("Compare your wording","표현을 비교해 보세요") : bilingual("A closer look","정답을 확인해 보세요")}</h3>
-    ${!correct || typed || Object.hasOwn(wordFormats,q.form) ? modelAnswer(q) : ""}${reasoning(q,current,selection)}
+    ${!correct || typed || q.form === "tone" || Object.hasOwn(wordFormats,q.form) ? modelAnswer(q) : ""}${reasoning(q,current,selection)}
     ${!correct ? `<a class="notebook-link" href="#phrasebook/mistakes">${bilingual("Open mistake notebook","오답노트 열기")}</a>` : ""}<div class="feedback-example">${exampleTools(q,current)}</div></div>` : "";
   return `${shell}
     <section class="question-panel"><div class="situation"><span class="eyebrow">${Object.hasOwn(wordFormats,q.form) ? (q.form === "ko-en" ? "한국어" : "English") : formats[q.form]?.[0] || "The situation"}</span>${sceneText(q,current)}
       ${q.hint ? `<div class="meaning-cue"><strong>Meaning</strong> ${esc(q.hint)}${korean(q.ko.hint)}</div>` : ""}</div>
       <fieldset class="answer-set"><legend>${esc(q.ask)}${korean(q.ko.ask)}</legend>${typed ? written : `<div class="options">${options}</div>`}</fieldset>
-      ${feedback}<div class="quiz-actions">${typed && !answered ? `<button type="button" class="text-button" data-act="skip">Show target answer</button>` : `<span class="keyboard-note">${answered ? "" : "Use A–D to choose an answer."}</span>`}
+      ${feedback}<div class="quiz-actions">${typed && !answered ? `<button type="button" class="text-button" data-act="skip">Show target answer</button>` : `<span class="keyboard-note">${answered ? "" : "Use A–" + letters[current.order.length - 1] + " to choose an answer."}</span>`}
         <button class="button primary" id="quiz-action" type="button" data-act="${answered ? "next" : "check"}" ${!answered && (typed ? !(a.draft || "").trim() : selection === null) ? "disabled" : ""}>${answered ? a.index + 1 === a.deck.length ? bilingual("See results","결과 보기") : bilingual("Next question","다음 문제") : bilingual("Check answer","정답 확인")}</button></div>
     </section></div>`;
 }
@@ -607,6 +662,10 @@ function resultsPage(a) {
 function render(focus = false) {
   const openPanels = [...main.querySelectorAll("details[data-disclosure][open]")].map(el => el.id);
   prefs = preferences();
+  const themeLabel = bilingual("Color theme","화면 테마");
+  themeChoice.setAttribute("aria-label",themeLabel);
+  themeChoice.parentElement.title = themeLabel;
+  for (const [index,label] of [bilingual("System","기기 설정"),bilingual("Light","라이트"),bilingual("Dark","다크")].entries()) themeChoice.options[index].textContent = label;
   const translation = document.querySelector("#korean-toggle");
   translation.setAttribute("aria-pressed",String(prefs.korean));
   translation.setAttribute("aria-label",prefs.korean ? "한국어 번역 숨기기" : "한국어 번역 보기");
@@ -637,8 +696,8 @@ function render(focus = false) {
   nav.innerHTML = sections.map(([key, label, symbol]) => `<a href="#${key}" ${section === key ? 'aria-current="page"' : ""}>${icon(symbol,17)}<span>${bilingual(label,({practice:"연습",phrasebook:"표현집",cards:"플래시카드",progress:"학습 기록"})[key])}</span></a>`).join("");
   const streak = currentStreak();
   const streakLink = document.querySelector("#streak");
-  streakLink.innerHTML = `${icon("flame",18)}<span>${streak}<span class="streak-suffix"> day streak</span></span>`;
-  streakLink.setAttribute("aria-label", `${streak} day streak. View progress.`);
+  streakLink.innerHTML = `${icon("flame",18)}<span>${streak}<span class="streak-suffix">${bilingual(" day streak","일 연속")}</span></span>`;
+  streakLink.setAttribute("aria-label", bilingual(streak + " day streak. View progress.",streak + "일 연속 학습. 학습 기록 보기"));
   main.innerHTML = (!storageAvailable() ? '<p class="storage-note" role="status">Browser storage is unavailable or full. New progress is kept for this visit.</p>' : "") + html;
   if (section === "phrasebook") libraryContent();
   for (const panelId of openPanels) { const panel = document.getElementById(panelId); if (panel) panel.open = true; }
@@ -664,7 +723,7 @@ function openOptions(button) {
   } else {
     const allowed = optionsFor(area,field);
     const both = field === "forms";
-    body = `<p class="dialog-help">${bilingual("Choose one or more.","여러 개를 고를 수 있어요.")}</p>${field === "frequencies" ? frequencyHelp() : ""}
+    body = `<p class="dialog-help">${field === "tones" ? bilingual("Choose one or more tones for the alternate reply.","다른 대답에서 연습하고 싶은 말투를 하나 이상 골라 보세요.") : bilingual("Choose one or more.","여러 개를 고를 수 있어요.")}</p>${field === "frequencies" ? frequencyHelp() : ""}
       <div class="dialog-shortcuts"><button type="button" class="choice-chip" data-act="all-options" aria-pressed="${!current.length}">${esc(allLabel(field))}</button>
       ${both ? `<button type="button" class="choice-chip" data-act="translation-pair" aria-pressed="${current.join("+") === "en-ko+ko-en"}">${bilingual("Both directions","양방향 번역")}</button>` : ""}</div>
       <div class="option-list ${allowed.length > 10 ? "many-options" : ""}">${allowed.map(id => `<label class="dialog-option"><input type="checkbox" name="option" value="${esc(id)}" ${current.includes(id) ? "checked" : ""}>${esc(bilingual(...filterTables[field][id].slice(0,2)))}</label>`).join("")}</div>`;
@@ -721,7 +780,7 @@ dialog.addEventListener("click",event => {
 function applyLibraryRoute() {
   const [route,source] = location.hash.slice(1).split("/");
   if (route === "cards" && optionsFor("cards","sources").includes(source)) {
-    setOptions("cards",{sources:[source],levels:[],topics:[],skills:[],frequencies:[],status:[],examples:[]});
+    setOptions("cards",{sources:[source],levels:[],topics:[],skills:[],frequencies:[],status:[],tones:[],examples:[]});
     window.history.replaceState(null,"","#cards"); return;
   }
   if (route === "practice" && source === "speaking") {
@@ -732,12 +791,13 @@ function applyLibraryRoute() {
   }
   if (route === "phrasebook" && source === "dialogues") {
     library.search = ""; library.limit = 12;
-    setOptions("library",{sources:[],skills:[],topics:[],levels:[],frequencies:[],status:[],examples:["dialogue"]});
+    setOptions("library",{sources:[],skills:[],topics:[],levels:[],frequencies:[],status:[],tones:[],examples:["dialogue"]});
     window.history.replaceState(null,"","#phrasebook"); return;
   }
   if (route !== "phrasebook" || !optionsFor("library","sources").includes(source)) return;
   library.search = ""; library.limit = 12;
-  setOptions("library",{sources:[source],levels:[],topics:[],skills:[],frequencies:[],status:[],examples:[]});
+  if (source === "tone") setActivity("library","quiz");
+  setOptions("library",{sources:[source],levels:[],topics:[],skills:[],frequencies:[],status:[],tones:[],examples:[],...(source === "tone" ? {forms:["tone"]} : {})});
   window.history.replaceState(null,"","#phrasebook");
 }
 
@@ -778,7 +838,7 @@ function speak(id,sample,part = "example",button) {
   main.querySelector("#local-recording audio")?.pause();
   speechSynthesis.cancel();
   const entry = inContext(byId[id],sample);
-  const line = part === "term" ? entry.term : part === "partner" ? entry.dialogue?.partner :
+  const line = part === "term" ? entry.term : part === "alternate" ? entry.tone?.reply : part === "partner" ? entry.dialogue?.partner :
     ["model","slow"].includes(part) ? entry.dialogue?.reply ?? entry.example :
     entry.dialogue ? entry.dialogue.partner + " " + entry.dialogue.reply : entry.example;
   if (!line) return;
@@ -824,6 +884,11 @@ document.addEventListener("click", event => {
     }
     render(); document.getElementById(button.id)?.focus({preventScroll:true}); return;
   }
+  if (act === "toggle-cue") {
+    setDialogueCue(!showDialogueCue()); render();
+    main.querySelector('[data-act="toggle-cue"]')?.focus({preventScroll:true});
+    return;
+  }
   if (act === "single-reply") {
     const a = findAttempt("reply",id) || newAttempt("reply",id);
     if (a) go("#study/" + a.id);
@@ -859,12 +924,12 @@ document.addEventListener("click", event => {
   if (act === "save") refreshSaved(id);
   if (act === "listen") speak(id,Number(button.dataset.sample) || 0);
   if (act === "reset-practice") {
-    setOptions("practice",{topics:[],levels:[],skills:[],frequencies:[],sources:[],status:[],examples:[]});
+    setOptions("practice",{topics:[],levels:[],skills:[],frequencies:[],sources:[],status:[],tones:[],examples:[]});
     render(); document.getElementById("practice-skills-all")?.focus({preventScroll:true});
   }
   if (act === "clear-search") {
     library.search = ""; library.limit = 12;
-    setOptions("library",{levels:[],topics:[],skills:[],frequencies:[],sources:[],status:[],examples:[]});
+    setOptions("library",{levels:[],topics:[],skills:[],frequencies:[],sources:[],status:[],tones:[],examples:[]});
     render(); main.querySelector("#phrase-search")?.focus();
   }
   if (act === "retry-one") {

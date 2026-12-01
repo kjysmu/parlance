@@ -1,5 +1,5 @@
-import { byId, formats, frequencies, groupKey, groups, latestIds, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=6";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=6";
+import { byId, formats, frequencies, groupKey, groups, latestIds, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=7";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=7";
 
 const prefix = "parlance.v1.";
 const dayMs = 86400000;
@@ -54,6 +54,8 @@ function keys(group) {
 }
 
 export const storageAvailable = () => Boolean(storage) && !memory.size;
+export const showDialogueCue = () => read("dialogueCue") !== false;
+export const setDialogueCue = visible => write("dialogueCue",Boolean(visible));
 export function isSaved(id) { return read("saved." + id) === true; }
 export function getSaved() { return keys("saved.").filter(key => read(key) === true).map(key => byId[key.slice(6)]).filter(Boolean); }
 export function toggleSaved(id) {
@@ -85,8 +87,8 @@ export function setActivity(area,mode) {
 }
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes),
-  forms:questionForms, frequencies:Object.keys(frequencies), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
-  sources:["latest","bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
+  forms:questionForms, frequencies:Object.keys(frequencies), tones:Object.keys(tones), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
+  sources:["latest","tone","bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
   return area === "daily" && field === "forms" ? wordChoices : optionIds[field];
@@ -122,7 +124,7 @@ export function preferences() {
   const format = value.edition === quizEdition && Object.hasOwn(formats,value.format) ? value.format : "definition";
   const wordFormat = Object.hasOwn(wordFormats,value.wordFormat) ? value.wordFormat : "definition";
   const length = validLength(value.length,6);
-  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],frequencies:[],examples:[],forms:oldForms(format),sources:[],status:[],length};
+  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],length};
   return {edition:quizEdition,korean:value.korean === true,level,dailyLevel,topic,format,wordFormat,length,
     practice:readConfig("practice",value.practice,defaults),
     library:readConfig("library",value.library,{...defaults,levels:[],topics:[],forms:oldForms(wordFormat),length}),
@@ -132,6 +134,16 @@ export function preferences() {
 export function setOptions(area,changes) {
   if (!["practice","library","daily","cards"].includes(area)) return;
   const prefs = preferences();
+  if (area === "library" && Array.isArray(changes.sources)) {
+    const wasTone = prefs.library.sources.join() === "tone", isTone = changes.sources.join() === "tone";
+    if (isTone && !wasTone) {
+      write("library.beforeTone",prefs.library.forms);
+      changes = {forms:["tone"],...changes};
+    } else if (wasTone && !isTone && prefs.library.forms.join() === "tone") {
+      const previous = read("library.beforeTone");
+      if (Array.isArray(previous)) changes = {forms:previous,...changes};
+    }
+  }
   prefs[area] = readConfig(area,{...prefs[area],...changes},prefs[area]);
   write("preferences",prefs);
 }
@@ -178,15 +190,15 @@ export function matchingEntries(config, entries = questions, forQuiz = true) {
   const missed = config.sources.includes("mistakes") ? getMistakes() : null;
   const ratings = config.sources.some(id => ["learning","due","known"].includes(id)) ? getCardRatings() : null;
   const today = ratings ? dayNumber(dateKey()) : 0;
-  const anyExampleAllowed = !config.forms.length || config.forms.some(id => id === "sentence" || wordChoices.includes(id));
   return entries.filter(q => {
     if (!includes(config.levels,q.level) || !includes(config.skills,q.mode) || !includes(config.topics,q.topic) || !includes(config.frequencies,q.frequency)) return false;
+    if (config.tones?.length && !config.tones.includes(q.tone?.key)) return false;
     if (config.examples?.length && !config.examples.includes(q.dialogue ? "dialogue" : "sentence")) return false;
     const mistake = missed?.get(q.id);
     const rating = ratings?.get(q.id);
     const inCards = rating && (config.sources.includes(rating.state) || (config.sources.includes("due") && rating.due <= today));
-    const inSource = !config.sources.length || (config.sources.includes("latest") && latestIds.has(q.id)) || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
-    return inSource && (!forQuiz || q.surface || anyExampleAllowed);
+    const inSource = !config.sources.length || (config.sources.includes("latest") && latestIds.has(q.id)) || (config.sources.includes("tone") && toneIds.has(q.id)) || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
+    return inSource && (!forQuiz || !config.forms.length || config.forms.some(form => supportsForm(q,form)));
   });
 }
 export function practicePool(kind, settings = preferences()) {
@@ -195,7 +207,7 @@ export function practicePool(kind, settings = preferences()) {
 }
 function configScope(config) {
   return JSON.stringify([config.levels,config.topics,config.skills,config.frequencies,config.forms,config.sources,
-    config.sources.includes("mistakes") ? config.status : [],config.length,...(config.examples?.length ? [config.examples] : [])]);
+    config.sources.includes("mistakes") ? config.status : [],config.length,...(config.examples?.length ? [config.examples] : []),...(config.tones?.length ? [config.tones] : [])]);
 }
 
 // Long sets store their fixed deck once. Selecting an answer only rewrites the progress record.
@@ -232,14 +244,24 @@ function saveAttempt(record) {
   } else write(key,progress);
 }
 
+function validQuizItem(item) {
+  const entry = byId[item?.id];
+  if (!entry || !Array.isArray(item.order)) return false;
+  if (item.form === "tone") {
+    return Boolean(entry.tone) && item.order.length === 2 && item.order.includes(0) && item.order.includes(1) &&
+      Array.isArray(item.peers) && item.peers.length === 0;
+  }
+  if (item.order.length !== 4) return false;
+  return !item.form || (questionForms.includes(item.form) && Array.isArray(item.peers) &&
+    item.peers.length === (item.form === "sentence" ? 0 : 3) && item.peers.every(id => byId[id]));
+}
 export function getAttempt(id) {
   const record = read("attempt." + id);
   if (!record || record.id !== id) return null;
   if (!record.deck) record.deck = loadDeck(id);
   if (!Array.isArray(record.deck) || !record.deck.length ||
       !Array.isArray(record.answers) || !Number.isInteger(record.index) || record.index < 0 ||
-      record.index >= record.deck.length || !record.deck.every(q => byId[q.id] && Array.isArray(q.order) && q.order.length === 4 &&
-        (!q.form || (questionForms.includes(q.form) && Array.isArray(q.peers) && q.peers.length === (q.form === "sentence" ? 0 : 3) && q.peers.every(id => byId[id]))))) return null;
+      record.index >= record.deck.length || !record.deck.every(validQuizItem)) return null;
   return record;
 }
 
@@ -283,7 +305,7 @@ export function getMistakes() {
 const timestamp = attempt => attempt.finished || attempt.started;
 export function history() { return attempts().filter(a => a.finished).sort((a, b) => b.finished - a.finished); }
 function legacyScopeMatches(a,config,sourceId) {
-  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length) return false;
+  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length || config.tones?.length) return false;
   const [level,topic,length,format] = a.scope.split("/");
   if (Number(length) !== config.length) return false;
   const same = (actual,expected) => actual.join() === expected.join();
@@ -334,7 +356,7 @@ function balancedDeck(pool, config) {
   const styles = config.forms.length ? config.forms : shuffle(questionForms);
   const times = new Map();
   return selected.map(entry => {
-    const compatible = entry.surface ? styles : styles.filter(id => id === "sentence" || wordChoices.includes(id));
+    const compatible = styles.filter(id => supportsForm(entry,id));
     const form = compatible.reduce((best,id) => (times.get(id) || 0) < (times.get(best) || 0) ? id : best);
     times.set(form,(times.get(form) || 0) + 1);
     return makeItem(entry,form);
@@ -420,7 +442,7 @@ export function newAttempt(kind, sourceId, collection) {
     const eligible = matchingEntries(kind === "saved" ? {...config,sources:["bookmarks"]} : config,pool);
     deck = balancedDeck(eligible,config);
     title = kind === "saved" || config.sources.join() === "bookmarks" ? "Bookmark practice"
-      : config.sources.join() === "mistakes" ? "Mistake notebook" : "Phrasebook practice";
+      : config.sources.join() === "mistakes" ? "Mistake notebook" : config.forms.join() === "tone" ? "Tone practice" : "Phrasebook practice";
   } else if (kind === "mix" || Object.hasOwn(modes,kind)) {
     deck = balancedDeck(practicePool(kind,prefs),config);
     title = kind !== "mix" ? modes[kind].title : config.topics.length === 1 ? topics[config.topics[0]][0] : "Your practice set";
