@@ -21,6 +21,9 @@ import callsNews from "./calls-news.mjs?v=7";
 import careersFeedback from "./careers-feedback.mjs?v=8";
 import ticketsShortbreaks from "./tickets-shortbreaks.mjs?v=8";
 import volunteeringGroups from "./volunteering-groups.mjs?v=8";
+import childcareSubscriptions from "./childcare-subscriptions.mjs?v=9";
+import airportsSalons from "./airports-salons.mjs?v=9";
+import datingPhotos from "./dating-photos.mjs?v=9";
 import usageFrequency from "./usage-frequency.mjs?v=6";
 
 export { modes };
@@ -67,7 +70,13 @@ export const topics = {
   clothes: ["Clothes & personal style","옷과 스타일","Finding your style"],
   hosting: ["Celebrations & hosting","축하와 손님맞이","Having people over"],
   driving: ["Driving & parking","운전과 주차","Behind the wheel"],
-  deliveries: ["Mail & deliveries","우편과 배송","Waiting for a parcel"]
+  deliveries: ["Mail & deliveries","우편과 배송","Waiting for a parcel"],
+  childcare: ["Childcare & school runs","돌봄과 등하원","Picking up the kids"],
+  subscriptions: ["Bills & subscriptions","청구서와 구독","Checking a renewal"],
+  airports: ["Airports & flying","공항과 비행","At the departure gate"],
+  salons: ["Haircuts & salons","미용실과 헤어스타일","In the salon chair"],
+  dating: ["Dating & first dates","데이트와 첫 만남","Getting to know each other"],
+  photos: ["Taking & sharing photos","사진 찍기와 공유","Taking a picture"]
 };
 export const frequencies = {
   everyday:["Very common","매우 자주 쓰임"], common:["Common","자주 쓰임"], situational:["Situational","특정 상황에서 주로 쓰임"]
@@ -92,11 +101,22 @@ export const tones = {
   formal:["More formal","더 격식 있게","Which reply sounds more formal?","어느 쪽이 더 격식 있는 말투인가요?"],
   warmer:["Warmer","더 다정하게","Which reply sounds warmer?","어느 쪽이 더 다정하게 들리나요?"]
 };
+export const listeningFormats = {
+  "listen-word":["Words & expressions","단어와 표현"],
+  "listen-line":["Sentences & replies","문장과 대답"]
+};
+export const isListening = form => Object.hasOwn(listeningFormats,form);
 export const questionForms = Object.keys(formats).filter(id => id !== "mixed" && id !== "both");
 export const isTranslation = form => form === "en-ko" || form === "ko-en";
 export const skillKorean = {vocabulary:"어휘", expressions:"표현", conversation:"회화"};
 const skillCodes = { v:"vocabulary", e:"expressions", c:"conversation" };
 export const normalize = value => String(value).normalize("NFKC").toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g," ").trim();
+
+// Fold typing variations for search while keeping displayed text and durable IDs untouched.
+export function searchKey(value) {
+  return normalize(value).normalize("NFD").replace(/\p{M}+/gu,"").normalize("NFC").replace(/'/g,"")
+    .replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/([가-힣]) +(?=[가-힣])/g,"$1");
+}
 
 function sample(marked, translation, term) {
   const match = marked?.match(/^([^\[\]]*)\[([^\[\]]+)\]([^\[\]]*)$/);
@@ -157,8 +177,8 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
 const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries,
-  realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews];
-const latest = [careersFeedback,ticketsShortbreaks,volunteeringGroups].flatMap(parsePack);
+  realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews,careersFeedback,ticketsShortbreaks,volunteeringGroups];
+const latest = [childcareSubscriptions,airportsSalons,datingPhotos].flatMap(parsePack);
 export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
 export const latestIds = new Set(latest.map(q => q.id));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));

@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=8";
+import { byId, groupKey, groups, isListening, isTranslation, levels, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=9";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -25,15 +25,40 @@ export function directionAt(format, index) {
 }
 const koreanKey = term => normalize(term).replace(/[\s.,!?…]/g,"");
 export function supportsForm(entry,form) {
+  if (isListening(form)) return Boolean(entry.term && entry.ko?.term && entry.example && entry.ko.example);
   if (form === "tone") return Boolean(entry.tone);
   return Boolean(entry.surface) || form === "sentence" || Object.hasOwn(wordFormats,form);
 }
+export function listeningText(entry,form) {
+  if (form === "listen-word") return {lines:[entry.term],meaning:entry.ko.term};
+  const d = entry.dialogue;
+  return d ? {lines:[d.partner,d.reply],meaning:d.replyKo} : {lines:[entry.example],meaning:entry.ko.example};
+}
+
+function makeListeningItem(entry,form,random,sampleIndex) {
+  const pickSample = q => Math.floor(random() * (q.samples?.length || 1));
+  const sample = sampleIndex ?? pickSample(entry), target = inContext(entry,sample);
+  const seen = new Set([koreanKey(listeningText(target,form).meaning)]), peers = [], peerSamples = [];
+  const candidates = shuffle(groups.get(groupKey(entry.topic,entry.level,entry.mode)),random);
+  // Match dialogue replies with other replies when the group has enough of them.
+  if (form === "listen-line") candidates.sort((a,b) => Number(Boolean(b.dialogue) === Boolean(target.dialogue)) - Number(Boolean(a.dialogue) === Boolean(target.dialogue)));
+  for (const other of candidates) {
+    if (other.id === entry.id) continue;
+    const variant = pickSample(other), meaning = koreanKey(listeningText(inContext(other,variant),form).meaning);
+    if (seen.has(meaning)) continue;
+    seen.add(meaning); peers.push(other.id); peerSamples.push(variant);
+    if (peers.length === 3) break;
+  }
+  return {id:entry.id,form,sample,peers,peerSamples,order:shuffle([0,1,2,3],random)};
+}
+
 export function makeItem(entry, format = "definition", random = Math.random, sampleIndex) {
   let form = format;
   if (form === "mixed") {
     const available = questionForms.filter(id => supportsForm(entry,id));
     form = available[Math.floor(random()*available.length)];
   }
+  if (isListening(form)) return makeListeningItem(entry,form,random,sampleIndex);
   if (form === "tone" && entry.tone) return {id:entry.id,form,sample:0,peers:[],peerSamples:[],order:shuffle([0,1],random)};
   if (form === "tone") form = "definition";
   const order = shuffle([0,1,2,3],random);
@@ -152,6 +177,13 @@ export function questionFor(item) {
   const ko = {...q.ko};
   let scene, ask, options, hint;
   let note = q.usage || q.meaning;
+  if (isListening(item.form)) {
+    const target = listeningText(q,item.form), reply = target.lines.length > 1;
+    const [ask,askKo] = item.form === "listen-word" ? ["Which Korean meaning matches what you heard?","들은 단어나 표현과 뜻이 같은 것을 고르세요."] :
+      reply ? ["What does the second speaker say?","두 번째 사람이 한 말과 뜻이 같은 것을 고르세요."] : ["Which Korean sentence matches what you heard?","들은 문장과 뜻이 같은 것을 고르세요."];
+    return {...q,form:item.form,lines:target.lines,scene:target.lines.join("\n"),ask,options:group.map(e => listeningText(e,item.form).meaning),note,
+      ko:{...ko,scene:"",ask:askKo,options:[],note:q.ko.usage || q.ko.meaning}};
+  }
   if (Object.hasOwn(wordFormats,item.form)) {
     const fromKorean = item.form === "ko-en";
     const toKorean = item.form === "en-ko";

@@ -1,0 +1,81 @@
+/* Listening uses a cooler ink alongside the studio's paper and botanical colors. */
+:root {
+  --listen-ink:#235562;
+  --listen-surface:#edf5f4;
+  --listen-border:#bdd4d4;
+  --listen-emblem:#dcece9;
+}
+:root[data-theme="dark"] {
+  --listen-ink:#a1dce0;
+  --listen-surface:#203236;
+  --listen-border:#46636a;
+  --listen-emblem:#2d464a;
+}
+.activity-picker:not(.compact-activities) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.activity-choice.mode-listening { --mode-accent:var(--listen-ink); --mode-tint:var(--listen-surface); }
+.practice-specialties { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+.practice-specialties .tone-feature { margin:0; min-width:0; }
+.listen-feature { background:var(--listen-surface); border-color:var(--listen-border); }
+.listen-feature:hover { border-color:var(--listen-ink); }
+.listen-feature .tone-emblem,.listen-disc { color:var(--listen-ink); background:var(--listen-emblem); border:1px solid var(--listen-border); }
+.listening-page { max-width:1000px; margin-inline:auto; }
+.listening-intro,.listening-prompt,.listen-custom,.listen-report { border:1px solid var(--listen-border); border-radius:16px; background:var(--listen-surface); }
+.listening-intro,.listen-custom,.listen-report { display:flex; gap:17px; align-items:center; padding:21px 25px; }
+.listening-intro h2,.listen-custom h2,.listen-report h2,.listening-lesson h2,.listening-label h2 { font:400 clamp(1.6rem,3vw,2.05rem)/1.14 var(--serif); letter-spacing:-.025em; }
+.listening-intro p,.listen-custom p,.listening-lesson p,.listen-tally span,.listening-label small,.listening-lesson small { color:var(--muted); }
+.listening-intro p,.listen-custom p,.listening-lesson p { margin-top:5px; }
+.listen-disc { display:grid; flex:none; place-items:center; width:47px; height:47px; border-radius:50%; }
+.listen-course { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-top:14px; color:var(--listen-ink); font-size:.875rem; font-weight:600; }
+.listen-course progress { width:85px; height:6px; accent-color:var(--listen-ink); }
+.listen-shelf { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin-block:21px; }
+.listening-lesson { display:flex; flex-direction:column; padding:21px; background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+.listening-lesson h2 { font-size:1.8rem; }
+.listening-lesson > div { margin-top:auto; padding-top:18px; display:flex; flex-wrap:wrap; gap:7px 13px; align-items:center; justify-content:space-between; }
+.listening-lesson small,.listen-tally span { font-size:.875rem; }
+.listen-custom { justify-content:space-between; background:var(--surface); border-color:var(--line); }
+.listen-custom > div { max-width:65ch; }
+.listen-custom > a,.listen-report > a { flex:none; }
+.listen-report { margin:18px 0; }
+.listen-report h2 { margin-top:4px; font-size:1.65rem; }
+.listen-report .minor-heading { color:var(--listen-ink); font-size:.85rem; }
+.listen-tally { display:flex; flex-direction:column; margin-left:auto; }
+.listen-tally strong { font-size:1.25rem; color:var(--listen-ink); }
+.listening-prompt { padding:18px 20px; }
+.listening-label { display:flex; align-items:center; gap:13px; }
+.listening-label small { font-size:.875rem; }
+.listening-label h2 { font-size:1.75rem; }
+.listen-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:15px; }
+.listen-toolbar .button { min-height:41px; }
+.listen-toolbar .button:disabled { opacity:.6; }
+.listening-prompt[data-phase="playing"] .listen-disc { box-shadow:0 0 0 3px var(--listen-surface),0 0 0 5px var(--listen-border); }
+.transcript-toggle { padding:6px; margin-left:auto; text-decoration:underline; text-underline-offset:3px; color:var(--listen-ink); font-weight:600; font-size:.9rem; }
+.listen-status { color:var(--listen-ink); font-size:.9rem; }
+.listen-status:not(:empty) { margin-top:9px; }
+.listen-text { color:var(--ink); }
+.listening-prompt .listen-text:not([hidden]) { margin-top:14px; padding-top:13px; border-top:1px solid var(--listen-border); }
+.listen-text p { line-height:1.5; font-size:1.06rem; }
+.listen-text p + p { margin-top:6px; }
+.listen-speaker { display:inline-grid; place-content:center; min-width:22px; height:22px; margin-right:8px; vertical-align:2px; color:var(--listen-ink); background:var(--listen-emblem); border-radius:6px; font:700 .79rem/1 var(--sans); }
+.question-panel:has(.listening-prompt) .answer-set:disabled { color:var(--ink); }
+.question-panel:has(.listening-prompt) .answer-set:disabled .option { cursor:default; }
+@media(max-width:940px) {
+  .activity-picker:not(.compact-activities) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .listen-shelf { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:720px) {
+  .practice-specialties { grid-template-columns:1fr; gap:8px; }
+  .compact-activities { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .listen-report,.listen-custom { align-items:flex-start; flex-wrap:wrap; }
+}
+@media(max-width:540px) {
+  .activity-picker:not(.compact-activities) .activity-choice { flex-direction:row; justify-content:flex-start; padding:10px; gap:7px; }
+  .listen-shelf { grid-template-columns:1fr; gap:9px; margin-block:14px; }
+  .listening-lesson,.listen-custom,.listening-intro,.listen-report,.listening-prompt { padding:16px; }
+  .listening-intro { align-items:flex-start; gap:12px; }
+  .listen-tally { margin:0; }
+  .listen-report { justify-content:space-between; gap:10px; }
+  .transcript-toggle { margin-left:0; }
+}
+@media(max-width:385px) {
+  .compact-activities { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
