@@ -1,5 +1,5 @@
 import { icon } from "./icons.mjs?v=9";
-import { listeningLessons, recordedAudio, recordedIds } from "./listening-lessons.mjs?v=10";
+import { listeningLessons, recordedAudio, recordedIds } from "./listening-lessons.mjs?v=11";
 
 const lessonNotes = {
   airports:["Follow a conversation at the gate or the baggage counter.","탑승구와 수하물 창구에서 오가는 대화를 들어 보세요."],
@@ -13,7 +13,13 @@ const lessonNotes = {
   trains:["Listen for the train, carriage, or connection a passenger needs.","승객에게 필요한 열차와 객차, 연결편을 대화에서 찾아보세요."],
   libraries:["Follow a request to borrow, reserve, or return something.","자료를 빌리고 예약하고 반납할 때 오가는 대화를 들어 보세요."],
   weddings:["Catch the details of invitations, seating, and the ceremony.","초대와 자리 배치, 예식에 관한 대화에서 필요한 정보를 들어 보세요."],
-  rehearsals:["Hear how musicians agree on a cue and practice a difficult part.","연주자들이 시작 신호를 정하고 어려운 부분을 맞춰 가는 대화를 들어 보세요."]
+  rehearsals:["Hear how musicians agree on a cue and practice a difficult part.","연주자들이 시작 신호를 정하고 어려운 부분을 맞춰 가는 대화를 들어 보세요."],
+  bakeries:["Listen for slice thickness, pickup times, and the details of a special order.","빵을 얼마나 두껍게 썰지, 언제 찾을지, 주문에 어떤 요청이 있는지 들어 보세요."],
+  markets:["Hear how buyers and stallholders describe ripeness, quantities, and prices.","손님과 상인이 과일의 익은 정도와 수량, 가격을 어떻게 말하는지 들어 보세요."],
+  lostproperty:["Listen for the detail that helps someone identify and reclaim a missing item.","잃어버린 물건을 알아보고 되찾는 데 필요한 단서를 들어 보세요."],
+  pools:["Follow questions about lanes, facilities, and swimming sessions.","레인과 시설, 수영장 이용 시간에 관한 질문과 대답을 들어 보세요."],
+  housesitting:["Catch the details when a house sitter and an owner compare notes.","집을 맡긴 사람과 돌보는 사람이 관리할 일을 확인하는 대화를 들어 보세요."],
+  secondhand:["Listen to a buyer and seller discuss wear, price, and pickup.","구매자와 판매자가 사용감, 가격, 물건을 건네는 시간을 정하는 대화를 들어 보세요."]
 };
 function listeningViews({t,esc}) {
   function transcript(lines) {

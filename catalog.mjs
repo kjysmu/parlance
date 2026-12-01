@@ -27,6 +27,9 @@ import datingPhotos from "./dating-photos.mjs?v=9";
 import laundryRecycling from "./laundry-recycling.mjs?v=10";
 import trainsLibraries from "./trains-libraries.mjs?v=10";
 import weddingsRehearsals from "./weddings-rehearsals.mjs?v=10";
+import bakeriesMarkets from "./bakeries-markets.mjs?v=11";
+import lostpropertyPools from "./lostproperty-pools.mjs?v=11";
+import housesittingSecondhand from "./housesitting-secondhand.mjs?v=11";
 import usageFrequency from "./usage-frequency.mjs?v=6";
 
 export { modes };
@@ -85,7 +88,13 @@ export const topics = {
   trains: ["Trains & stations","기차와 기차역","Catching a train"],
   libraries: ["Libraries & borrowing","도서관과 대출","At the library desk"],
   weddings: ["Weddings & ceremonies","결혼식과 예식","At a wedding"],
-  rehearsals: ["Music & rehearsals","연주와 합주","At band practice"]
+  rehearsals: ["Music & rehearsals","연주와 합주","At band practice"],
+  bakeries: ["Bakeries & pastry counters","빵집과 제과점","At the bakery counter"],
+  markets: ["Produce markets & stalls","채소·과일 시장","At the produce stall"],
+  lostproperty: ["Lost & found","분실물 찾기","At the lost-property desk"],
+  pools: ["Swimming pools & lanes","수영장과 레인 이용","At the swimming pool"],
+  housesitting: ["House-sitting & plant care","집 돌봄과 식물 관리","Looking after the house"],
+  secondhand: ["Secondhand buying & selling","중고 거래","Buying something secondhand"]
 };
 export const frequencies = {
   everyday:["Very common","매우 자주 쓰임"], common:["Common","자주 쓰임"], situational:["Situational","특정 상황에서 주로 쓰임"]
@@ -187,10 +196,11 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
 
 const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries,
   realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews,careersFeedback,ticketsShortbreaks,volunteeringGroups,
-  childcareSubscriptions,airportsSalons,datingPhotos];
-const latest = [laundryRecycling,trainsLibraries,weddingsRehearsals].flatMap(parsePack);
+  childcareSubscriptions,airportsSalons,datingPhotos,laundryRecycling,trainsLibraries,weddingsRehearsals];
+const latest = [bakeriesMarkets,lostpropertyPools,housesittingSecondhand].flatMap(parsePack);
 export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
 export const latestIds = new Set(latest.map(q => q.id));
+export const latestTopics = [...new Set(latest.map(q => q.topic))];
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const questions = [...lexicon, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)

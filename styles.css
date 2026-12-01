@@ -182,7 +182,8 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
 .answer-set legend { padding: 0; font: 600 1.07rem/1.45 var(--sans); }
 .options { margin-top: 16px; display: grid; gap: 9px; }
 .option { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid #daddd3; border-radius: 9px; line-height: 1.4; cursor: pointer; }
-.option input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.option input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; z-index: 1; cursor: pointer; }
+.option input:disabled { pointer-events: none; }
 .option:has(input:focus-visible) { outline: 3px solid #226e8e; outline-offset: 2px; }
 .option:hover:has(input:enabled) { border-color: #9aad98; background: #f5f7f0; }
 .option:has(input:checked:enabled) { background: #ecf2e9; border-color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest); }

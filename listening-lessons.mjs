@@ -1,6 +1,6 @@
-import { isListening } from "./catalog.mjs?v=10";
+import { isListening } from "./catalog.mjs?v=11";
 
-import recordings from "./listening-recordings.mjs?v=10";
+import recordings from "./listening-recordings.mjs?v=11";
 
 export const recordedIds = new Set(Object.keys(recordings));
 export const listeningLessons = {
@@ -134,6 +134,72 @@ export const listeningLessons = {
       "lex-rehearsals-upper-c-i-think-were-rushing-the-last-four-bars",
       "lex-rehearsals-advanced-c-could-you-give-me-the-pitch-without-the-chord-first",
       "lex-rehearsals-advanced-c-can-we-agree-on-a-fallback-if-the-backing-track-drops-out"
+    ]
+  },
+  bakeries:{
+    title:["At the bakery","빵집에서"],
+    ids:[
+      "lex-bakeries-beginner-c-one-of-those-please",
+      "lex-bakeries-intermediate-c-how-many-does-this-cake-serve",
+      "lex-bakeries-upper-c-which-one-travels-better",
+      "lex-bakeries-upper-c-could-i-collect-mine-when-you-open",
+      "lex-bakeries-advanced-c-its-the-texture-im-trying-to-match",
+      "lex-bakeries-advanced-c-would-changing-the-fruit-affect-the-quoted-price"
+    ]
+  },
+  markets:{
+    title:["At the produce market","채소·과일 시장에서"],
+    ids:[
+      "lex-markets-beginner-c-do-you-have-any-pears",
+      "lex-markets-intermediate-c-are-the-grapes-priced-per-bunch",
+      "lex-markets-upper-c-could-you-weigh-these-without-the-bag",
+      "lex-markets-upper-c-id-like-a-mixture-of-ripe-and-firm-ones",
+      "lex-markets-advanced-c-would-that-rate-still-apply-to-a-mixed-box",
+      "lex-markets-advanced-c-id-go-for-flavor-over-looks"
+    ]
+  },
+  lostproperty:{
+    title:["Finding a lost item","분실물을 찾을 때"],
+    ids:[
+      "lex-lostproperty-beginner-c-has-anyone-found-my-bag",
+      "lex-lostproperty-intermediate-c-i-can-describe-whats-inside",
+      "lex-lostproperty-upper-c-id-know-it-by-the-stitching",
+      "lex-lostproperty-upper-c-who-should-i-contact-if-it-turns-up-after-hours",
+      "lex-lostproperty-advanced-c-could-they-have-logged-it-under-a-different-color",
+      "lex-lostproperty-advanced-c-the-odd-button-is-the-giveaway"
+    ]
+  },
+  pools:{
+    title:["Sharing a swimming lane","수영장 레인을 쓸 때"],
+    ids:[
+      "lex-pools-beginner-c-where-do-we-change",
+      "lex-pools-intermediate-c-which-lane-is-for-slower-swimmers",
+      "lex-pools-upper-c-do-we-split-the-lane-or-swim-in-circles",
+      "lex-pools-upper-c-can-i-watch-one-session-before-signing-up",
+      "lex-pools-advanced-c-ill-tuck-in-behind-you-once-youve-pushed-off",
+      "lex-pools-advanced-c-does-last-admission-leave-enough-time-for-a-full-swim"
+    ]
+  },
+  housesitting:{
+    title:["While you’re away","집을 돌봐 줄 때"],
+    ids:[
+      "lex-housesitting-beginner-c-the-plants-look-good",
+      "lex-housesitting-intermediate-c-which-plants-need-water-today",
+      "lex-housesitting-upper-c-would-it-be-enough-if-i-stopped-by-twice-a-week",
+      "lex-housesitting-upper-c-id-prefer-to-meet-the-other-sitter-first",
+      "lex-housesitting-advanced-c-would-you-rather-i-use-my-judgment-or-send-a-picture-first",
+      "lex-housesitting-advanced-c-could-we-separate-the-daily-jobs-from-the-things-to-do-once"
+    ]
+  },
+  secondhand:{
+    title:["Buying secondhand","중고 물건을 거래할 때"],
+    ids:[
+      "lex-secondhand-beginner-c-does-it-still-work",
+      "lex-secondhand-intermediate-c-would-you-do-thirty-for-the-pair",
+      "lex-secondhand-upper-c-could-you-point-out-the-mark-you-mentioned",
+      "lex-secondhand-upper-c-ill-put-you-next-in-line-if-the-first-buyer-passes",
+      "lex-secondhand-advanced-c-i-like-the-piece-but-the-repair-changes-what-i-can-offer",
+      "lex-secondhand-advanced-c-if-were-too-far-apart-on-price-im-happy-to-leave-it-there"
     ]
   }
 };

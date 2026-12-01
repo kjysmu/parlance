@@ -1,10 +1,12 @@
-import { byId, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=10";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=10";
+import { byId, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=11";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=11";
 
 import { createProfileStore } from "./profile-store.mjs?v=8";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=10";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=10";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=10";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=11";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=11";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=11";
+
+import { buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=11";
 
 const dayMs = 86400000;
 let storage;
@@ -12,13 +14,14 @@ try { storage = globalThis.localStorage; } catch { /* Keep practice available fo
 export const profile = createProfileStore(storage);
 const read = profile.read, keys = profile.keys;
 export const storageAvailable = profile.available;
-let cachedAttempts, cachedMistakes, cachedRatings;
+let cachedAttempts, cachedMistakes, cachedRatings, cachedPlan;
 let cardDays = new Map(), lastGradeTime = 0;
 const deckCache = new Map();
 
 function write(key,value,volatile = false) {
   if (key.startsWith("attempt.")) cachedAttempts = cachedMistakes = undefined;
   if (key.startsWith("flash.")) cachedRatings = undefined;
+  if (key.startsWith("attempt.") || key.startsWith("flash.") || key.startsWith("saved.") || key === "preferences") cachedPlan = undefined;
   profile.write(key,value,volatile);
 }
 export const showDialogueCue = () => read("dialogueCue") !== false;
@@ -102,12 +105,30 @@ export function preferences() {
   const wordFormat = Object.hasOwn(wordFormats,value.wordFormat) ? value.wordFormat : "definition";
   const length = validLength(value.length,6);
   const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],listening:[],length};
-  return {edition:quizEdition,korean:value.korean === true,targets:readTargets(value.targets),listeningAreas:selection(value.listeningAreas,activityAreas),level,dailyLevel,topic,format,wordFormat,length,
+  return {edition:quizEdition,korean:value.korean === true,targets:readTargets(value.targets),review:reviewSettings(value.review),listeningAreas:selection(value.listeningAreas,activityAreas),level,dailyLevel,topic,format,wordFormat,length,
     practice:readConfig("practice",value.practice,defaults),
     library:readConfig("library",value.library,{...defaults,levels:[],topics:[],forms:oldForms(wordFormat),length}),
     cards:readConfig("cards",value.cards,{...defaults,levels:[],topics:[],fronts:["en-ko"]}),
     daily:readConfig("daily",value.daily,{levels:[dailyLevel],forms:oldForms(wordFormat),frequencies:[]})};
 }
+export function setReviewSettings(settings) {
+  const prefs = preferences();
+  const input = {...prefs.review,...settings};
+  const next = reviewSettings(input);
+  if (Object.keys(next).some(key => next[key] !== input[key])) return false;
+  prefs.review = next;
+  write("preferences",prefs);
+  return true;
+}
+
+export function getReviewPlan() {
+  const today = dayNumber(dateKey());
+  if (!cachedPlan || cachedPlan.today !== today) {
+    cachedPlan = buildReviewPlan(attempts(),flashSets(),getSaved(),today,preferences().review.bookmarks);
+  }
+  return cachedPlan;
+}
+
 export function setSkillTarget(track,score,band) {
   if (!validTrack(track) || (score !== null && !validScore(score)) ||
       (track === "overall" && band !== null && !Object.hasOwn(levels,band))) return false;
@@ -257,7 +278,7 @@ export function attempts() {
 }
 profile.subscribe(reason => {
   if (reason === "write") return;
-  cachedAttempts = cachedMistakes = cachedRatings = undefined;
+  cachedAttempts = cachedMistakes = cachedRatings = cachedPlan = undefined;
   deckCache.clear(); flashDecks.clear(); cardDays = new Map(); lastGradeTime = 0;
 });
 globalThis.addEventListener?.("storage",e => profile.onStorage(e.key));
@@ -316,7 +337,7 @@ function attemptConfig(kind,prefs) {
 }
 export function findAttempt(kind, sourceId, prefs = preferences()) {
   if (kind === "daily") return getAttempt(dailySelection(prefs).id) || undefined;
-  if (kind === "exam") return attempts().filter(a => a.kind === "exam" && !a.finished).sort((a,b) => b.started - a.started)[0];
+  if (kind === "exam" || kind === "memory-review") return attempts().filter(a => a.kind === kind && !a.finished).sort((a,b) => b.started - a.started)[0];
   const config = attemptConfig(kind,prefs);
   const scope = configScope(config);
   const candidates = attempts().filter(a => {
@@ -397,6 +418,11 @@ export function newAttempt(kind, sourceId, collection) {
     if (paused) return paused;
     deck = buildExam(attempts().filter(a => a.kind === "exam"));
     title = "English skill check";
+  } else if (kind === "memory-review") {
+    const paused = findAttempt(kind);
+    if (paused) return paused;
+    deck = reviewDeck(getReviewPlan(),prefs.review);
+    title = "Scheduled review";
   } else if (kind === "checkpoint" || kind === "skill-practice") {
     if (!validTrack(sourceId) || (kind === "checkpoint" && sourceId === "overall")) return null;
     const paused = findAttempt(kind,sourceId);
@@ -619,7 +645,7 @@ export function getCardRatings() {
     let streak = 0, previousDay, due = 0, state;
     for (const time of times) {
       // All practice dates use Seoul time (UTC+9).
-      const day = Math.floor((Math.abs(time) + 9*3600000) / dayMs);
+      const day = koreanStudyDay(Math.abs(time));
       cardDays.set(day,(cardDays.get(day) || 0) + 1);
       state = time < 0 ? "learning" : "known";
       if (state === "learning") { streak = 0; due = day; }

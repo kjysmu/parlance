@@ -1,5 +1,5 @@
-import { byId, levels, lexicon, modes } from "./catalog.mjs?v=10";
-import { makeItem, shuffle } from "./exercises.mjs?v=10";
+import { byId, levels, lexicon, modes } from "./catalog.mjs?v=11";
+import { makeItem, shuffle } from "./exercises.mjs?v=11";
 
 export const dailyGoal = 5;
 const bands = Object.keys(levels), skills = Object.keys(modes);
