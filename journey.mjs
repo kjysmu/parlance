@@ -1,27 +1,37 @@
-import { byId, levels, lexicon, modes } from "./catalog.mjs?v=9";
-import { makeItem, shuffle } from "./exercises.mjs?v=9";
+import { byId, levels, lexicon, modes } from "./catalog.mjs?v=10";
+import { makeItem, shuffle } from "./exercises.mjs?v=10";
 
 export const dailyGoal = 5;
 const bands = Object.keys(levels), skills = Object.keys(modes);
 const examForms = {vocabulary:["en-ko","ko-en"],expressions:["meaning","gap"],conversation:["use","meaning"]};
 
-export function buildExam(previous = [], random = Math.random) {
-  const used = new Map(), topicCounts = new Map(), chosen = new Set(), deck = [];
+export function assessmentPicker(entries,previous,random) {
+  const used = new Map(), topicCounts = new Map(), chosen = new Set();
   for (const attempt of previous) for (const item of attempt.deck) used.set(item.id,(used.get(item.id) || 0) + 1);
-  const pool = shuffle(lexicon,random);
-  for (const band of bands) for (let round = 0; round < 2; round++) for (const skill of skills) {
+  const pool = shuffle(entries,random);
+  return (level,mode) => {
     let best, leastUses = Infinity, leastTopics = Infinity;
     for (const entry of pool) {
-      if (entry.level !== band || entry.mode !== skill || chosen.has(entry.id) || (skill === "conversation" && !entry.dialogue)) continue;
+      if (entry.level !== level || (mode && entry.mode !== mode) || chosen.has(entry.id)) continue;
       const uses = used.get(entry.id) || 0, count = topicCounts.get(entry.topic) || 0;
       if (uses < leastUses || (uses === leastUses && count < leastTopics)) {
         best = entry; leastUses = uses; leastTopics = count;
         if (!uses && !count) break;
       }
     }
-    if (!best) throw Error("Incomplete exam pool");
+    if (!best) throw Error("Incomplete assessment pool");
     chosen.add(best.id); topicCounts.set(best.topic,leastTopics + 1);
-    deck.push(makeItem(best,examForms[skill][round],random));
+    return best;
+  };
+}
+
+export const isAssessment = kind => kind === "exam" || kind === "checkpoint";
+
+export function buildExam(previous = [], random = Math.random) {
+  const pick = assessmentPicker(lexicon.filter(q => q.mode !== "conversation" || q.dialogue),previous,random);
+  const deck = [];
+  for (const band of bands) for (let round = 0; round < 2; round++) for (const skill of skills) {
+    deck.push(makeItem(pick(band,skill),examForms[skill][round],random));
   }
   return deck;
 }
@@ -67,7 +77,7 @@ export function practiceJourney(attempts,cardSets,today,dayOf) {
     return dayCache.get(hour);
   }
   for (const a of attempts) {
-    if (a.kind === "exam" && !a.finished) continue;
+    if (isAssessment(a.kind) && !a.finished) continue;
     a.answers.forEach((answer,i) => {
       const item = a.deck[i];
       if (item) earn(dayAt(a.gradedAt?.[i]) || a.completedDay || a.day,item.id,answer === 0 ? (item.form === "sentence" ? 8 : 10) : 4);
@@ -81,5 +91,11 @@ export function practiceJourney(attempts,cardSets,today,dayOf) {
     for (const points of items.values()) xp += points;
     if (items.size >= dailyGoal) xp += 20;
   }
-  return {xp,...levelForXP(xp),today:days.get(today)?.size || 0};
+  const date = new Date(today + "T00:00:00Z");
+  const monday = date.getTime() - (date.getUTCDay() + 6) % 7 * 86400000;
+  const week = Array.from({length:7},(_,i) => {
+    const day = new Date(monday + i * 86400000).toISOString().slice(0,10);
+    return {day,items:days.get(day)?.size || 0};
+  });
+  return {xp,...levelForXP(xp),today:days.get(today)?.size || 0,week};
 }

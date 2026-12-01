@@ -1,6 +1,6 @@
-import { isListening } from "./catalog.mjs?v=9";
+import { isListening } from "./catalog.mjs?v=10";
 
-import recordings from "./listening-recordings.mjs?v=9";
+import recordings from "./listening-recordings.mjs?v=10";
 
 export const recordedIds = new Set(Object.keys(recordings));
 export const listeningLessons = {
@@ -69,6 +69,72 @@ export const listeningLessons = {
       "lex-photos-advanced-c-this-crop-makes-the-room-look-bigger-than-it-is",
       "lex-photos-advanced-c-id-rather-not-have-the-location-attached-to-the-file"
     ]
+  },
+  laundry:{
+    title:["Laundry day","빨래하는 날"],
+    ids:[
+      "lex-laundry-beginner-c-is-the-dryer-free",
+      "lex-laundry-intermediate-c-i-left-a-tissue-in-my-pocket",
+      "lex-laundry-upper-c-the-cuffs-could-use-a-little-attention",
+      "lex-laundry-upper-c-which-service-did-you-put-me-down-for",
+      "lex-laundry-advanced-c-i-can-live-with-a-faint-mark",
+      "lex-laundry-advanced-c-could-you-document-the-condition-first"
+    ]
+  },
+  recycling:{
+    title:["What goes in this bin?","이건 어디에 버릴까요?"],
+    ids:[
+      "lex-recycling-beginner-c-which-bin-is-for-cans",
+      "lex-recycling-intermediate-c-i-found-another-use-for-it",
+      "lex-recycling-upper-c-its-got-plenty-of-life-left",
+      "lex-recycling-upper-c-does-this-site-take-small-appliances",
+      "lex-recycling-advanced-c-is-that-a-handling-fee-or-a-deposit",
+      "lex-recycling-advanced-c-what-would-i-need-to-fix-before-you-could-take-it"
+    ]
+  },
+  trains:{
+    title:["Catching a train","기차를 탈 때"],
+    ids:[
+      "lex-trains-beginner-c-is-this-the-right-platform",
+      "lex-trains-intermediate-c-is-anyone-sitting-opposite-you",
+      "lex-trains-upper-c-does-this-ticket-cover-the-return-leg",
+      "lex-trains-upper-c-i-might-need-a-hand-with-the-top-bunk",
+      "lex-trains-advanced-c-is-that-an-estimate-or-a-confirmed-departure",
+      "lex-trains-advanced-c-can-we-still-use-our-tickets-on-the-diverted-train"
+    ]
+  },
+  libraries:{
+    title:["At the library","도서관에서"],
+    ids:[
+      "lex-libraries-beginner-c-when-is-this-due-back",
+      "lex-libraries-intermediate-c-can-i-borrow-the-next-one-in-the-series",
+      "lex-libraries-upper-c-can-i-renew-it-if-someones-waiting",
+      "lex-libraries-upper-c-my-account-still-says-its-on-loan",
+      "lex-libraries-advanced-c-is-the-waiting-list-shared-across-all-branches",
+      "lex-libraries-advanced-c-would-you-be-able-to-check-the-returns-cart"
+    ]
+  },
+  weddings:{
+    title:["At a wedding","결혼식에서"],
+    ids:[
+      "lex-weddings-beginner-c-i-know-the-groom-from-work",
+      "lex-weddings-intermediate-c-can-i-bring-my-partner",
+      "lex-weddings-upper-c-were-keeping-the-front-row-for-close-family",
+      "lex-weddings-upper-c-i-can-step-out-quietly-before-the-speeches",
+      "lex-weddings-advanced-c-could-you-hold-off-on-posting-until-weve-told-our-relatives",
+      "lex-weddings-advanced-c-would-a-private-moment-before-the-ceremony-suit-you-better"
+    ]
+  },
+  rehearsals:{
+    title:["In rehearsal","합주할 때"],
+    ids:[
+      "lex-rehearsals-beginner-c-ill-watch-your-hand",
+      "lex-rehearsals-intermediate-c-lets-try-that-at-half-speed",
+      "lex-rehearsals-upper-c-give-me-a-nod-before-you-start-the-solo",
+      "lex-rehearsals-upper-c-i-think-were-rushing-the-last-four-bars",
+      "lex-rehearsals-advanced-c-could-you-give-me-the-pitch-without-the-chord-first",
+      "lex-rehearsals-advanced-c-can-we-agree-on-a-fallback-if-the-backing-track-drops-out"
+    ]
   }
 };
 export function recordedAudio(item) {
@@ -77,10 +143,13 @@ export function recordedAudio(item) {
 
 export function listeningStats(attempts) {
   let byEar = 0, correctByEar = 0, withText = 0;
-  for (const a of attempts) a.answers.forEach((answer,i) => {
-    if (!isListening(a.deck[i]?.form)) return;
-    if (a.listenVia?.[i] === "audio") { byEar++; if (answer === 0) correctByEar++; }
-    if (a.listenVia?.[i] === "text") withText++;
-  });
+  for (const a of attempts) {
+    if (a.kind === "checkpoint" && !a.finished) continue;
+    a.answers.forEach((answer,i) => {
+      if (!isListening(a.deck[i]?.form)) return;
+      if (a.listenVia?.[i] === "audio") { byEar++; if (answer === 0) correctByEar++; }
+      if (a.listenVia?.[i] === "text") withText++;
+    });
+  }
   return {byEar,correctByEar,withText,total:byEar+withText};
 }

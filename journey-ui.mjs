@@ -1,6 +1,6 @@
-import { levels, modes, skillKorean, topics } from "./catalog.mjs?v=9";
-import { questionFor } from "./exercises.mjs?v=9";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=9";
+import { levels, modes, skillKorean, topics } from "./catalog.mjs?v=10";
+import { questionFor } from "./exercises.mjs?v=10";
+import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=10";
 import { icon } from "./icons.mjs?v=9";
 
 function journeyViews({t,esc,date}) {
@@ -47,18 +47,21 @@ function journeyViews({t,esc,date}) {
         return `<a class="history-row" href="#results/${esc(a.id)}"><span class="history-mark">${icon("list",20)}</span><span><strong>${date(a.finished)}</strong><small>${bandName(result)} · ${result.correct}/24</small></span><b>${result.percent}%</b></a>`;
       }).join("")}</div></section>` : `<section class="first-exam"><span>${icon("progress",23)}</span><div><h2>${t("Your first score","나의 첫 시험 점수")}</h2><p>${t("Finish a skill check to see your score, practice band, and accuracy in each skill. Future attempts will appear here together.","시험을 마치면 점수, 학습 등급, 영역별 정답률이 표시돼요. 다음 시험 결과와도 비교할 수 있어요.")}</p></div></section>`}</div>`;
   }
-  function examQuestion(a) {
-    const item = a.deck[a.index], q = questionFor(item);
+  function examQuestion(a,title,audio = "") {
+    const item = a.deck[a.index], q = questionFor(item), typed = item.form === "recall", length = a.deck.length;
+    const focused = a.kind === "checkpoint", last = a.index + 1 === length;
     const scene = item.form === "meaning" ? `${esc(q.before)}<mark>${esc(q.surface)}</mark>${esc(q.after)}` : esc(q.scene);
+    const prompt = audio || `<div class="situation"><span class="eyebrow">${t(...levels[q.level])} · ${t(...topics[q.topic].slice(0,2))}</span>
+      <p class="scene" lang="${item.form === "ko-en" ? "ko" : "en"}">${scene}</p>${typed ? `<p class="meaning-cue">${esc(q.meaning)}<span class="ko-text" lang="ko">${esc(q.ko.term)}</span></p>` : ""}</div>`;
+    const options = typed ? `<label for="written-answer" class="writing-label">${t("Your English answer","내 영어 답")}</label><input id="written-answer" class="written-answer" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(a.draft)}">` :
+      `<div class="options">${item.order.map((choice,i) => `<label class="option"><input type="radio" name="choice" value="${choice}" ${a.selected === choice ? "checked" : ""}><span class="option-letter">${"ABCD"[i]}</span><span class="option-text" lang="${item.form === "en-ko" || audio ? "ko" : "en"}">${esc(q.options[choice])}</span></label>`).join("")}</div>`;
     return `<div class="study-shell" data-session="${esc(a.id)}" data-index="${a.index}">
-      <div class="study-top"><span class="eyebrow">${icon("list",17)}${t("Proficiency exam","영어 실력 시험")}</span><a class="pause-link" href="#exam">${icon("pause",15)}${t("Pause exam","시험 잠시 멈추기")}</a></div>
-      <h1 class="study-title">${t("English skill check","영어 실력 점검")}</h1>
-      <div class="question-position"><span>${t("Question","문제")} <b>${a.index + 1}</b> / 24</span><span class="type-label ${q.mode}"><span></span>${t(modes[q.mode].title,skillKorean[q.mode])}</span></div>
-      <progress class="long-progress" value="${a.index}" max="24" aria-label="${t("Exam progress","시험 진행률")}"></progress>
-      <section class="question-panel"><div class="situation"><span class="eyebrow">${t(...levels[q.level])} · ${t(...topics[q.topic].slice(0,2))}</span><p class="scene" lang="${item.form === "ko-en" ? "ko" : "en"}">${scene}</p></div>
-      <fieldset class="answer-set"><legend>${esc(t(q.ask,q.ko.ask))}</legend><div class="options">${item.order.map((choice,i) => `<label class="option"><input type="radio" name="choice" value="${choice}" ${a.selected === choice ? "checked" : ""}><span class="option-letter">${"ABCD"[i]}</span><span class="option-text" lang="${item.form === "en-ko" ? "ko" : "en"}">${esc(q.options[choice])}</span></label>`).join("")}</div></fieldset>
-      <div class="quiz-actions"><span class="keyboard-note">${t("Answers and explanations appear at the end.","정답과 해설은 시험을 마치면 볼 수 있어요.")}</span>
-      <button class="button primary" id="quiz-action" type="button" data-act="exam-answer" ${a.selected == null ? "disabled" : ""}>${a.index === 23 ? t("Finish exam","시험 마치기") : t("Next question","다음 문제")}${icon("arrow",16)}</button></div></section></div>`;
+      <div class="study-top"><span class="eyebrow">${icon("list",17)}${focused ? t("Skill check","영역 점검") : t("Proficiency exam","영어 실력 시험")}</span><a class="pause-link" href="${focused ? "#goals/"+esc(a.sourceId) : "#exam"}">${icon("pause",15)}${t("Pause check","점검 잠시 멈추기")}</a></div>
+      <h1 class="study-title">${esc(title)}</h1><div class="question-position"><span>${t("Question","문제")} <b>${a.index+1}</b> / ${length}</span><span class="type-label ${q.mode}"><span></span>${t(modes[q.mode].title,skillKorean[q.mode])}</span></div>
+      <progress class="long-progress" value="${a.index}" max="${length}" aria-label="${t("Assessment progress","점검 진행률")}"></progress>
+      <section class="question-panel">${prompt}<fieldset class="answer-set" ${audio && !a.listenVia?.[a.index] ? "disabled" : ""}><legend>${esc(t(q.ask,q.ko.ask))}</legend>${options}</fieldset>
+      <div class="quiz-actions">${typed ? `<button type="button" class="text-button" data-act="checkpoint-skip">${t("I don’t know","잘 모르겠어요")}</button>` : `<span class="keyboard-note">${t("Answers and explanations appear at the end.","정답과 해설은 점검을 마치면 볼 수 있어요.")}</span>`}
+      <button class="button primary" id="quiz-action" type="button" data-act="exam-answer" ${(typed ? !a.draft?.trim() : a.selected == null) ? "disabled" : ""}>${last ? t("Finish check","점검 마치기") : t("Next question","다음 문제")}${icon("arrow",16)}</button></div></section></div>`;
   }
   const statusText = {
     idle:["Ready on this device","이 기기에서 학습할 수 있어요"],ready:["Ready to sign in","로그인할 수 있어요"],loading:["Connecting to Puter…","Puter에 연결 중…"],
@@ -79,7 +82,7 @@ function journeyViews({t,esc,date}) {
       <header class="journey-heading"><h1>${t("Your account","내 계정")}</h1><p>${t("Keep your place when you move between devices.","다른 기기에서도 내 학습 기록을 이어 가세요.")}</p></header>
       <section class="account-card"><span class="account-seal">${icon(user ? "user" : "cloud",31)}</span><div class="account-body">
       <h2>${user ? esc(user.username) : t("Save your progress","학습 기록 저장하기")}</h2>
-      <p>${user ? t("Your quizzes, exams, flashcards, and bookmarks sync with this Puter account.","퀴즈, 시험, 플래시카드, 북마크를 이 Puter 계정에 동기화해요.") : t("Keep your levels, exam results, and review notebook. In the Puter window, create a free account or choose Log In.","레벨, 시험 결과, 오답노트를 보관할 수 있어요. Puter 창에서 무료로 가입하거나 Log In을 선택하세요.")}</p>
+      <p>${user ? t("Your quizzes, assessment scores, targets, flashcards, and bookmarks sync with this Puter account.","퀴즈, 점검 점수, 학습 목표, 플래시카드, 북마크를 이 Puter 계정에 동기화해요.") : t("Keep your levels, exam results, and review notebook. In the Puter window, create a free account or choose Log In.","레벨, 시험 결과, 오답노트를 보관할 수 있어요. Puter 창에서 무료로 가입하거나 Log In을 선택하세요.")}</p>
       <div class="account-status" role="status">${icon(status === "saved" ? "check" : "cloud",16)}${t(...(statusText[statusLabel] || statusText.idle))}</div>
       ${user && state.lastSync ? `<small>${t("Last synced","최근 동기화")} · ${esc(new Date(state.lastSync).toLocaleString(t("en-US","ko-KR"),{dateStyle:"medium",timeStyle:"short"}))}</small>` : ""}
       <div class="account-actions">${user ? `${reauth || unavailable ? signButton : `<button class="button primary" type="button" data-act="sync" ${["loading","syncing","signing"].includes(status) ? "disabled" : ""}>${icon("retry",16)}${t("Sync now","지금 동기화")}</button>`}<button class="button subtle" data-act="sign-out" type="button">${t("Sign out","로그아웃")}</button>` : signButton}</div>${user && state.localSignout ? `<p class="signout-pending">${t("You have unsynced changes. You can sync again, or keep them here until your next sign-in on this device.","동기화 전인 기록이 있어요. 다시 동기화하거나 이 기기에 보관하고 나중에 같은 계정으로 로그인하세요.")}</p><button type="button" class="text-button" data-act="sign-out-local">${t("Keep changes here and sign out","기기에 기록을 남기고 로그아웃")}</button>` : ""}</div></section>

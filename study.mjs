@@ -1,9 +1,10 @@
-import { byId, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=9";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=9";
+import { byId, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=10";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=10";
 
 import { createProfileStore } from "./profile-store.mjs?v=8";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=9";
-import { buildExam, examFocus, examResult } from "./journey.mjs?v=9";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=10";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=10";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=10";
 
 const dayMs = 86400000;
 let storage;
@@ -101,11 +102,24 @@ export function preferences() {
   const wordFormat = Object.hasOwn(wordFormats,value.wordFormat) ? value.wordFormat : "definition";
   const length = validLength(value.length,6);
   const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],listening:[],length};
-  return {edition:quizEdition,korean:value.korean === true,listeningAreas:selection(value.listeningAreas,activityAreas),level,dailyLevel,topic,format,wordFormat,length,
+  return {edition:quizEdition,korean:value.korean === true,targets:readTargets(value.targets),listeningAreas:selection(value.listeningAreas,activityAreas),level,dailyLevel,topic,format,wordFormat,length,
     practice:readConfig("practice",value.practice,defaults),
     library:readConfig("library",value.library,{...defaults,levels:[],topics:[],forms:oldForms(wordFormat),length}),
     cards:readConfig("cards",value.cards,{...defaults,levels:[],topics:[],fronts:["en-ko"]}),
     daily:readConfig("daily",value.daily,{levels:[dailyLevel],forms:oldForms(wordFormat),frequencies:[]})};
+}
+export function setSkillTarget(track,score,band) {
+  if (!validTrack(track) || (score !== null && !validScore(score)) ||
+      (track === "overall" && band !== null && !Object.hasOwn(levels,band))) return false;
+  const p = preferences();
+  if (score === null) delete p.targets.scores[track]; else p.targets.scores[track] = score;
+  if (track === "overall") p.targets.band = band;
+  write("preferences",p); return true;
+}
+export function setWeeklyGoal(days) {
+  if (!Number.isInteger(days) || days < 1 || days > 7) return false;
+  const p = preferences(); p.targets.weeklyDays = days;
+  write("preferences",p); return true;
 }
 export function setOptions(area,changes) {
   if (!["practice","library","daily","cards"].includes(area)) return;
@@ -253,7 +267,7 @@ export function getMistakes() {
   if (cachedMistakes) return cachedMistakes;
   const mistakes = new Map(), correctAt = new Map();
   for (const a of attempts()) {
-    if (a.kind === "exam" && !a.finished) continue;
+    if (isAssessment(a.kind) && !a.finished) continue;
     a.answers.forEach((answer,index) => {
       const item = a.deck[index];
       if (!item) return;
@@ -307,7 +321,7 @@ export function findAttempt(kind, sourceId, prefs = preferences()) {
   const scope = configScope(config);
   const candidates = attempts().filter(a => {
     if (a.finished || a.kind !== kind) return false;
-    if (kind === "review" || kind === "mistake" || kind === "reply" || kind === "exam-practice" || kind === "listening-lesson" || kind === "listening-review") return a.sourceId === sourceId;
+    if (kind === "reply-review" || kind === "checkpoint" || kind === "skill-practice" || kind === "review" || kind === "mistake" || kind === "reply" || kind === "exam-practice" || kind === "listening-lesson" || kind === "listening-review") return a.sourceId === sourceId;
     if (a.edition !== quizEdition) return false;
     const same = a.scope === scope && (!["collection","speaking-collection","listening-collection"].includes(kind) || a.sourceId === sourceId);
     if (!same && !legacyScopeMatches(a,config,sourceId)) return false;
@@ -383,6 +397,13 @@ export function newAttempt(kind, sourceId, collection) {
     if (paused) return paused;
     deck = buildExam(attempts().filter(a => a.kind === "exam"));
     title = "English skill check";
+  } else if (kind === "checkpoint" || kind === "skill-practice") {
+    if (!validTrack(sourceId) || (kind === "checkpoint" && sourceId === "overall")) return null;
+    const paused = findAttempt(kind,sourceId);
+    if (paused) return paused;
+    const fallback = sourceId === "overall" && prefs.targets.band || prefs.practice.levels[0] || "advanced";
+    deck = kind === "checkpoint" ? checkpointDeck(sourceId,attempts()) : trainingDeck(sourceId,attempts(),fallback);
+    title = skillTracks[sourceId].label[0] + (kind === "checkpoint" ? " skill check" : " practice");
   } else if (kind === "daily") {
     const selection = dailySelection(prefs);
     id = selection.id;
@@ -403,6 +424,10 @@ export function newAttempt(kind, sourceId, collection) {
     const lesson = listeningLessons[sourceId];
     deck = lesson.ids.map(id => makeItem(byId[id],"listen-line",Math.random,0));
     title = lesson.title[0];
+  } else if (kind === "reply-review") {
+    const {items} = speakingFollowup(getAttempt(sourceId));
+    deck = items.map(item=>makeItem(byId[item.id],"sentence",Math.random,item.sample ?? 0));
+    title = "Speak the replies";
   } else if (kind === "listening-review") {
     const original = getAttempt(sourceId);
     if (!original?.finished) return null;
@@ -466,6 +491,7 @@ export function newAttempt(kind, sourceId, collection) {
 export function setListeningAccess(id,index,action) {
   const a = getAttempt(id);
   if (!a || a.finished || a.index !== index || a.answers[index] !== undefined || !isListening(a.deck[index].form)) return a;
+  if (a.kind === "checkpoint" && action !== "audio") return a;
   a.listenVia ??= {};
   if (action === "audio") {
     if (a.listenVia[index]) return a;
@@ -528,7 +554,7 @@ export function checkAnswer(id, index, skip = false) {
     if (!item.order.includes(a.selected)) return a;
     markAnswered(a,index,a.selected);
   }
-  if (a.kind === "exam") return advanceRecord(a,index);
+  if (isAssessment(a.kind)) return advanceRecord(a,index);
   saveAttempt(a);
   return a;
 }

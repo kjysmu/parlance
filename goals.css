@@ -1,0 +1,88 @@
+:root { --goal-ink:#72552a; --goal-fill:#f5eedf; --goal-edge:#d8c6a4; --goal-strong:#976a33; }
+:root[data-theme="dark"] { --goal-ink:#edca91; --goal-fill:#342e24; --goal-edge:#69563e; --goal-strong:#deb67e; }
+.skill-page { max-width:1000px; margin-inline:auto; }
+.skill-page .journey-heading { margin-bottom:18px; }
+.goal-entry { display:flex; align-items:center; gap:14px; margin:16px 0; padding:15px 19px; border:1px solid var(--goal-edge); border-radius:13px; background:var(--goal-fill); color:var(--ink); }
+.goal-entry:hover { border-color:var(--goal-strong); }
+.goal-entry small,.goal-entry strong { display:block; }
+.goal-entry small { margin-top:2px; color:var(--muted); }
+.goal-entry > .icon:last-child { margin-left:auto; transform:rotate(-90deg); }
+.goal-icon,.stamp { display:inline-grid; flex:none; place-items:center; width:39px; height:39px; border-radius:12px; background:var(--surface); color:var(--goal-ink); border:1px solid var(--goal-edge); }
+.skill-board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:18px 0; }
+.skill-tile { display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:13px 16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; color:var(--ink); }
+.skill-tile:hover,.skill-tile.selected { border-color:var(--goal-strong); }
+.skill-tile.selected { background:var(--goal-fill); box-shadow:inset 3px 0 var(--goal-strong); }
+.skill-tile strong { font-size:1.18rem; line-height:1.35; }
+.skill-tile small,.skill-label,.skill-target,.score-numbers small,.focus-note,.score-history small,.week-quest label { color:var(--muted); font:500 .875rem/1.45 var(--sans); }
+.skill-label,.skill-target,.goal-form-actions,.skill-actions,.result-goal,.quest-heading,.target-status span { display:flex; align-items:center; gap:8px; }
+.skill-label { font-weight:650; color:var(--ink); }
+.skill-label .icon,.skill-target.earned,.target-status,.quest-days .done,.week-quest > strong { color:var(--goal-ink); }
+.skill-target { font-size:.84rem; }
+.skill-detail { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr); border:1px solid var(--goal-edge); border-radius:16px; overflow:hidden; background:var(--surface); scroll-margin-top:12px; }
+.score-detail,.goal-form,.week-quest,.result-goal { padding:22px 25px; }
+.skill-page h2,.result-goal h2 { font:400 clamp(1.65rem,3vw,2.15rem)/1.15 var(--serif); letter-spacing:-.025em; }
+.score-detail > p,.quest-heading p,.result-goal p { color:var(--muted); margin-top:6px; }
+.score-detail .score-empty { padding:12px 0 9px; color:var(--goal-ink); }
+.score-numbers { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 24px; margin:18px 0 10px; }
+.score-numbers > div { display:flex; flex-direction:column; gap:3px; }
+.score-numbers strong { font:500 2.2rem/1.1 var(--serif); color:var(--goal-ink); }
+.score-numbers strong small { margin-left:4px; }
+.score-numbers b { font-size:1.15rem; }
+.skill-actions,.goal-form-actions { flex-wrap:wrap; margin:12px 0 6px; }
+.skill-actions .primary span { padding-left:6px; border-left:1px solid currentColor; font-size:.85rem; }
+.score-rule,.skill-footnote { color:var(--muted); font-size:.9rem; }
+.score-detail .score-rule { margin-top:15px; }
+.goal-form { display:flex; flex-direction:column; align-items:flex-start; gap:6px; background:var(--goal-fill); border-left:1px solid var(--goal-edge); }
+.goal-form h3 { margin-bottom:2px; font:500 1.6rem var(--serif); }
+.goal-form label { margin-top:4px; font-size:.89rem; font-weight:650; }
+.goal-form input,.goal-form select,.week-quest select { min-height:39px; padding:6px 10px; border:1px solid var(--goal-edge); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; }
+.goal-form input,.goal-form select { width:100%; max-width:230px; }
+.goal-form-actions { margin:6px 0 0; }
+.target-status { display:grid; gap:5px; margin-top:7px; font-weight:600; font-size:.875rem; }
+.skill-chart { display:flex; align-items:flex-end; gap:8px; margin:12px 0 15px; max-width:400px; }
+.skill-chart > div { flex:1; min-width:0; text-align:center; }
+.skill-chart b { display:block; font-size:.85rem; }
+.score-figure { max-width:400px; margin:0; }
+.score-figure .skill-chart { margin-bottom:3px; }
+.score-figure figcaption { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); }
+.score-column { display:flex; height:38px; align-items:flex-end; border-bottom:1px solid var(--goal-edge); }
+.score-column i { width:100%; background:var(--goal-edge); border-radius:4px 4px 0 0; }
+.skill-chart > div:last-child i { background:var(--goal-strong); }
+.practice-signal { display:grid; gap:2px; border-left:3px solid var(--goal-edge); padding:4px 10px; }
+.practice-signal b { font-size:.95rem; color:var(--ink); }
+.practice-signal small { font-size:.84rem; }
+.score-history { margin-top:13px; }
+.score-history summary { cursor:pointer; color:var(--goal-ink); font-weight:650; }
+.score-history ol { list-style:none; margin:7px 0 0; padding:0; max-height:270px; overflow:auto; }
+.score-history li a { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+.score-history small { display:block; }
+.week-quest,.result-goal { border:1px solid var(--line); border-radius:15px; background:var(--surface); margin:17px 0; }
+.quest-heading,.result-goal { justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.week-quest label { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.quest-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin:16px 0 10px; }
+.quest-days > div { display:grid; place-items:center; gap:4px; min-height:54px; padding:5px 0; border:1px solid var(--line); border-radius:8px; color:var(--muted); font-size:.83rem; }
+.quest-days .today { border-color:var(--goal-strong); }
+.quest-days .done { background:var(--goal-fill); }
+.quest-days b,.week-quest > strong { display:inline-flex; align-items:center; gap:5px; font-size:.9rem; }
+.skill-milestones { margin:20px 0 12px; }
+.skill-milestones > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.skill-milestones article { display:flex; align-items:center; gap:10px; padding:13px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.skill-milestones .earned { background:var(--goal-fill); border-color:var(--goal-edge); }
+.skill-milestones h3 { font:650 1rem/1.25 var(--sans); }
+.skill-milestones small { display:block; color:var(--muted); font-size:.85rem; line-height:1.4; margin-top:3px; }
+.skill-milestones b { margin-left:auto; white-space:nowrap; font-size:.9rem; }
+.skill-footnote { margin:14px 0 0; }
+.result-goal { border-color:var(--goal-edge); background:var(--goal-fill); }
+.quest-result,.result-goal .stamp-earned { display:flex; align-items:center; flex-wrap:wrap; gap:6px; color:var(--goal-ink); font-weight:650; font-size:.92rem; }
+.quest-result { margin:8px 0 16px; }
+.result-goal .minor-heading { color:var(--goal-ink); }
+@media(max-width:800px) { .skill-milestones > div { grid-template-columns:1fr; } }
+@media(max-width:640px) {
+  .skill-board { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .skill-detail { grid-template-columns:1fr; }
+  .goal-form { border-left:0; border-top:1px solid var(--goal-edge); }
+  .score-detail,.goal-form,.week-quest,.result-goal { padding:16px; }
+  .skill-tile { padding:10px 12px; }
+  .quest-days { gap:3px; }
+  .goal-entry { padding:12px; }
+}

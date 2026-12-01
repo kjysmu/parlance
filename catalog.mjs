@@ -24,6 +24,9 @@ import volunteeringGroups from "./volunteering-groups.mjs?v=8";
 import childcareSubscriptions from "./childcare-subscriptions.mjs?v=9";
 import airportsSalons from "./airports-salons.mjs?v=9";
 import datingPhotos from "./dating-photos.mjs?v=9";
+import laundryRecycling from "./laundry-recycling.mjs?v=10";
+import trainsLibraries from "./trains-libraries.mjs?v=10";
+import weddingsRehearsals from "./weddings-rehearsals.mjs?v=10";
 import usageFrequency from "./usage-frequency.mjs?v=6";
 
 export { modes };
@@ -76,7 +79,13 @@ export const topics = {
   airports: ["Airports & flying","공항과 비행","At the departure gate"],
   salons: ["Haircuts & salons","미용실과 헤어스타일","In the salon chair"],
   dating: ["Dating & first dates","데이트와 첫 만남","Getting to know each other"],
-  photos: ["Taking & sharing photos","사진 찍기와 공유","Taking a picture"]
+  photos: ["Taking & sharing photos","사진 찍기와 공유","Taking a picture"],
+  laundry: ["Laundry & dry cleaning","빨래와 세탁소","At the laundromat"],
+  recycling: ["Recycling & reuse","분리배출과 재사용","Sorting the recycling"],
+  trains: ["Trains & stations","기차와 기차역","Catching a train"],
+  libraries: ["Libraries & borrowing","도서관과 대출","At the library desk"],
+  weddings: ["Weddings & ceremonies","결혼식과 예식","At a wedding"],
+  rehearsals: ["Music & rehearsals","연주와 합주","At band practice"]
 };
 export const frequencies = {
   everyday:["Very common","매우 자주 쓰임"], common:["Common","자주 쓰임"], situational:["Situational","특정 상황에서 주로 쓰임"]
@@ -177,8 +186,9 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
 const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries,
-  realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews,careersFeedback,ticketsShortbreaks,volunteeringGroups];
-const latest = [childcareSubscriptions,airportsSalons,datingPhotos].flatMap(parsePack);
+  realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews,careersFeedback,ticketsShortbreaks,volunteeringGroups,
+  childcareSubscriptions,airportsSalons,datingPhotos];
+const latest = [laundryRecycling,trainsLibraries,weddingsRehearsals].flatMap(parsePack);
 export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
 export const latestIds = new Set(latest.map(q => q.id));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
