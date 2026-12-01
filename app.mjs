@@ -257,7 +257,8 @@ function sceneText(q,item) {
   return `<p>${text}${korean(q.ko.scene)}</p>`;
 }
 function reasoning(q,item,answer) {
-  let html = item.form === "definition" && !q.usage ? "" : `<p>${esc(q.note)}${korean(q.ko.note)}</p>`;
+  const translatedNote = isTranslation(item.form) && q.ko.note === q.ko.term ? "" : korean(q.ko.note);
+  let html = item.form === "definition" && !q.usage ? "" : `<p>${esc(q.note)}${translatedNote}</p>`;
   if (item.form === "contrast" && q.usage) html += `<p class="comparison">${esc(q.usage)}${korean(q.ko.usage)}</p>`;
   if (answer > 0 && (Object.hasOwn(wordFormats,item.form) || ["meaning","gap","use"].includes(item.form))) {
     const other = byId[item.peers[answer-1]];
