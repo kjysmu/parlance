@@ -1,5 +1,5 @@
 import { icon } from "./icons.mjs?v=9";
-import { listeningLessons, recordedAudio, recordedIds } from "./listening-lessons.mjs?v=11";
+import { listeningLessons, recordedAudio, recordedIds } from "./listening-lessons.mjs?v=12";
 
 const lessonNotes = {
   airports:["Follow a conversation at the gate or the baggage counter.","탑승구와 수하물 창구에서 오가는 대화를 들어 보세요."],

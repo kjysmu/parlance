@@ -1,7 +1,7 @@
-import {byId,levels,lexicon} from "./catalog.mjs?v=11";
-import {inContext,makeItem} from "./exercises.mjs?v=11";
-import {assessmentPicker,examResult,isAssessment} from "./journey.mjs?v=11";
-import {recordedIds} from "./listening-lessons.mjs?v=11";
+import {byId,levels,lexicon} from "./catalog.mjs?v=12";
+import {inContext,makeItem} from "./exercises.mjs?v=12";
+import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=12";
+import {recordedIds} from "./listening-lessons.mjs?v=12";
 
 export const skillTracks = {
   overall:{label:["Overall","종합"],icon:"progress"},
@@ -69,7 +69,7 @@ export function skillHistory(attempts) {
       if (!result) continue;
       history.overall.push(tally(a,indices,result.band));
       for (const track of ["vocabulary","expressions","conversation"]) {
-        const matches = indices.filter(i => byId[a.deck[i].id].mode === track);
+        const matches = indices.filter(i => examSkillAt(i) === track);
         if (matches.length === 8) history[track].push(tally(a,matches));
       }
     } else {

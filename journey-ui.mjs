@@ -1,6 +1,6 @@
-import { levels, modes, skillKorean, topics } from "./catalog.mjs?v=11";
-import { questionFor } from "./exercises.mjs?v=11";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=11";
+import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=12";
+import { questionFor } from "./exercises.mjs?v=12";
+import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=12";
 import { icon } from "./icons.mjs?v=9";
 
 function journeyViews({t,esc,date}) {
@@ -57,7 +57,7 @@ function journeyViews({t,esc,date}) {
       `<div class="options">${item.order.map((choice,i) => `<label class="option"><input type="radio" name="choice" value="${choice}" ${a.selected === choice ? "checked" : ""}><span class="option-letter">${"ABCD"[i]}</span><span class="option-text" lang="${item.form === "en-ko" || audio ? "ko" : "en"}">${esc(q.options[choice])}</span></label>`).join("")}</div>`;
     return `<div class="study-shell" data-session="${esc(a.id)}" data-index="${a.index}">
       <div class="study-top"><span class="eyebrow">${icon("list",17)}${focused ? t("Skill check","영역 점검") : t("Proficiency exam","영어 실력 시험")}</span><a class="pause-link" href="${focused ? "#goals/"+esc(a.sourceId) : "#exam"}">${icon("pause",15)}${t("Pause check","점검 잠시 멈추기")}</a></div>
-      <h1 class="study-title">${esc(title)}</h1><div class="question-position"><span>${t("Question","문제")} <b>${a.index+1}</b> / ${length}</span><span class="type-label ${q.mode}"><span></span>${t(modes[q.mode].title,skillKorean[q.mode])}</span></div>
+      <h1 class="study-title">${esc(title)}</h1><div class="question-position"><span>${t("Question","문제")} <b>${a.index+1}</b> / ${length}</span><span class="type-label ${q.mode}"><span></span>${t(...entryTypes[q.type].badge)}</span></div>
       <progress class="long-progress" value="${a.index}" max="${length}" aria-label="${t("Assessment progress","점검 진행률")}"></progress>
       <section class="question-panel">${prompt}<fieldset class="answer-set" ${audio && !a.listenVia?.[a.index] ? "disabled" : ""}><legend>${esc(t(q.ask,q.ko.ask))}</legend>${options}</fieldset>
       <div class="quiz-actions">${typed ? `<button type="button" class="text-button" data-act="checkpoint-skip">${t("I don’t know","잘 모르겠어요")}</button>` : `<span class="keyboard-note">${t("Answers and explanations appear at the end.","정답과 해설은 점검을 마치면 볼 수 있어요.")}</span>`}

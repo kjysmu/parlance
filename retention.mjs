@@ -1,6 +1,6 @@
-import {byId,questions} from "./catalog.mjs?v=11";
-import {makeItem} from "./exercises.mjs?v=11";
-import {isAssessment} from "./journey.mjs?v=11";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=12";
+import {makeItem} from "./exercises.mjs?v=12";
+import {isAssessment} from "./journey.mjs?v=12";
 
 const dayMs = 86400000;
 export const koreanStudyDay = time => Math.floor((time + 9 * 3600000) / dayMs);
@@ -42,7 +42,8 @@ function learningEvents(attempts,sets) {
 export function buildReviewPlan(attempts,sets,saved,today,includeBookmarks=true) {
   const rows = new Map(), sessions = new Map(), weekRecall = new Set();
   let delayedChecks = 0, delayedCorrect = 0;
-  function rowFor(id) {
+  function rowFor(originalId) {
+    const id = canonicalId(originalId);
     if (!rows.has(id)) rows.set(id,{id,step:0,due:null,lastSeen:null,lastCheck:null,lastDirection:null,missed:false,unknown:false,bookmark:false});
     return rows.get(id);
   }

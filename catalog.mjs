@@ -32,7 +32,11 @@ import lostpropertyPools from "./lostproperty-pools.mjs?v=11";
 import housesittingSecondhand from "./housesitting-secondhand.mjs?v=11";
 import usageFrequency from "./usage-frequency.mjs?v=6";
 
-export { modes };
+import {entryTypes,entryType} from "./entry-types.mjs?v=12";
+import essentialsPack from "./everyday-essentials.mjs?v=12";
+import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
+
+export { modes,entryTypes };
 export const levels = {
   beginner: ["Beginner", "초급"], intermediate: ["Intermediate", "중급"],
   upper: ["Upper intermediate", "중상급"], advanced: ["Advanced", "고급"]
@@ -198,16 +202,20 @@ const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeop
   realLifeEveryday,realLifeOutside,realLifePeople,rentingHobbies,favorsMisunderstandings,callsNews,careersFeedback,ticketsShortbreaks,volunteeringGroups,
   childcareSubscriptions,airportsSalons,datingPhotos,laundryRecycling,trainsLibraries,weddingsRehearsals];
 const latest = [bakeriesMarkets,lostpropertyPools,housesittingSecondhand].flatMap(parsePack);
-export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
-export const latestIds = new Set(latest.map(q => q.id));
+const essentials = parsePack(essentialsPack);
+const core = parsePack(corePack);
+const packed = [...originalPacks.flatMap(parsePack),...latest,...essentials,...core];
+export const essentialsIds = new Set(essentials.map(q => q.id));
+const newIdioms = new Set(essentials.filter(q => q.mode === "expressions").map(q => q.id));
 export const latestTopics = [...new Set(latest.map(q => q.topic))];
-export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
-export const questions = [...lexicon, ...scenarios.map(q => ({
+const allEntries = [...packed, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)
 }))];
 const useLabels = {E:"everyday",C:"common",S:"situational"};
 const usage = new Map(usageFrequency.trim().split("\n").map(line => line.split("|")));
-for (const entry of questions) {
+for (const entry of allEntries) {
+  entry.type = newIdioms.has(entry.id) ? "idiom" : entryType(entry);
+  entry.mode = entryTypes[entry.type].mode;
   // All numeric grades, including those embedded in newer packs, use the same
   // CC BY-SA 4.0 OpenSubtitles ranks credited in usage-frequency.mjs.
   const value = entry.usageCode ?? usage.get(entry.term);
@@ -220,7 +228,23 @@ for (const entry of questions) {
     entry.frequency = rank && rank <= 2000 ? "everyday" : rank && rank <= 8000 ? "common" : "situational";
   }
 }
-export const byId = Object.fromEntries(questions.map(q => [q.id,q]));
+// Old decks must still resolve their original prompts and distractors exactly.
+export const byId = Object.fromEntries(allEntries.map(q => [q.id,q]));
+const merged = new Map();
+for (const row of mergedHeads.trim().split("\n").filter(Boolean)) {
+  const [head,...uses] = row.trim().split(/\s+/);
+  if (!byId[head] || byId[head].contexts) throw Error("Invalid core headword: " + head);
+  byId[head].contexts = uses;
+  for (const id of uses) {
+    if (!byId[id] || id === head || merged.has(id)) throw Error("Invalid contextual variant: " + id);
+    merged.set(id,head);
+  }
+}
+export const canonicalId = id => merged.get(id) ?? id;
+export const lexicon = packed.filter(q => !merged.has(q.id));
+export const questions = allEntries.filter(q => !merged.has(q.id));
+export const latestIds = new Set([...latest,...essentials].map(q => canonicalId(q.id)));
+export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }
 for (const entry of lexicon) {

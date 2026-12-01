@@ -600,7 +600,18 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
 .dialogue-shortcut:hover, .practice-reply:hover { border-color: #78618b; }
 .library-search-line { margin: 19px 0 12px; flex-wrap: nowrap; }
 .library-search-line .search-field { flex: 1; max-width: none; min-width: 0; min-height: 44px; }
-.library-search-line .dialogue-shortcut { min-height: 44px; }
+.library-search-line .dialogue-shortcut { min-height: 44px; align-self: end; }
+.library-search-line .search-field { align-self: end; }
+.library-search-line .config-field { width: min(14rem,42%); }
+.type-guide { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
+.type-guide summary { width: fit-content; cursor: pointer; color: var(--forest); }
+.type-guide dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .75rem 1.5rem; }
+.type-guide dt { font-weight: 650; color: var(--ink); }
+.type-guide dd { margin: .2rem 0 0; }
+.type-guide small, .dialog-option small { display: block; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.type-guide [lang="en"], .dialog-option small [lang="en"] { font-weight: 600; }
+.context-uses .phrase-example + .phrase-example { margin-top: .7rem; }
+.context-uses .phrase-example small { color: var(--muted); }
 .library-filter-row { max-width: 100%; }
 .library-refine { margin: 6px 0 10px; }
 .library-refine > summary { padding: 4px 0; }
@@ -682,6 +693,7 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
   .library-search-line { flex-wrap: wrap; gap: 8px; }
   .library-search-line .search-field { flex: 1 1 100%; }
   .library-search-line .dialogue-shortcut { min-height: 35px; }
+  .library-search-line .config-field { flex: 1 1 9rem; width: auto; }
   .collection-practice { padding: 13px; }
   .compact-activities { display: grid; grid-template-columns: auto 1fr 1.18fr; width: 100%; }
   .compact-activities .activity-choice { justify-content: center; padding: 6px 4px; }

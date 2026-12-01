@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=11";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=12";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -35,20 +35,47 @@ export function listeningText(entry,form) {
   return d ? {lines:[d.partner,d.reply],meaning:d.replyKo} : {lines:[entry.example],meaning:entry.ko.example};
 }
 
-function makeListeningItem(entry,form,random,sampleIndex) {
-  const pickSample = q => Math.floor(random() * (q.samples?.length || 1));
-  const sample = sampleIndex ?? pickSample(entry), target = inContext(entry,sample);
-  const seen = new Set([koreanKey(listeningText(target,form).meaning)]), peers = [], peerSamples = [];
-  const candidates = shuffle(groups.get(groupKey(entry.topic,entry.level,entry.mode)),random);
-  // Match dialogue replies with other replies when the group has enough of them.
-  if (form === "listen-line") candidates.sort((a,b) => Number(Boolean(b.dialogue) === Boolean(target.dialogue)) - Number(Boolean(a.dialogue) === Boolean(target.dialogue)));
-  for (const other of candidates) {
-    if (other.id === entry.id) continue;
-    const variant = pickSample(other), meaning = koreanKey(listeningText(inContext(other,variant),form).meaning);
-    if (seen.has(meaning)) continue;
-    seen.add(meaning); peers.push(other.id); peerSamples.push(variant);
-    if (peers.length === 3) break;
+const peersByType = new Map();
+for (const entry of lexicon) {
+  for (const key of [entry.type,entry.level + "/" + entry.type]) {
+    if (!peersByType.has(key)) peersByType.set(key,[]);
+    peersByType.get(key).push(entry);
   }
+}
+
+function choiceKeys(q,form) {
+  if (isListening(form)) return [koreanKey(listeningText(q,form).meaning)];
+  if (isTranslation(form)) return [koreanKey(q.ko.term),normalize(q.term)];
+  if (form === "use") return [normalize(q.example),koreanKey(q.ko.example)];
+  if (form === "gap" || form === "recall") return [normalize(q.surface),koreanKey(q.ko.meaning)];
+  return [normalize(q.meaning),koreanKey(q.ko.meaning)];
+}
+
+// Match the kind of headword on both sides of a quiz. A small topic can borrow
+// distractors of the same kind from other topics without exposing a second valid answer.
+function multipleChoice(entry,form,random,sampleIndex) {
+  const variant = q => Math.floor(random() * (q.samples?.length || 1));
+  const sample = sampleIndex ?? variant(entry), target = inContext(entry,sample);
+  const seen = choiceKeys(target,form).map(key => new Set([key]));
+  const ids = new Set([entry.id]), peers = [], peerSamples = [];
+  function consider(other) {
+    if (ids.has(other.id)) return;
+    ids.add(other.id);
+    const index = variant(other), keys = choiceKeys(inContext(other,index),form);
+    if (keys.some((key,i) => seen[i].has(key))) return;
+    keys.forEach((key,i) => seen[i].add(key));
+    peers.push(other.id); peerSamples.push(index);
+  }
+  const local = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.type === entry.type);
+  const nearby = shuffle(local,random);
+  if (form === "listen-line") nearby.sort((a,b) => Number(Boolean(b.dialogue)===Boolean(target.dialogue)) - Number(Boolean(a.dialogue)===Boolean(target.dialogue)));
+  for (const q of nearby) { consider(q); if (peers.length === 3) break; }
+  for (const key of [entry.level + "/" + entry.type,entry.type]) {
+    if (peers.length === 3) break;
+    const pool = peersByType.get(key), start = Math.floor(random()*pool.length);
+    for (let i=0; i<pool.length && peers.length<3; i++) consider(pool[(start+i)%pool.length]);
+  }
+  if (peers.length !== 3) throw Error("Missing distinct choices for " + entry.id);
   return {id:entry.id,form,sample,peers,peerSamples,order:shuffle([0,1,2,3],random)};
 }
 
@@ -58,27 +85,12 @@ export function makeItem(entry, format = "definition", random = Math.random, sam
     const available = questionForms.filter(id => supportsForm(entry,id));
     form = available[Math.floor(random()*available.length)];
   }
-  if (isListening(form)) return makeListeningItem(entry,form,random,sampleIndex);
   if (form === "tone" && entry.tone) return {id:entry.id,form,sample:0,peers:[],peerSamples:[],order:shuffle([0,1],random)};
   if (form === "tone") form = "definition";
-  const order = shuffle([0,1,2,3],random);
-  if (!supportsForm(entry,form)) return {id:entry.id,order};
-  if (form === "sentence") return {id:entry.id,form,sample:sampleIndex ?? Math.floor(random()*(entry.samples?.length || 1)),order,peers:[],peerSamples:[]};
-  const peers = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.id !== entry.id);
+  if (!supportsForm(entry,form)) return {id:entry.id,order:shuffle([0,1,2,3],random)};
+  if (form === "sentence") return {id:entry.id,form,sample:sampleIndex ?? Math.floor(random()*(entry.samples?.length || 1)),order:shuffle([0,1,2,3],random),peers:[],peerSamples:[]};
   if (form === "both") form = directionAt(form,Math.floor(random()*2));
-  let candidates = shuffle(peers,random);
-  if (isTranslation(form)) {
-    const seen = new Set([koreanKey(entry.ko.term)]);
-    candidates = candidates.filter(peer => {
-      const key = koreanKey(peer.ko.term);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-  }
-  const distractors = candidates.slice(0,3);
-  return {id:entry.id, form, sample:sampleIndex ?? Math.floor(random()*(entry.samples?.length || 1)),
-    peers:distractors.map(q => q.id), peerSamples:distractors.map(q => Math.floor(random()*q.samples.length)),order};
+  return multipleChoice(entry,form,random,sampleIndex);
 }
 
 // A level has a fixed tour of its topics. Each topic interleaves three skills,
@@ -98,11 +110,28 @@ function topicTour(topic,level) {
     const id = groupKey(topic,level,mode);
     return shuffle(groups.get(id),seeded("tour-v2/" + id));
   });
-  const roundCount = lanes.reduce((n,lane) => n + lane.length,0) / 5;
-  // Reserve one place per skill in every round before distributing the two extra places.
-  const rounds = Array.from({length:roundCount},() => lanes.map(lane => lane.pop()));
-  let slot = 0;
-  for (const lane of lanes) for (const entry of lane) rounds[slot++ % rounds.length].push(entry);
+  const size = lanes.reduce((n,lane) => n + lane.length,0);
+  const roundCount = Math.ceil(size / 5);
+  // Give each skill a place in every round. Consolidated topics can end with a partial round.
+  const rounds = Array.from({length:roundCount},(_,i) => lanes.slice(0,Math.min(5,size-i*5)).map(lane => lane.pop()).filter(Boolean));
+  const rest = shuffle(lanes.flat(),seeded("extra/" + key));
+  for (const [i,round] of rounds.entries()) {
+    const slots = Math.min(5,size-i*5);
+    while (round.length < slots) round.push(rest.pop());
+  }
+  const last = rounds.at(-1);
+  if (last.length < 5) {
+    const seen = new Set(last.map(q => q.id));
+    const present = new Set(last.map(q => q.mode));
+    const candidates = rounds.flat();
+    for (const mode of Object.keys(modes)) {
+      if (!present.has(mode)) { const item = candidates.find(q => q.mode === mode); last.push(item); seen.add(item.id); }
+    }
+    for (const entry of candidates) {
+      if (last.length === 5) break;
+      if (!seen.has(entry.id)) { last.push(entry); seen.add(entry.id); }
+    }
+  }
   const queue = rounds.flat();
   topicTours.set(key,queue);
   return queue;
