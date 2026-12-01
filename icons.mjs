@@ -8,6 +8,7 @@ const shapes = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.6 2.3"/>',
   list: '<rect x="5" y="3.8" width="14" height="16.4" rx="2"/><path d="M9 8.2h6M9 12h6M9 15.8h4"/>',
   play: '<path fill="currentColor" stroke="none" d="M6.6 4.4a1.25 1.25 0 0 1 1.85-1.1l12 7.56a1.35 1.35 0 0 1 0 2.28l-12 7.56A1.25 1.25 0 0 1 6.6 19.6z"/>',
+  mic: '<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3M8.5 21h7"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
   bookmark: '<path d="M6.2 4.8c0-.8.7-1.5 1.5-1.5h8.6c.8 0 1.5.7 1.5 1.5v15.8l-5.8-4.3-5.8 4.3z"/>',
   bookmarked: '<path fill="currentColor" stroke="none" d="M6 4.5C6 3.7 6.7 3 7.5 3h9c.8 0 1.5.7 1.5 1.5v17L12 17l-6 4.5z"/>',

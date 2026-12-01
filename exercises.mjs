@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=5";
+import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=6";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -26,10 +26,11 @@ export function directionAt(format, index) {
 const koreanKey = term => normalize(term).replace(/[\s.,!?…]/g,"");
 export function makeItem(entry, format = "definition", random = Math.random, sampleIndex) {
   const order = shuffle([0,1,2,3],random);
-  if (!entry.surface && !Object.hasOwn(wordFormats,format)) return {id:entry.id,order};
-  const peers = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.id !== entry.id);
+  if (!entry.surface && format !== "sentence" && !Object.hasOwn(wordFormats,format)) return {id:entry.id,order};
   let form = format;
   if (form === "mixed") form = questionForms[Math.floor(random()*questionForms.length)];
+  if (form === "sentence") return {id:entry.id,form,sample:sampleIndex ?? Math.floor(random()*(entry.samples?.length || 1)),order,peers:[],peerSamples:[]};
+  const peers = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.id !== entry.id);
   if (form === "both") form = directionAt(form,Math.floor(random()*2));
   let candidates = shuffle(peers,random);
   if (isTranslation(form)) {
@@ -54,6 +55,24 @@ const modulo = (n,m) => ((n % m) + m) % m;
 const dayOffset = key => Date.parse(key + "T00:00:00Z") / 86400000 - epoch;
 export function topicOfDay(key) { return topicIds[modulo(dayOffset(key),topicIds.length)]; }
 const frequencyQueues = new Map();
+const topicTours = new Map();
+
+function topicTour(topic,level) {
+  const key = topic + "/" + level;
+  if (topicTours.has(key)) return topicTours.get(key);
+  const lanes = Object.keys(modes).map(mode => {
+    const id = groupKey(topic,level,mode);
+    return shuffle(groups.get(id),seeded("tour-v2/" + id));
+  });
+  const roundCount = lanes.reduce((n,lane) => n + lane.length,0) / 5;
+  // Reserve one place per skill in every round before distributing the two extra places.
+  const rounds = Array.from({length:roundCount},() => lanes.map(lane => lane.pop()));
+  let slot = 0;
+  for (const lane of lanes) for (const entry of lane) rounds[slot++ % rounds.length].push(entry);
+  const queue = rounds.flat();
+  topicTours.set(key,queue);
+  return queue;
+}
 function frequencyTargets(key,level,bands) {
   const id = [level,...bands].join("/");
   if (!frequencyQueues.has(id)) {
@@ -69,15 +88,7 @@ function frequencyTargets(key,level,bands) {
 function dailyTargets(key,level) {
   const topic = topicOfDay(key);
   const visit = Math.floor(dayOffset(key) / topicIds.length);
-  const skillLines = Object.keys(modes).map(mode => {
-    const k = groupKey(topic,level,mode);
-    return shuffle(groups.get(k),seeded("tour-v1/" + k));
-  });
-  const queue = [];
-  const longest = Math.max(...skillLines.map(line => line.length));
-  for (let i = 0; i < longest; i++) {
-    for (const line of skillLines) if (line[i]) queue.push(line[i]);
-  }
+  const queue = topicTour(topic,level);
   return shuffle(Array.from({length:5}, (_,i) => {
     const position = visit * 5 + i;
     const lap = Math.floor(position / queue.length);
@@ -117,6 +128,11 @@ const wordPrompts = {
 export function questionFor(item) {
   const q = inContext(byId[item.id],item.sample);
   if (!item.form) return q;
+  if (item.form === "sentence") {
+    return {...q,form:item.form,scene:q.dialogue?.replyKo ?? q.ko.example,model:q.dialogue?.reply ?? q.example,
+      ask:"How would you say this in English?",note:q.usage || q.meaning,options:[],
+      ko:{...q.ko,scene:"",ask:"영어로 어떻게 말할 수 있을까요?",note:q.ko.usage || q.ko.meaning,options:[]}};
+  }
   const group = [q,...item.peers.map((id,i) => inContext(byId[id],item.peerSamples?.[i]))];
   const ko = {...q.ko};
   let scene, ask, options, hint;

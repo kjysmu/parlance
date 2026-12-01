@@ -5342,4 +5342,1624 @@ I could stretch to…|C
 I could live with that.|E
 What if we…?|E
 That’s a fair point.|E
+soup|2125
+tea|928
+lemonade|7863
+order lunch|E
+Yes, please.|E
+omelet|13147
+espresso|12732
+smoothie|16478
+cutlery|21373
+mug|6296
+slice|5153
+topping|21814
+pour from the pot|C
+go out for coffee|E
+keep the table|C
+ask for the check|E
+Just water for me.|E
+We're sharing this one.|C
+Mine's the chicken.|E
+A little milk would be lovely.|C
+breadbasket|0
+sweetener|39506
+unsweetened|0
+tableside|0
+cafetière|0
+taproom|0
+carafe|0
+leave the check open|C
+come with a choice of sides|C
+drink to someone's health|C
+save someone a bite|C
+I'm happy to swap seats.|E
+Could you bring that with the food?|C
+I'll give that a go.|E
+I'll just finish this mouthful.|C
+flight|1320
+sediment|25783
+affogato|0
+syrupy|0
+chalky|34953
+pescatarian|0
+ambience|26498
+acoustics|31149
+obliging|34306
+deceptively|45257
+oversalted|0
+refined|11169
+conspicuous|18060
+keep a meal moving|S
+send out a fresh plate|S
+run a tab for the group|C
+order by the glass|C
+leave room for interpretation|C
+offer an alternative on the spot|C
+We'd be glad to move if that helps.|E
+I'll leave the timing to you.|C
+Could you give us the short version?|E
+I wouldn't want you to remake the whole dish.|S
+Is there some leeway on that?|C
+That's exactly the balance I was hoping for.|C
+salt|2641
+lemon|3885
+cheese|1857
+make breakfast|E
+Just a little.|E
+spatula|27674
+ladle|29935
+peeler|39961
+oats|17301
+vinegar|11505
+cinnamon|10525
+lentils|27796
+cut into strips|C
+line a baking tray|C
+heat it up|E
+measure out the flour|C
+Whatever's easiest.|E
+I'd like to try some.|E
+I'll do the chopping.|E
+They smell about done.|C
+marinade|41516
+sieve|27431
+skewer|34686
+crust|9289
+drippings|0
+griddle|45323
+parchment|22793
+toss to combine|C
+leave to rise|C
+shave into ribbons|S
+spoon over the top|C
+I'd leave some texture.|C
+Let's taste them side by side.|C
+I can stretch it to four.|C
+That'll soak up the sauce.|C
+caramelize|0
+crystallize|0
+bruise|10705
+proof|1650
+leavening|0
+buttery|36573
+peppery|0
+jammy|47226
+nutty|15321
+glossy|31627
+yield|8788
+marbling|0
+uniformity|0
+strike a balance between flavors|C
+let the sauce coat the back of a spoon|S
+catch on the bottom|C
+add in a thin stream|C
+leave a margin for error|C
+turn a dish into a meal|C
+I'd trust your nose on this one.|C
+It's there in the background.|C
+Let's see what it needs at the end.|C
+That would change the character of it.|C
+The two textures need a little contrast.|S
+I'd keep the first batch as a reference.|S
+floor|827
+sofa|6147
+kettle|8337
+shut the door|E
+It's in the kitchen.|E
+sponge|8956
+bucket|4057
+rug|6739
+pantry|13413
+duvet|27918
+blinds|13009
+mop|9342
+change the sheets|E
+turn the heat down|E
+take the laundry downstairs|C
+find a place for something|E
+I'll be right out.|E
+Let's leave it open a crack.|C
+I can take care of that.|E
+That's the clean pile.|C
+grout|39646
+latch|14007
+attic|6327
+baseboard|0
+faucet|16997
+fuse|7314
+radiator|14429
+give a room a lift|C
+tighten up the handles|C
+store something out of sight|C
+make up the spare bed|C
+I'd rather leave the wall bare.|C
+We can put it to the side for now.|E
+The spare one's spoken for.|C
+Let's deal with one thing at a time.|E
+freestanding|0
+alcove|37211
+banister|36926
+reverberate|0
+makeshift|27633
+concealed|11325
+sagging|34611
+protruding|37445
+asymmetrical|42465
+compactness|0
+overhang|0
+catchall|0
+pass-through|S
+set a boundary around shared space|C
+make the most of the light|C
+draw a distinction between noise and nuisance|S
+spread the load more evenly|C
+free up a stretch of wall|S
+settle on a house rule|C
+Could we make that a shared decision?|C
+It's starting to feel like a permanent arrangement.|C
+That sounds workable in theory.|C
+Is that something we can live with?|E
+I'd like to keep the option open.|E
+Who gets the benefit of that setup?|C
+cent|6011
+euro|11290
+bank|917
+pay the bill|E
+Here you go.|E
+wages|7036
+loan|2794
+debt|2595
+tax|3016
+price|1179
+total|1658
+checkout fee|C
+spend money on something|E
+cash a check|C
+keep a receipt for expenses|C
+put it on one card|E
+I've got this one.|E
+Let me check my account.|E
+The rest is for parking.|C
+I'll send it this evening.|E
+income|5251
+expense|6275
+penalty|4795
+commission|3900
+currency|8343
+rebate|49168
+subsidy|35219
+go over budget|E
+pay the balance in full|C
+cover someone's fare|C
+qualify for a discount|C
+Let's keep the taxi fare separate.|C
+Is that the amount after fees?|C
+Let's check before we send it.|E
+It depends who's sharing.|C
+nonrefundable|0
+arrears|37284
+principal|3151
+surplus|16637
+exempt|24230
+creditor|40056
+beneficiary|19568
+frugal|32630
+extravagant|15322
+overextended|45716
+solvent|27387
+incur|31990
+recoup|37350
+reconcile a statement|S
+pass the cost on|C
+carry a credit forward|S
+build the fee into the price|C
+make up the shortfall|C
+do the sums before committing|C
+I'm counting the deposit only once.|S
+I'd rather base it on actual use.|C
+Is the fee built into that figure?|C
+Let's keep a record either way.|E
+That would put me a little over.|C
+I'd be comfortable meeting you halfway.|C
+ink|5592
+queue|9907
+comb|7723
+show your ticket|E
+Right this way.|E
+battery|4022
+lens|7800
+printout|33018
+locksmith|20559
+cobbler|17787
+strap|8579
+cleaner|5750
+ask for a trim|C
+take a passport photo|C
+leave it for repair|C
+check the date|E
+I'm here for my appointment.|E
+Just the ends, please.|C
+I can wait a few minutes.|E
+Could I keep the case?|C
+sealant|0
+stitching|20210
+alignment|19356
+tension|4917
+fastener|0
+calibration|44875
+invoice|18302
+replace a worn part|C
+pop in for a fitting|C
+hold onto the paperwork|C
+book the same technician|C
+What would you need to see first?|C
+I can describe the sound.|C
+Could we look at another slot?|C
+I'd like the old one back.|C
+overhaul|28181
+reassemble|36982
+outsource|0
+expedite|24273
+defer|25386
+compatible|13982
+obsolete|15520
+exclusion|29521
+rework|48835
+latent|22617
+ancillary|0
+triage|23126
+salvageable|0
+leave a job on hold|C
+document the fault|S
+put a job out to tender|S
+factor in repeat visits|S
+keep the original specification intact|S
+settle the scope beforehand|S
+What would make the repair impractical?|S
+I'd like to approve the finish in person.|S
+Could we agree what counts as complete?|C
+I'd prefer one point of contact.|C
+Where would the responsibility sit?|S
+Would that be reasonable to expect?|C
+bag|801
+box|851
+bottle|1330
+go shopping|E
+They're by the entrance.|E
+till|634
+sticker|12474
+carton|16063
+brand|3071
+barcode|0
+pack|1537
+subtotal|0
+pick up a bargain|C
+check the label|E
+use a reusable bag|E
+look for a matching pair|C
+Could I see the other one?|E
+That's the size I need.|E
+I'll take two of those.|E
+Is that for the whole pack?|C
+accessory|11120
+bundled|33237
+lifespan|29631
+assortment|30483
+vendor|15291
+showroom|21539
+detachable|0
+compare like with like|C
+take a closer look|E
+go by the measurements|C
+return it in person|C
+I need something sturdier.|C
+Does it come apart for storage?|C
+Could I see the color in natural light?|C
+I'll think it over.|E
+durability|0
+modular|47316
+counterpart|27378
+unbranded|0
+blemish|32531
+resale|46287
+authenticity|19517
+provenance|35375
+scarcity|36006
+cumbersome|37996
+pliable|47321
+impractical|26954
+commensurate|0
+carry a premium|S
+narrow the field|C
+ask what the price covers|C
+trace an item back to its maker|S
+judge something on its merits|C
+get caught up in the sale|C
+What would I be giving up with the cheaper one?|C
+I'd like to handle it first.|C
+How much variation is normal?|C
+Could you check the exact version?|C
+That's the detail that swings it for me.|C
+I'd like to know what happens after the sale.|C
+fish|888
+turtle|4458
+hamster|13146
+walk the dog|E
+He's friendly.|E
+feather|7008
+beak|12775
+claw|7964
+wing|3001
+bark|6685
+purr|30405
+guinea pig|C
+shake off the water|C
+scratch behind the ears|C
+curl up in a ball|C
+refill the food dish|C
+She'll come over if she wants to.|C
+That's his usual walk.|C
+I think he's asleep.|E
+Her name's on the collar.|C
+hutch|13492
+aviary|0
+fledgling|35393
+tabby|29614
+retriever|29370
+perch|19726
+waterfowl|0
+pace back and forth|C
+follow someone from room to room|C
+disappear into the undergrowth|C
+keep the carrier handy|C
+He takes a while to trust new people.|C
+I wouldn't read too much into one bark.|C
+I'll check the tag before I call.|C
+We walk them separately.|C
+wary|15696
+docile|24298
+dappled|0
+possessive|19809
+elusive|13589
+agile|20585
+vocal|9027
+overstimulated|0
+undercoat|0
+muzzle|16972
+acclimate|0
+dander|48472
+scavenge|41406
+mirror the owner's pace|S
+warm to someone gradually|C
+keep detailed handover notes|S
+make allowances for a new environment|C
+show signs of nesting|S
+distinguish play from pursuit|S
+What was she like before the move?|C
+I'd describe it as caution.|C
+Is that something you've observed consistently?|S
+Could we match the routine she already knows?|C
+Let's see how they choose to interact.|C
+I'd want the fosterer's perspective too.|S
+jacket|2076
+boot|4432
+tie|1673
+wear a watch|E
+The blue one.|E
+cotton|4624
+wool|8727
+denim|22067
+silk|4726
+mittens|22308
+pajamas|8818
+slippers|8419
+put on something warm|E
+turn a sleeve inside out|C
+hang clothes on the line|C
+tuck your hair behind your ears|E
+I need another layer.|E
+It matches the shoes.|E
+I'll wear what I have.|E
+I can move in these.|C
+flannel|21181
+linen|11908
+satin|16739
+vest|6771
+overalls|20532
+buckle|9096
+elastic|18995
+wear something loose|C
+break up a pattern|C
+fall just below the knee|C
+wear down at the heel|C
+Could you mark the length while I'm standing?|S
+I'd keep the jacket open.|C
+The sleeves are pulling.|C
+That color lifts your whole look.|C
+bespoke|43933
+muted|24658
+saturated|25043
+airy|30443
+textural|0
+matte|31399
+embellished|42914
+scalloped|0
+distressed|13923
+versatile|22936
+utilitarian|0
+slouchy|0
+cinched|0
+anchor a look with a neutral|S
+soften a sharp silhouette|S
+make a subtle reference to something|C
+bring a color into focus|S
+keep the original proportions|C
+cut something on the bias|S
+I want the detail to read from a distance.|S
+Is there room to alter it again?|C
+It's stronger without the extra accessory.|C
+I'd call it relaxed but put-together.|C
+Does it change the way the fabric hangs?|C
+I like that it feels unmistakably yours.|C
+popcorn|6742
+flower|2305
+vase|8498
+have friends over|E
+You can sit next to me.|E
+lantern|9702
+bouquet|9607
+platter|12614
+tablecloth|22870
+mocktail|0
+photographer|4727
+backdrop|24811
+carry plates outside|C
+hand out name cards|C
+set up a drinks station|C
+take a seat by the window|E
+We're on our way.|E
+I'll find some more glasses.|C
+You can leave it with me.|E
+We can stay a little longer.|E
+catering|11813
+raffle|18167
+procession|11244
+teetotal|0
+corsage|31000
+marquee|29507
+lectern|0
+set a time for speeches|C
+lay out the seating|C
+put a little aside for latecomers|C
+point guests toward the entrance|C
+I can take the first shift.|E
+Let's give them a proper welcome.|C
+Could we start with the grandparents?|C
+I'll make sure nobody misses out.|E
+observance|0
+ceremonial|16568
+unflappable|0
+obligatory|32463
+spontaneity|30250
+moderation|24438
+circulation|10199
+anticipation|13693
+respite|28051
+punctuality|24394
+afterglow|0
+tribute|7960
+precedence|27088
+gauge the mood before speaking|C
+keep the focus on the guest of honor|C
+make an occasion of something|C
+set a gracious tone|S
+ease someone back into the group|C
+leave the floor open|C
+I'd rather check with them privately.|E
+Let's make it easy to decline.|C
+That feels more in keeping with the occasion.|C
+Could we give them advance notice?|E
+I'd keep the invitation personal.|C
+We can acknowledge it without making a speech.|C
+art|999
+a drum|4854
+a storybook|30889
+sing a song together|E
+I know this tune.|E
+a poet|4656
+a melody|6029
+a mural|20319
+a violinist|22011
+a sculpture|9440
+an album|3713
+a comedy|3925
+hum along|C
+be out of tune|C
+get a good view|E
+read a chapter at a time|C
+Is the screen easy to see from there?|E
+I'll wait for it to come out online.|C
+Who's your favorite performer?|E
+The book's upstairs if you want it.|C
+a curator|17369
+a verse|8213
+a hook|2231
+a cameo|30339
+a caption|26569
+a playwright|22330
+a premiere|10523
+get an idea across visually|C
+set something to music|C
+land on the beat|C
+know a work inside out|C
+I preferred the acoustic version.|C
+Did the translation read naturally to you?|C
+I'd go just for the set design.|C
+That's the part everyone quotes.|C
+immersive|0
+haunting|10884
+derivative|22063
+evocative|40151
+lyrical|30808
+formulaic|0
+uneven|20900
+minimalist|46751
+eclectic|34100
+a portrayal|33012
+allegory|40712
+juxtaposition|0
+a rendition|27038
+play to the gallery|C
+lose yourself in a performance|C
+pull a performance out of someone|C
+put a fresh spin on a classic|C
+leave the ending hanging|C
+build to a crescendo|C
+The camera tells a different story.|C
+Did the restraint feel deliberate to you?|S
+I heard the refrain as a warning.|S
+Which part felt true to your own experience?|C
+I liked how little it explained.|C
+Would it have landed without the music?|C
+a son|251
+a husband|451
+a wife|313
+hold hands|E
+Is the baby asleep?|C
+an adult|2862
+a teenager|5925
+a toddler|18652
+twins|3802
+an ancestor|11755
+a newborn|11934
+a stepson|22908
+take the children to school|E
+help yourself to seconds|C
+see someone off|C
+come down for breakfast|C
+How tall is she now?|E
+Could you read me one more page?|C
+I'll wait up for you.|C
+Was that taken before I was born?|C
+a caregiver|35304
+a generation|3059
+privacy|4086
+a newlywed|32374
+a godchild|0
+a widower|16030
+an heir|5344
+swap parenting stories|C
+let someone spread their wings|C
+have the house to yourself|C
+pick up the slack at home|C
+Would you rather I stayed for dinner?|E
+Have you told the children yet?|E
+Could we alternate the early mornings?|C
+You'll have to ask her yourself.|E
+kinship|29696
+lineage|17756
+custody|2705
+cohabitation|0
+paternity|16795
+a matriarch|37520
+a mediator|27264
+estranged|21274
+overprotective|24925
+childfree|0
+upheaval|28838
+bereavement|33426
+reconciliation|17389
+put family loyalties to one side|S
+pass the buck|C
+follow in someone's footsteps|C
+let someone make their own mistakes|C
+give someone the benefit of your experience|S
+break with family tradition|C
+I don't want you caught in the middle.|C
+Is this yours to tell?|C
+What would be fair to the people doing the caring?|S
+I'll follow your lead on what to call him.|C
+We're asking what you want, not what you'd put up with.|C
+I'd like the little ones to hear your version someday.|C
+kind|211
+glad|608
+alone|326
+play outside|E
+You can sit by me.|E
+loyal|3355
+honest|971
+generous|3161
+funny|548
+close|431
+cheerful|7394
+jealous|1607
+send someone a postcard|C
+make someone laugh|E
+spend time apart|C
+share a memory|C
+I saved you a slice.|E
+Do you remember this place?|E
+I haven't heard from her lately.|E
+Shall I bring you a coffee?|E
+thoughtful|6894
+sincere|6178
+supportive|8564
+considerate|10607
+patience|3226
+a companion|5544
+gratitude|5576
+keep an eye out for someone|E
+drag someone along|C
+keep a promise to someone|E
+rekindle a friendship|C
+I hope I didn't wake you.|E
+Want me to stay on the line?|C
+You always know how to cheer me up.|C
+I'd rather you told me straight.|C
+perceptive|18093
+empathetic|40111
+inconsolable|40159
+magnanimous|31113
+receptive|24034
+goodwill|11289
+solidarity|12285
+candor|29508
+insecurity|20377
+resentful|25458
+amiable|32539
+nonjudgmental|0
+vulnerability|19052
+offer a listening ear|C
+keep score in a friendship|C
+take someone as you find them|C
+be in someone's corner|C
+put a strain on a friendship|C
+clear something up between you|C
+I'm glad you felt you could tell me.|C
+Do you need me to speak up or just be there?|C
+I can see why that landed badly.|C
+I don't want a favor to turn into a debt.|C
+What would feel manageable right now?|C
+You don't have to make yourself smaller around us.|S
+early|694
+late|382
+tonight|320
+come at five|E
+What day is the party?|E
+available|2202
+confirm|3103
+arrange|3003
+a gathering|5021
+an event|1973
+indoors|12257
+outdoors|12508
+leave after lunch|E
+take the same train|E
+take a friend along|E
+mark the day on your calendar|C
+Would Saturday morning suit you?|E
+Are we meeting inside or outside?|E
+I'll text when I set off.|E
+How many places should I book?|C
+punctual|15931
+an organizer|24400
+a lineup|12909
+an outing|15134
+a banquet|8646
+postpone|9377
+reschedule|12745
+beat the rush|C
+reserve a block of seats|C
+give yourself a head start|C
+plan for the unexpected|C
+I can join after the speeches.|C
+Could you hold that place until tomorrow?|C
+Who would otherwise miss out?|C
+Will we be back before dark?|E
+spontaneous|9825
+coordinate|12739
+availability|29896
+overbook|0
+proximity|14550
+unforeseen|23153
+logistical|37139
+feasibility|0
+an invitee|0
+a gala|11584
+proceedings|10889
+overlap|23142
+compulsory|20891
+ring-fence time for something|S
+put someone's name forward|C
+stagger the start times|C
+keep a spot in reserve|C
+work something in around a commitment|C
+fall through at the last hurdle|C
+Which part actually needs everyone there?|C
+Would you be giving anything up to come?|C
+How much of the deposit is recoverable?|S
+Who's still a definite yes?|C
+Let's build the day around one thing we really want to do.|C
+Will moving it solve the original problem?|C
+school|328
+a student|1507
+a crayon|26620
+copy a word|C
+Can I try first?|E
+a classroom|7223
+a course|218
+a workbook|0
+a topic|6194
+a verb|21020
+a list|922
+an essay|8668
+pair up with a classmate|C
+look at the board|C
+sound out a word|C
+label a diagram|C
+Do we write in ink?|C
+I got three out of five.|E
+Can I change partners?|C
+I think I skipped a line.|C
+a lecture|4632
+a seminar|9989
+a tutorial|29447
+a handout|28098
+a transcript|10929
+fluency|0
+comprehension|22901
+revise for a subject|C
+pick up a language|C
+test yourself on something|C
+put a rule into words|C
+Could I hear it at normal speed?|C
+It makes sense on paper.|C
+Is there a shorter way to say it?|E
+Can we look at a real example?|E
+retention|35134
+articulation|0
+ambiguity|32662
+paraphrase|49365
+synthesize|39376
+infer|31457
+consolidate|30115
+substantiate|37317
+extrapolate|40819
+applicable|35123
+counterintuitive|0
+analogous|0
+correlation|26419
+identify a gap in the evidence|S
+hold two ideas in tension|S
+trace a pattern back to its source|S
+revisit your starting assumptions|C
+boil an idea down to its essentials|C
+test the limits of an analogy|S
+Can you show me where the evidence stops?|S
+Would a different listener hear that as rude?|C
+Which part should I keep when I rephrase it?|C
+Is that a useful shortcut or a strict rule?|C
+I can recognize it before I can produce it.|S
+What changes if we remove that example?|C
+a worker|3449
+a shop|1042
+a file|1469
+turn on the computer|E
+Where do I put my bag?|E
+an employee|4200
+an employer|8431
+a contract|1827
+a project|1541
+a position|992
+a clipboard|26549
+staff|1738
+put a call through|C
+log your hours|C
+tidy up after a shift|C
+check the noticeboard|C
+I'll print an extra copy.|E
+Who opens in the morning?|C
+Can I leave a little after five?|E
+Do you want the original back?|C
+a roster|15660
+a workload|26151
+a briefing|8489
+a bonus|5233
+a consultant|8460
+a contractor|9464
+a recruiter|29174
+take someone through a process|C
+clear a path for something|C
+talk something through with a colleague|C
+bring in extra help|C
+Which version are you working from?|C
+I can cover the last hour.|C
+Should I copy the front desk on that?|C
+Let me finish this and I'm all yours.|C
+a stakeholder|0
+delegation|13707
+accountability|27403
+autonomy|26369
+liaise|38742
+escalate|23162
+authorize|16048
+prioritize|31059
+oversee|16651
+streamline|46352
+overstretched|0
+understaffed|34822
+expertise|8578
+put a proposal on hold|C
+give a team a steer|S
+do the legwork|C
+run a change past someone|C
+hand responsibility back|C
+go on record|C
+Who needs to know before we act?|C
+What's the smallest change that would help?|C
+Does that figure include staff time?|C
+Let's agree who gets the final call.|C
+I'm comfortable backing that with one condition.|C
+What happens when the handover falls on a holiday?|S
+a hero|1219
+an ending|3110
+a moment|448
+start at the beginning|E
+Was it a real story?|E
+a scene|944
+a storyteller|23348
+a diary|4329
+a journey|1836
+an adventure|3336
+an episode|2590
+an incident|2495
+remember the day clearly|C
+tell it again|E
+end with a surprise|C
+leave a message behind|C
+Did you go back for it?|E
+How did the dog get home?|C
+Had you met him before that?|E
+I thought you meant last summer.|E
+a flashback|19044
+a sequence|5941
+a setting|2649
+a version|2937
+a confession|3142
+suspense|13395
+a twist|4115
+start in the middle of the action|C
+fill a gap in the story|C
+put events in order|C
+get to the heart of a story|C
+I remember the sound more than the faces.|C
+That's when it started to make sense.|E
+Which bit did she leave out?|C
+I'm saving that for the end.|C
+chronology|0
+retrospect|22859
+fragmentary|0
+anecdotal|0
+secondhand|25232
+implausible|46470
+withhold|20120
+distort|32620
+reconstruct|17772
+recount|23480
+misremember|0
+an epilogue|43373
+condense|47322
+lead someone to the wrong conclusion|C
+bring memories flooding back|C
+separate what you saw from what you heard|C
+pick holes in someone's story|C
+see something in your mind's eye|C
+hear something through the grapevine|C
+What did you actually know at that point?|C
+It felt like an eternity.|C
+Would the order change how you read it?|C
+I got that part from my aunt.|C
+Did you see the joke coming then?|C
+I'd leave that pause exactly where it is.|S
+hello|203
+everyone|321
+sunny|4350
+say your name clearly|C
+Mind if I stand here?|E
+a town|490
+a village|1046
+upstairs|1233
+downstairs|1980
+rainy|9557
+a nod|9602
+a terrace|7795
+catch someone's eye|C
+write a name on a badge|C
+offer a warm welcome|C
+mention where you live|C
+Did you walk here too?|E
+I'm visiting my sister.|E
+It's my first time at one of these.|E
+I'll go and find my coat.|E
+bilingual|40012
+a syllable|25236
+pronunciation|25595
+a lanyard|44946
+informal|16046
+hesitation|11489
+courtesy|5979
+make space in the circle|C
+keep the opening brief|C
+lean in to hear someone|C
+leave two people to get acquainted|C
+Are you one of the regulars?|C
+Was it your idea to come?|E
+I only caught the last bit.|E
+I'll introduce you when she gets a minute.|C
+cordial|22995
+overbearing|25888
+enunciate|0
+reintroduce|49184
+deferential|0
+impersonal|27409
+effusive|0
+animated|16449
+terse|0
+observant|19504
+a pseudonym|28593
+an interjection|0
+discreet|7558
+put in an appearance|C
+go easy on the personal questions|C
+bide your time|C
+steer the talk back to someone|C
+jump in with both feet|C
+make a quiet exit|C
+How would you introduce yourself to a new neighbor?|C
+Is there a name you'd rather I used?|C
+I'm afraid we skipped the introductions.|C
+Would you like me to make the first introduction?|C
+I think I joined that story halfway through.|C
+Don't let me keep you from your friends.|C
+best|261
+worst|1123
+maybe|155
+pick your favorite|E
+It's fine as it is.|E
+agree|903
+disagree|5217
+prefer|1641
+correct|1418
+important|438
+useful|2708
+certain|898
+say which you prefer|E
+explain your choice|C
+leave it to a coin toss|C
+suggest another way|E
+I didn't enjoy it as much as you did.|E
+You can have my vote.|C
+I'm happy to try it once.|E
+What would you change about it?|E
+neutral|8081
+indifferent|13181
+skeptical|15324
+confident|3421
+a verdict|5201
+valid|8530
+questionable|13806
+give an idea some thought|C
+hold a different view|C
+base a choice on experience|C
+offer another interpretation|C
+I'm torn between the two.|C
+I'm less worried about the price than the queue.|C
+What gives that one the edge?|C
+I think you heard that as criticism.|C
+plausible|14273
+adamant|16213
+categorical|0
+partisan|20571
+concede|17474
+refute|29610
+downplay|0
+proportionate|0
+legitimate|6305
+equitable|41612
+a preconception|0
+a rationale|40491
+a misgiving|0
+temper a judgment|S
+entertain the possibility|C
+argue from experience|C
+keep a criticism in proportion|C
+change the terms of the debate|S
+distinguish intent from impact|C
+I don't attach the same importance to that.|C
+How would we tell if that hunch is right?|C
+Are we disagreeing about what happened or why?|C
+I was describing the effect, not guessing her motives.|C
+Does your answer change if nobody gets a refund?|C
+I'd separate my taste from my recommendation.|C
+a tablet|9942
+a printer|10919
+headphones|12043
+turn the phone over|E
+The sound is off.|E
+a cursor|0
+a folder|12882
+a microphone|7946
+a touchscreen|0
+a stylus|0
+brightness|20879
+voicemail|10610
+double-click the file|E
+switch to speakerphone|C
+send it as a photo|E
+pause the recording|C
+I’m on my phone.|E
+Which button did you press?|E
+The call went straight to voicemail.|C
+I’ll send it when I get home.|E
+pixelated|0
+backlit|0
+wireless|10590
+orientation|13034
+bandwidth|39548
+a toggle|0
+a handle|821
+lose your place|E
+crop someone out|C
+keep a local copy|C
+switch to landscape|C
+I can hear myself coming back.|C
+Could you hold it a little steadier?|E
+It’s asking me to update first.|C
+You’re a second ahead of me.|E
+buffering|0
+latency|0
+interoperable|0
+searchable|0
+granular|0
+readable|0
+persistent|10703
+cached|0
+a watermark|49072
+legibility|0
+portability|0
+haptic|0
+lossy|0
+let a call go to voicemail|C
+go back through the chat|C
+make out what someone is saying|C
+separate the signal from the noise|C
+grant access on a case-by-case basis|S
+get the unedited version|C
+Could you keep the names out of the screenshot?|C
+I think we’re hearing each other on a delay.|C
+Can you tell which edits are mine?|C
+Does the timestamp show my local time or yours?|S
+I’d rather send a fresh link.|C
+I only saw the follow-up.|E
+a gate|1849
+a street|630
+a statue|4033
+live across the road|E
+I’m from the building next door.|E
+a pavement|12528
+a lane|2944
+a market|1502
+a kiosk|22814
+a janitor|7811
+a shopfront|0
+an alleyway|23488
+say hi on the way past|E
+leave the hall clear|C
+pass a message on|C
+keep an eye on the house|C
+We’ve met in the lift.|E
+The gate sticks sometimes.|C
+I’ve got one you can borrow.|E
+Someone handed it in.|C
+a verge|9231
+an allotment|31649
+a courtyard|9823
+a bylaw|0
+littering|30353
+an underpass|41437
+accessible|16641
+pitch in with the cleanup|C
+take the matter up with someone|C
+snap up a spot|C
+put the chairs back where they belong|C
+It’s first come, first served.|C
+Would it disturb anyone if we started at nine?|C
+I can show you the way down.|E
+Let me check with the people upstairs.|C
+a constituency|25818
+a proprietor|20342
+an encroachment|0
+unanimous|14341
+a dispensation|38972
+stewardship|0
+an abutter|0
+a benefactor|15947
+provisional|21644
+a bequest|45561
+an endowment|31054
+inconsiderate|21051
+derelict|26430
+get the neighbors on board|C
+come to a working arrangement|C
+leave it to a show of hands|C
+recuse yourself from a vote|S
+bend the rules for once|C
+give people a fair hearing|C
+Could we hear what the objection actually is?|C
+Would an earlier finish make a difference?|C
+I’d need to declare an interest there.|S
+Let’s give everyone the same notice.|C
+I can see why that rubbed people the wrong way.|C
+Who would take responsibility for ongoing upkeep?|S
+grass|3043
+sand|2647
+a wave|2524
+stand under a tree|E
+The grass is wet.|E
+a pebble|18627
+a twig|15751
+a stream|5120
+a valley|2587
+a cliff|3260
+hail|3302
+a bush|3598
+get your shoes wet|E
+skim stones|C
+walk along the shoreline|C
+bring an extra layer|C
+I can feel the sun on my back.|E
+The path goes around the lake.|C
+Do you want the shady spot?|E
+We can watch from here.|E
+humid|21359
+a canopy|17145
+a gorge|15828
+gravel|13419
+dusk|12253
+rainfall|24186
+undergrowth|40122
+follow the contour of the hill|C
+soak up the sunshine|C
+take a bearing|C
+duck out of the rain|C
+It levels out after the bridge.|C
+Would the lower path be less windy?|C
+Let’s see what it looks like in ten minutes.|E
+I’d like to keep the lake in sight.|C
+sheltered|17524
+windswept|0
+a tributary|0
+a mudflat|0
+an estuary|37938
+a gully|25352
+a headwind|0
+waterproofing|0
+sodden|0
+patchy|49850
+a watershed|41828
+a squelch|47584
+a microclimate|0
+catch a break in the clouds|C
+stay out of the line of the wind|C
+make a mental note of the turn|C
+pick up the trail again|S
+give the ground time to drain|C
+beat the worst of the heat|C
+Can we take the view in for a moment?|C
+Is the route obvious once the markers stop?|S
+That bank looks softer than it did yesterday.|C
+I’d leave a bit of daylight in hand.|C
+I think there’s water running nearby.|C
+Is the sheltered stretch long enough for a lunch stop?|S
+a subway|5171
+a tram|13247
+a platform|5327
+get off at the next stop|E
+This is our stop.|E
+a commuter|32428
+a conductor|9268
+railings|38092
+a staircase|10885
+an escalator|24860
+a minibus|30142
+a return|667
+top up a travel card|C
+miss the last bus|E
+move down the carriage|C
+get a taxi from the rank|C
+Shall I move along one?|C
+I think we want the other side.|E
+The driver said to wait here.|C
+I’m only going two stops.|E
+southbound|29106
+a concourse|39230
+a footbridge|0
+a validator|0
+bike-friendly|C
+a timetable change|C
+off-peak|C
+read the departures board|C
+alight at the rear|C
+leave the aisle clear|C
+catch an earlier service|C
+Is there a stop nearer the clinic?|C
+We have time for the next one.|E
+Does the same card work on the tram?|C
+Would you like me to fold the stroller?|C
+a viaduct|45133
+a diversion|10022
+an obstruction|12929
+a concessionary fare|S
+intercity|0
+outbound|0
+a scheduled connection|C
+a funicular|0
+a feeder service|C
+a cross-platform transfer|S
+a fare adjustment|C
+a priority area|C
+a stopping pattern|S
+run a limited service|C
+hold a connection|C
+be set down only|S
+board through any door|C
+travel on the same fare|C
+change at the first opportunity|C
+Which end opens onto the square?|C
+Is it quicker to stay on the train?|C
+Will they honor a ticket bought before the closure?|S
+I’d rather have a little breathing space between trains.|C
+Does that connection require changing stations?|S
+Is there another way down with a buggy?|C
+a hotel|792
+a tourist|6726
+a pool|1716
+stay for a week|E
+We’re just visiting.|E
+a visa|7759
+a brochure|15061
+a reception desk|C
+a hostel dorm|C
+a resort|5603
+a guide|2814
+a visitor center|C
+pack an extra pair|E
+ask for a wake-up call|C
+rent a cottage|C
+look for somewhere to stay|E
+What time can we get the keys?|E
+Is there a charge for the pool?|C
+We’re here for the weekend.|E
+I think we left a jacket behind.|C
+a veranda|25636
+occupancy|45394
+a concierge|13804
+secluded|19731
+a homestay|0
+a bunk|7855
+complimentary|16884
+check a bag at the desk|C
+get away from the crowds|C
+leave the key in the lockbox|C
+plan around opening hours|C
+Can both names go on the booking?|C
+Does the room face the street?|C
+I can work with those dates.|E
+Is the fare different on the way back?|C
+redeemable|0
+nontransferable|0
+all-inclusive|C
+an extension|7927
+lodgings|22515
+a surcharge waiver|S
+overbooked|49411
+a standby list|C
+an addendum|45525
+adjacent|18109
+a through ticket|C
+a bulkhead|23416
+an allocation|41033
+be stranded overnight|C
+turn a stopover into a short break|C
+book on a room-only basis|S
+leave your options open|C
+fit a visit around a connection|C
+stretch to a sea view|C
+Would we still make the last crossing?|C
+Could we keep the outward flight as booked?|C
+Is that credit tied to the original traveler?|S
+How much time would that buy us in town?|C
+Would the hotel keep our bags between stays?|C
+Can the rest of the party check in under my name?|S
+tired|742
+warm|1328
+a towel rail|C
+have a glass of water|E
+I could do with a sit-down.|E
+sore|4440
+relaxed|5785
+a stance|11528
+a treadmill|20842
+a muscle|3912
+a showerhead|0
+flexible|10735
+take a deep breath|E
+move at your own speed|C
+be wide awake|E
+make lunch the night before|C
+I slept better than usual.|E
+I’ll start with the easy class.|C
+A walk usually helps.|E
+I don’t feel quite myself today.|E
+depleted|21895
+alertness|0
+a ritual|5001
+endurance|14311
+upright|10229
+restless|7162
+a rhythm|4853
+take the evening off|C
+move the goalposts on yourself|C
+feel up to it|E
+recover between sessions|C
+I’m glad I came out.|E
+Could we take the pace down a little?|C
+I do better with a fixed time.|C
+I needed that more than I realized.|E
+frazzled|34609
+recuperate|30806
+decompress|36816
+replenish|28459
+lopsided|36496
+erratic|15367
+unwound|0
+strenuous|25846
+understimulated|0
+grounding|31503
+willpower|18823
+sustained|6996
+a breather|17274
+wear yourself down|C
+get back on an even keel|C
+break the cycle|C
+leave room for an off day|C
+keep one evening to yourself|C
+get into a better headspace|C
+Can we make it feel less like another obligation?|C
+I’m running a bit low on patience.|E
+What would a good-enough day look like?|C
+I can tell when I’m starting to overdo it.|C
+A quiet night sounds just right.|E
+I’m trying to notice what actually restores me.|C
+a goalkeeper|27140
+a net|3880
+a runner|7570
+throw it to me|E
+Is it my turn now?|E
+a midfielder|0
+a racket|6957
+a puzzle|5216
+a pawn|7173
+a hoop|15411
+a replay|19261
+a spectator stand|C
+take another shot|E
+draw from the pile|C
+play a friendly|C
+keep the ball moving|E
+Can I join the next game?|E
+That one was out.|E
+Everyone gets two tries.|C
+I’ll take the blue ones.|E
+a rematch|17329
+a decider|0
+a playmaker|0
+a wildcard|0
+a serve|1532
+a free throw|C
+a striker|22270
+take a commanding lead|C
+play out the round|C
+pick teams at random|C
+hand someone the advantage|C
+Can we play that point again?|C
+Does the line count as in?|C
+We’re even again.|E
+You can have my place this round.|C
+a deadlock|35867
+a decoy|11808
+composure|27769
+a stalwart|44668
+an equalizer|0
+a contender|20323
+a miscue|0
+a consolation|9217
+penalize|0
+offside|33645
+a gambit|23526
+an underdog|19427
+a windup|0
+steal a point|C
+turn defense into attack|C
+keep something in reserve|C
+pull level with someone|C
+leave the result hanging|C
+play the advantage|S
+Was that meant as a pass or a shot?|C
+I’d rather earn the point.|C
+Does the clock stop during a substitution?|S
+That opening was there for the taking.|C
+Shall we call that a practice run?|C
+I didn’t see it clearly enough to call it.|E
+a truck|1075
+a motorbike|11869
+a horn|2033
+turn the key|E
+I’ll sit behind you.|E
+a dashboard|21484
+a bumper|10399
+a headrest|0
+a garage|2452
+a windshield wiper|C
+a brake light|C
+a head-on collision|C
+let the car warm up|E
+check the tire pressure|C
+signal before turning|C
+give someone a ride home|E
+Could you put the window up?|E
+I’ve got my seat belt on.|E
+Is the tank full already?|C
+There’s room behind my seat.|E
+a pothole|32951
+a skid|15845
+a clutch|10561
+a speedometer|43183
+a hatchback|37619
+a rest stop|C
+stationary|20032
+get a feel for the clutch|C
+keep the engine ticking over|C
+take the car in for a service|C
+let the traffic clear|C
+Does this road get busy at school time?|C
+It’s easier if I get out first.|E
+Will the barrier open on its own?|C
+Do we have to pay before we leave?|C
+tread|9972
+gridlock|40105
+tailgating|0
+a sideswipe|44012
+a carriageway|0
+an odometer|0
+responsive|24672
+maneuverability|0
+headroom|0
+an axle|23033
+a blowout|22176
+traction|15901
+a hatch|5982
+get stuck behind a slow mover|C
+take the strain off the driver|C
+be waved to the side|C
+come to a dead stop|C
+keep your distance from the car ahead|C
+double-check the exit height|C
+Are those spaces meant for loading?|C
+I can see the post from this side.|C
+Shall I wait until you’re through the turn?|C
+Is the ramp wide enough with the mirrors out?|S
+Can we pull in somewhere with better visibility?|C
+I’ll watch the other corner for you.|C
+a lid|7168
+a tape dispenser|C
+paper|882
+put it on the doorstep|E
+It came this morning.|E
+string|3820
+a marker pen|C
+a doormat|25593
+a depot|10196
+a pouch|14265
+a corner protector|C
+a mail tray|C
+send it by regular mail|C
+put my name on the front|E
+collect a box from the office|C
+tie the handles together|C
+Could you put it just inside?|E
+The buzzer says Kim.|C
+I’ll come down and get it.|E
+Is this stamp still good?|C
+cardstock|0
+a seal|3122
+a dent|10661
+a collection counter|C
+perishable|0
+a crate|9507
+a doorstep delivery|C
+reinforce the corners|C
+make a second delivery attempt|C
+leave it in plain sight|C
+collect on the way home|C
+Has it gone out for delivery yet?|C
+Could you make the label easier to read?|C
+I’ll hold on to the wrapping.|C
+The name is right, but the flat number is wrong.|C
+undeliverable|0
+franking|0
+a consignment|21829
+misrouted|0
+a postmaster|33739
+readdressed|0
+an addressee|0
+a waybill|0
+a postscript|0
+unsealed|45934
+letterhead|39573
+traceable|33605
+postdated|0
+reach the end of its holding period|C
+insure an item for its replacement value|S
+combine everything in one parcel|C
+get a parcel released|C
+trace the parcel’s route|C
+confirm receipt in writing|S
+Could the label have come loose in transit?|C
+Was the weight recorded before or after packing?|S
+Can we establish which box is missing?|C
+Is the original receipt essential for the claim?|S
+I’d like the delivery note to reflect that.|C
+Can I give the driver a landmark to look for?|C
 `;

@@ -12,7 +12,10 @@ import wardrobeHosting from "./wardrobe-hosting.mjs?v=5";
 import talkOpinions from "./talk-opinions.mjs?v=5";
 import drivingDeliveries from "./driving-deliveries.mjs?v=5";
 
-import usageFrequency from "./usage-frequency.mjs?v=5";
+import realLifeEveryday from "./real-life-everyday.mjs?v=6";
+import realLifeOutside from "./real-life-outside.mjs?v=6";
+import realLifePeople from "./real-life-people.mjs?v=6";
+import usageFrequency from "./usage-frequency.mjs?v=6";
 
 export { modes };
 export const levels = {
@@ -61,7 +64,8 @@ export const formats = {
   ...wordFormats,
   mixed: ["Mixed formats", "여러 유형"], meaning: ["Meaning in context", "문맥 속 뜻"],
   gap: ["Fill the gap", "빈칸 채우기"], use: ["Choose the right line", "알맞은 문장"],
-  contrast: ["Compare two lines", "두 문장 비교"], recall: ["Type from memory", "직접 입력"]
+  contrast: ["Compare two lines", "두 문장 비교"], recall: ["Type from memory", "직접 입력"],
+  sentence: ["Speak & write", "말하기·쓰기"]
 };
 export const questionForms = Object.keys(formats).filter(id => id !== "mixed" && id !== "both");
 export const isTranslation = form => form === "en-ko" || form === "ko-en";
@@ -73,7 +77,12 @@ function sample(marked, translation, term) {
   const match = marked?.match(/^([^\[\]]*)\[([^\[\]]+)\]([^\[\]]*)$/);
   if (!match || !translation) throw Error("Incomplete example: " + term);
   const [,before,surface,after] = match;
-  return {before,surface,after,example:before + surface + after,translation};
+  const example = before + surface + after;
+  const turn = /^A: (.+?) B: (.+)$/u;
+  const en = turn.exec(example), ko = turn.exec(translation);
+  if (Boolean(en) !== Boolean(ko)) throw Error("Unpaired dialogue: " + term);
+  const dialogue = en ? {partner:en[1],reply:en[2],partnerKo:ko[1],replyKo:ko[2]} : undefined;
+  return {before,surface,after,example,translation,dialogue};
 }
 function entryData(line) {
   const fields = line.split("|").map(s => s.trim());
@@ -116,7 +125,10 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "conciliatory dismissive take-on-board rubbed-wrong-way see-how-that-sounded presumptuous discretionary imposition " +
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
-export const lexicon = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries].flatMap(parsePack);
+const originalPacks = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries];
+const latest = [realLifeEveryday,realLifeOutside,realLifePeople].flatMap(parsePack);
+export const lexicon = originalPacks.flatMap(parsePack).concat(latest);
+export const latestIds = new Set(latest.map(q => q.id));
 export const questions = [...lexicon, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)
 }))];

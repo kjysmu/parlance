@@ -1,5 +1,5 @@
-import { byId, formats, frequencies, groupKey, groups, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=5";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=5";
+import { byId, formats, frequencies, groupKey, groups, latestIds, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=6";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=6";
 
 const prefix = "parlance.v1.";
 const dayMs = 86400000;
@@ -72,10 +72,21 @@ export const dayNumber = key => Date.parse(key + "T00:00:00Z") / dayMs;
 export const lengthPresets = [6,12,24,50,100];
 const quizEdition = 3;
 const wordChoices = ["definition","en-ko","ko-en"];
+const speakingKinds = ["speaking","speaking-collection"];
+const libraryKinds = ["collection","saved","speaking-collection"];
+const freeResponse = form => form === "recall" || form === "sentence";
+
+export function activityFor(area) {
+  const mode = read("activity." + area);
+  return ["quiz","cards","speaking"].includes(mode) ? mode : "quiz";
+}
+export function setActivity(area,mode) {
+  if (["practice","library"].includes(area) && ["quiz","cards","speaking"].includes(mode)) write("activity." + area,mode);
+}
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes),
-  forms:questionForms, frequencies:Object.keys(frequencies), fronts:["en-ko","ko-en"],
-  sources:["bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
+  forms:questionForms, frequencies:Object.keys(frequencies), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
+  sources:["latest","bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
   return area === "daily" && field === "forms" ? wordChoices : optionIds[field];
@@ -111,7 +122,7 @@ export function preferences() {
   const format = value.edition === quizEdition && Object.hasOwn(formats,value.format) ? value.format : "definition";
   const wordFormat = Object.hasOwn(wordFormats,value.wordFormat) ? value.wordFormat : "definition";
   const length = validLength(value.length,6);
-  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],frequencies:[],forms:oldForms(format),sources:[],status:[],length};
+  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],frequencies:[],examples:[],forms:oldForms(format),sources:[],status:[],length};
   return {edition:quizEdition,korean:value.korean === true,level,dailyLevel,topic,format,wordFormat,length,
     practice:readConfig("practice",value.practice,defaults),
     library:readConfig("library",value.library,{...defaults,levels:[],topics:[],forms:oldForms(wordFormat),length}),
@@ -167,14 +178,15 @@ export function matchingEntries(config, entries = questions, forQuiz = true) {
   const missed = config.sources.includes("mistakes") ? getMistakes() : null;
   const ratings = config.sources.some(id => ["learning","due","known"].includes(id)) ? getCardRatings() : null;
   const today = ratings ? dayNumber(dateKey()) : 0;
-  const wordsAllowed = !config.forms.length || config.forms.some(id => wordChoices.includes(id));
+  const anyExampleAllowed = !config.forms.length || config.forms.some(id => id === "sentence" || wordChoices.includes(id));
   return entries.filter(q => {
     if (!includes(config.levels,q.level) || !includes(config.skills,q.mode) || !includes(config.topics,q.topic) || !includes(config.frequencies,q.frequency)) return false;
+    if (config.examples?.length && !config.examples.includes(q.dialogue ? "dialogue" : "sentence")) return false;
     const mistake = missed?.get(q.id);
     const rating = ratings?.get(q.id);
     const inCards = rating && (config.sources.includes(rating.state) || (config.sources.includes("due") && rating.due <= today));
-    const inSource = !config.sources.length || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
-    return inSource && (!forQuiz || q.surface || wordsAllowed);
+    const inSource = !config.sources.length || (config.sources.includes("latest") && latestIds.has(q.id)) || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
+    return inSource && (!forQuiz || q.surface || anyExampleAllowed);
   });
 }
 export function practicePool(kind, settings = preferences()) {
@@ -183,7 +195,7 @@ export function practicePool(kind, settings = preferences()) {
 }
 function configScope(config) {
   return JSON.stringify([config.levels,config.topics,config.skills,config.frequencies,config.forms,config.sources,
-    config.sources.includes("mistakes") ? config.status : [],config.length]);
+    config.sources.includes("mistakes") ? config.status : [],config.length,...(config.examples?.length ? [config.examples] : [])]);
 }
 
 // Long sets store their fixed deck once. Selecting an answer only rewrites the progress record.
@@ -227,7 +239,7 @@ export function getAttempt(id) {
   if (!Array.isArray(record.deck) || !record.deck.length ||
       !Array.isArray(record.answers) || !Number.isInteger(record.index) || record.index < 0 ||
       record.index >= record.deck.length || !record.deck.every(q => byId[q.id] && Array.isArray(q.order) && q.order.length === 4 &&
-        (!q.form || (questionForms.includes(q.form) && Array.isArray(q.peers) && q.peers.length === 3 && q.peers.every(id => byId[id]))))) return null;
+        (!q.form || (questionForms.includes(q.form) && Array.isArray(q.peers) && q.peers.length === (q.form === "sentence" ? 0 : 3) && q.peers.every(id => byId[id]))))) return null;
   return record;
 }
 
@@ -271,7 +283,7 @@ export function getMistakes() {
 const timestamp = attempt => attempt.finished || attempt.started;
 export function history() { return attempts().filter(a => a.finished).sort((a, b) => b.finished - a.finished); }
 function legacyScopeMatches(a,config,sourceId) {
-  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length) return false;
+  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length) return false;
   const [level,topic,length,format] = a.scope.split("/");
   if (Number(length) !== config.length) return false;
   const same = (actual,expected) => actual.join() === expected.join();
@@ -288,15 +300,19 @@ function legacyScopeMatches(a,config,sourceId) {
   return !config.sources.length && !config.skills.length && same(config.levels,[level]) &&
     same(config.topics,topic === "all" ? [] : [topic]) && same(config.forms,oldForms(format));
 }
+function attemptConfig(kind,prefs) {
+  const config = libraryKinds.includes(kind) ? prefs.library : prefs.practice;
+  return speakingKinds.includes(kind) ? {...config,forms:["sentence"]} : config;
+}
 export function findAttempt(kind, sourceId, prefs = preferences()) {
   if (kind === "daily") return getAttempt(dailySelection(prefs).id) || undefined;
-  const config = kind === "collection" || kind === "saved" ? prefs.library : prefs.practice;
+  const config = attemptConfig(kind,prefs);
   const scope = configScope(config);
   const candidates = attempts().filter(a => {
     if (a.finished || a.kind !== kind) return false;
-    if (kind === "review" || kind === "mistake") return a.sourceId === sourceId;
+    if (kind === "review" || kind === "mistake" || kind === "reply") return a.sourceId === sourceId;
     if (a.edition !== quizEdition) return false;
-    const same = a.scope === scope && (kind !== "collection" || a.sourceId === sourceId);
+    const same = a.scope === scope && (!["collection","speaking-collection"].includes(kind) || a.sourceId === sourceId);
     if (!same && !legacyScopeMatches(a,config,sourceId)) return false;
     // A changed bookmark or review status can change a collection while a round is paused.
     if (kind === "saved" || config.sources.length) {
@@ -318,7 +334,7 @@ function balancedDeck(pool, config) {
   const styles = config.forms.length ? config.forms : shuffle(questionForms);
   const times = new Map();
   return selected.map(entry => {
-    const compatible = entry.surface ? styles : styles.filter(id => wordChoices.includes(id));
+    const compatible = entry.surface ? styles : styles.filter(id => id === "sentence" || wordChoices.includes(id));
     const form = compatible.reduce((best,id) => (times.get(id) || 0) < (times.get(best) || 0) ? id : best);
     times.set(form,(times.get(form) || 0) + 1);
     return makeItem(entry,form);
@@ -363,7 +379,7 @@ function chooseEntries(pool,config,previous = () => 0) {
 export function newAttempt(kind, sourceId, collection) {
   const day = dateKey();
   const prefs = preferences();
-  const config = kind === "saved" || kind === "collection" ? prefs.library : prefs.practice;
+  const config = attemptConfig(kind,prefs);
   let deck, title, id, wordFormat, dailyFrequencies;
   if (kind === "daily") {
     const selection = dailySelection(prefs);
@@ -390,6 +406,15 @@ export function newAttempt(kind, sourceId, collection) {
     if (!record) return null;
     deck = [{...record.item,order:shuffle(record.item.order)}];
     title = "Mistake review";
+  } else if (kind === "reply") {
+    const entry = byId[sourceId];
+    if (!entry?.dialogue) return null;
+    deck = [makeItem(entry,"sentence",Math.random,0)];
+    title = "Practice this reply";
+  } else if (speakingKinds.includes(kind)) {
+    const pool = kind === "speaking-collection" ? collection || [] : questions;
+    deck = balancedDeck(matchingEntries(config,pool),config);
+    title = "Speak & write";
   } else if (kind === "saved" || kind === "collection") {
     const pool = kind === "saved" ? getSaved() : collection || [];
     const eligible = matchingEntries(kind === "saved" ? {...config,sources:["bookmarks"]} : config,pool);
@@ -414,7 +439,7 @@ export function newAttempt(kind, sourceId, collection) {
 // Read the latest attempt before each change so a returning tab cannot submit a question twice.
 export function selectAnswer(id, index, choice) {
   const a = getAttempt(id);
-  if (!a || a.finished || a.index !== index || a.answers[index] !== undefined || a.deck[index].form === "recall" || !a.deck[index].order.includes(choice)) return a;
+  if (!a || a.finished || a.index !== index || a.answers[index] !== undefined || freeResponse(a.deck[index].form) || !a.deck[index].order.includes(choice)) return a;
   a.selected = choice;
   saveAttempt(a);
   return a;
@@ -422,28 +447,47 @@ export function selectAnswer(id, index, choice) {
 
 export function typeAnswer(id,index,text) {
   const a = getAttempt(id);
-  if (!a || a.finished || a.index !== index || a.answers[index] !== undefined || a.deck[index].form !== "recall") return a;
-  a.draft = String(text).slice(0,300);
+  if (!a || a.finished || a.index !== index || a.answers[index] !== undefined || !freeResponse(a.deck[index].form) || a.revealedIndex === index) return a;
+  a.draft = String(text).slice(0,a.deck[index].form === "sentence" ? 1000 : 300);
   saveAttempt(a);
   return a;
 }
 
+export function revealSentence(id,index) {
+  const a = getAttempt(id);
+  if (!a || a.finished || a.index !== index || a.answers[index] !== undefined || a.deck[index].form !== "sentence" || a.revealedIndex === index) return a;
+  a.revealedIndex = index;
+  saveAttempt(a);
+  return a;
+}
+function markAnswered(a,index,answer) {
+  a.answers.push(answer);
+  a.gradedAt ??= [];
+  lastGradeTime = Math.max(Date.now(),lastGradeTime + 1);
+  a.gradedAt[index] = lastGradeTime;
+}
+export function rateSentence(id,index,comfortable) {
+  const a = getAttempt(id);
+  if (!a || a.finished || a.index !== index || a.revealedIndex !== index || a.answers[index] !== undefined ||
+      a.deck[index].form !== "sentence" || typeof comfortable !== "boolean") return a;
+  a.written[index] = (a.draft || "").trim();
+  markAnswered(a,index,comfortable ? 0 : 1);
+  return advanceRecord(a,index);
+}
 export function checkAnswer(id, index, skip = false) {
   const a = getAttempt(id);
   if (!a || a.finished || a.index !== index || a.answers[index] !== undefined) return a;
   const item = a.deck[index];
+  if (item.form === "sentence") return a;
   if (item.form === "recall") {
     const text = skip ? "" : (a.draft || "").trim();
     if (!text && !skip) return a;
     a.written[index] = text;
-    a.answers.push(matchesRecall(text,inContext(byId[item.id],item.sample).surface) ? 0 : 1);
+    markAnswered(a,index,matchesRecall(text,inContext(byId[item.id],item.sample).surface) ? 0 : 1);
   } else {
     if (!item.order.includes(a.selected)) return a;
-    a.answers.push(a.selected);
+    markAnswered(a,index,a.selected);
   }
-  a.gradedAt ??= [];
-  lastGradeTime = Math.max(Date.now(),lastGradeTime + 1);
-  a.gradedAt[index] = lastGradeTime;
   saveAttempt(a);
   return a;
 }
@@ -451,6 +495,9 @@ export function checkAnswer(id, index, skip = false) {
 export function advance(id, index) {
   const a = getAttempt(id);
   if (!a || a.finished || a.index !== index || a.answers[index] === undefined) return a;
+  return advanceRecord(a,index);
+}
+function advanceRecord(a,index) {
   if (index + 1 === a.deck.length) {
     a.finished = Date.now();
     a.completedDay = dateKey();
@@ -458,6 +505,7 @@ export function advance(id, index) {
     a.index += 1;
     a.selected = null;
     a.draft = "";
+    delete a.revealedIndex;
   }
   saveAttempt(a);
   return a;
@@ -476,6 +524,7 @@ function flashSets() {
   return keys("flash.").map(key => getFlashSet(key.slice(6))).filter(Boolean).sort((a,b) => b.started - a.started);
 }
 export function pausedCards() { return flashSets().filter(s => !s.finished); }
+export function completedCardSets() { return flashSets().filter(s => s.finished); }
 
 function saveFlash(record) {
   if (record.cards.length < 50) { write("flash." + record.id,record); return; }
@@ -536,7 +585,7 @@ export function flashCounts() {
 export function startCards(area = "cards", collection, collectionKey = "", repeatFrom) {
   const prefs = preferences(), config = prefs[area] || prefs.cards;
   let pool = matchingEntries(config,collection || questions,false);
-  const requested = area === "cards" ? [] : config.forms.filter(id => optionIds.fronts.includes(id));
+  const requested = area === "cards" || activityFor(area) === "cards" ? [] : config.forms.filter(id => optionIds.fronts.includes(id));
   const fronts = requested.length ? requested : prefs.cards.fronts.length ? prefs.cards.fronts : optionIds.fronts;
   const scope = JSON.stringify([area,configScope(config),fronts,collectionKey,repeatFrom || null]);
   const ratings = getCardRatings();
