@@ -1,7 +1,7 @@
-import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=13";
-import { questionFor } from "./exercises.mjs?v=13";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=13";
-import { icon } from "./icons.mjs?v=9";
+import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=14";
+import { questionFor } from "./exercises.mjs?v=14";
+import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=14";
+import { icon } from "./icons.mjs?v=14";
 
 function journeyViews({t,esc,date}) {
   const fmt = n => n.toLocaleString("en-US");

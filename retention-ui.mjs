@@ -1,5 +1,5 @@
-import {byId,questions} from "./catalog.mjs?v=13";
-import {icon} from "./icons.mjs?v=9";
+import {byId,questions} from "./catalog.mjs?v=14";
+import {icon} from "./icons.mjs?v=14";
 
 export function retentionViews({t,esc,shortDate,weekday,showKorean}) {
   const toDate = day => new Date(day * 86400000);

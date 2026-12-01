@@ -1,7 +1,7 @@
-import {byId,levels} from "./catalog.mjs?v=13";
-import {dailyGoal} from "./journey.mjs?v=13";
-import {bestBand,hitsForTarget,nextTarget,personalBest,practiceTrack,skillTracks,targetStatus,trackIds,trainingFocus,validTrack} from "./skill-goals.mjs?v=13";
-import {icon} from "./icons.mjs?v=9";
+import {byId,levels} from "./catalog.mjs?v=14";
+import {dailyGoal} from "./journey.mjs?v=14";
+import {bestBand,hitsForTarget,nextTarget,personalBest,practiceTrack,skillTracks,targetStatus,trackIds,trainingFocus,validTrack} from "./skill-goals.mjs?v=14";
+import {icon} from "./icons.mjs?v=14";
 
 const subjectCopy = {
   overall:["Take the 24-question exam across vocabulary, expressions, and conversation.","어휘·표현·대화 이해를 아우르는 24문제 시험이에요."],

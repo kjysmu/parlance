@@ -626,6 +626,16 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
 .collection-practice { padding: 14px 18px 17px; margin: 20px 0 16px; border: 1px solid #d4dccc; background: #f1f4ed; border-radius: 13px; }
 .collection-heading, .collection-actions { justify-content: space-between; }
 .collection-heading h2 { font: 600 1.05rem/1.4 var(--sans); }
+.collection-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; padding: 0 .2rem 0 0; font: inherit; text-align: start; }
+.collection-toggle:hover { color: var(--forest); }
+.collection-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.browse-toolbar, .browse-order { display: flex; align-items: center; flex-wrap: wrap; }
+.browse-toolbar { justify-content: space-between; gap: .45rem .85rem; margin: 1rem 0 .7rem; }
+.browse-count { margin: 0; font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.browse-count strong { color: var(--ink); font-weight: 650; }
+.browse-order { gap: .4rem; }
+.browse-order .choice-chip { min-height: 2.5rem; font-size: .875rem; }
+.browse-order button:disabled { opacity: .55; }
 .collection-heading .library-count { color: #4f6050; font-size: .9rem; }
 .collection-actions { align-items: flex-end; margin-top: 10px; }
 .compact-activities { display: flex; flex-wrap: wrap; gap: 3px; width: fit-content; height: fit-content; padding: 3px; border: 1px solid #cfd7c8; border-radius: 9px; background: var(--surface); }

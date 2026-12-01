@@ -22,6 +22,7 @@ const shapes = {
   bookmarked: '<path fill="currentColor" stroke="none" d="M6 4.5C6 3.7 6.7 3 7.5 3h9c.8 0 1.5.7 1.5 1.5v17L12 17l-6 4.5z"/>',
   audio: '<path d="M4 9h4l5-4v14l-5-4H4zM16.4 8.6a5 5 0 0 1 0 6.8M19.4 5.7a9 9 0 0 1 0 12.6"/>',
   search: '<circle cx="10.6" cy="10.6" r="6.3"/><path d="m15.3 15.3 5.2 5.2"/>',
+  shuffle: '<path d="M3 6.5h2.5c4.5 0 7.5 11 12 11H21M17.5 14l3.5 3.5-3.5 3.5M3 17.5h2.5c1.9 0 3.6-2 5.1-4.4M13.5 8.9c1.3-1.5 2.6-2.4 4-2.4H21M17.5 3 21 6.5 17.5 10"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
   check: '<path d="m4.8 12 4.4 4.5L19.3 6.4" stroke-width="2.2"/>',
   cross: '<path d="m6.5 6.5 11 11m0-11-11 11"/>',

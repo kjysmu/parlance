@@ -1,6 +1,6 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=13";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=14";
 
-import {adaptiveEntries} from "./adaptive.mjs?v=13";
+import {adaptiveEntries} from "./adaptive.mjs?v=14";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -11,7 +11,7 @@ export function shuffle(items, random = Math.random) {
   return copy;
 }
 
-function seeded(text) {
+export function seeded(text) {
   let n = 2166136261;
   for (const c of String(text)) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
   return () => {

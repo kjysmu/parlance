@@ -1,13 +1,13 @@
-import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newWordsIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=13";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=13";
+import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newWordsIds, thisUpdateIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=14";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=14";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=13";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=14";
 import { createProfileStore } from "./profile-store.mjs?v=8";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=13";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=13";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=13";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=14";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=14";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=14";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=13";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=14";
 
 const dayMs = 86400000;
 let storage;
@@ -73,10 +73,14 @@ export function setActivity(area,mode) {
   // Older clients can still import this profile and use its text quiz settings.
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
+export const phraseCollections = {
+  "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
+  essentials:essentialsIds, recordings:recordedIds, tone:toneIds
+};
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes), types:Object.keys(entryTypes),
   forms:questionForms, listening:audioForms, frequencies:Object.keys(frequencies), tones:Object.keys(tones), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
-  sources:["latest","new-words","essentials","recordings","tone","bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
+  sources:[...Object.keys(phraseCollections),"bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
   return area === "daily" && field === "forms" ? wordChoices : optionIds[field];
@@ -207,6 +211,7 @@ export function dailyExpression(key = dateKey(), level = dailySelection().bands[
 }
 const includes = (selected,value) => !selected.length || selected.includes(value);
 export function matchingEntries(config, entries = questions, forQuiz = true) {
+  const collections = config.sources.filter(id => Object.hasOwn(phraseCollections,id)).map(id => phraseCollections[id]);
   const saved = config.sources.includes("bookmarks") ? new Set(getSaved().map(q => q.id)) : null;
   const missed = config.sources.includes("mistakes") ? getMistakes() : null;
   const ratings = config.sources.some(id => ["learning","due","known"].includes(id)) ? getCardRatings() : null;
@@ -219,7 +224,8 @@ export function matchingEntries(config, entries = questions, forQuiz = true) {
     const mistake = missed?.get(q.id);
     const rating = ratings?.get(q.id);
     const inCards = rating && (config.sources.includes(rating.state) || (config.sources.includes("due") && rating.due <= today));
-    const inSource = !config.sources.length || (config.sources.includes("latest") && latestIds.has(q.id)) || (config.sources.includes("essentials") && essentialsIds.has(q.id)) || (config.sources.includes("new-words") && newWordsIds.has(q.id)) || (config.sources.includes("recordings") && recordedIds.has(q.id)) || (config.sources.includes("tone") && toneIds.has(q.id)) || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
+    const inSource = !config.sources.length || collections.some(collection => collection.has(q.id)) ||
+      saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
     return inSource && (!forQuiz || !config.forms.length || config.forms.some(form => supportsForm(q,form)));
   });
 }
