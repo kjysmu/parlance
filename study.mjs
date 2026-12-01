@@ -1,5 +1,5 @@
-import { byId, formats, groupKey, groups, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=3.1";
-import { dailyItems, directionAt, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=3.1";
+import { byId, formats, groupKey, groups, levels, modes, questionForms, questions, topics, wordFormats } from "./catalog.mjs?v=4";
+import { dailyItems, directionAt, inContext, makeItem, matchesRecall, shuffle, topicOfDay } from "./exercises.mjs?v=4";
 
 const prefix = "parlance.v1.";
 const dayMs = 86400000;
@@ -158,7 +158,8 @@ export function newAttempt(kind, sourceId, collection) {
     id = ["daily" + quizEdition,day,level,prefs.wordFormat].join("-");
     const existing = getAttempt(id);
     if (existing) return existing;
-    deck = dailyItems(day,level,prefs.wordFormat);
+    const sameDay = attempts().find(a => a.kind === "daily" && a.edition === quizEdition && a.day === day && a.level === level);
+    deck = dailyItems(day,level,prefs.wordFormat,sameDay?.deck);
     title = dailyTheme(day).title;
   } else if (kind === "review") {
     const original = getAttempt(sourceId);

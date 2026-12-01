@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=3.1";
+import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=4";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -53,9 +53,7 @@ const epoch = Date.UTC(2026,11,1) / 86400000;
 const modulo = (n,m) => ((n % m) + m) % m;
 const dayOffset = key => Date.parse(key + "T00:00:00Z") / 86400000 - epoch;
 export function topicOfDay(key) { return topicIds[modulo(dayOffset(key),topicIds.length)]; }
-export function dailyItems(key, level = "advanced", format = "definition") {
-  if (!Object.hasOwn(levels,level)) level = "advanced";
-  if (!Object.hasOwn(wordFormats,format)) format = "definition";
+function dailyTargets(key,level) {
   const topic = topicOfDay(key);
   const visit = Math.floor(dayOffset(key) / topicIds.length);
   const skillLines = Object.keys(modes).map(mode => {
@@ -67,14 +65,20 @@ export function dailyItems(key, level = "advanced", format = "definition") {
   for (let i = 0; i < longest; i++) {
     for (const line of skillLines) if (line[i]) queue.push(line[i]);
   }
-  const generation = seeded("daily-v1/" + key + "/" + level);
-  const slots = shuffle(Array.from({length:5}, (_,i) => {
+  return shuffle(Array.from({length:5}, (_,i) => {
     const position = visit * 5 + i;
     const lap = Math.floor(position / queue.length);
     const entry = queue[modulo(position,queue.length)];
     return {entry,sample:modulo(lap + i,entry.samples.length)};
-  }),generation);
-  return slots.map(({entry,sample},i) => makeItem(entry,directionAt(format,i + dayOffset(key)),generation,sample));
+  }),seeded("daily-v1/" + key + "/" + level));
+}
+
+export function dailyItems(key, level = "advanced", format = "definition", priorDeck) {
+  if (!Object.hasOwn(levels,level)) level = "advanced";
+  if (!Object.hasOwn(wordFormats,format)) format = "definition";
+  const slots = priorDeck?.map(item => ({entry:byId[item.id], sample:item.sample})) || dailyTargets(key,level);
+  const random = seeded(["choices-v3",key,level,format].join("/"));
+  return slots.map(({entry,sample},i) => makeItem(entry,directionAt(format,i + dayOffset(key)),random,sample));
 }
 
 export function inContext(entry, index = 0) {
@@ -82,6 +86,11 @@ export function inContext(entry, index = 0) {
   return sample ? {...entry,...sample,ko:{...entry.ko,example:sample.translation}} : entry;
 }
 
+const wordPrompts = {
+  definition:["What does this mean?","어떤 뜻인가요?"],
+  "en-ko":["Choose the matching Korean word or expression.","뜻이 같은 한국어 단어나 표현을 고르세요."],
+  "ko-en":["Choose the matching English word or expression.","뜻이 같은 영어 단어나 표현을 고르세요."]
+};
 export function questionFor(item) {
   const q = inContext(byId[item.id],item.sample);
   if (!item.form) return q;
@@ -92,12 +101,7 @@ export function questionFor(item) {
   if (Object.hasOwn(wordFormats,item.form)) {
     const fromKorean = item.form === "ko-en";
     const toKorean = item.form === "en-ko";
-    const prompts = {
-      definition:["What does this mean?","어떤 뜻인가요?"],
-      "en-ko":["Choose the matching Korean word or expression.","뜻이 같은 한국어 단어나 표현을 고르세요."],
-      "ko-en":["Choose the matching English word or expression.","뜻이 같은 영어 단어나 표현을 고르세요."]
-    };
-    [ask,ko.ask] = prompts[item.form];
+    [ask,ko.ask] = wordPrompts[item.form];
     scene = fromKorean ? q.ko.term : q.term;
     options = group.map(e => fromKorean ? e.term : toKorean ? e.ko.term : e.meaning);
     ko.scene = "";

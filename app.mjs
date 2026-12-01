@@ -1,10 +1,10 @@
-import { byId, formats, isTranslation, levels, modes, normalize, questions, skillKorean, topics, wordFormats } from "./catalog.mjs?v=3.1";
-import { inContext, questionFor } from "./exercises.mjs?v=3.1";
+import { byId, formats, isTranslation, levels, modes, normalize, questions, skillKorean, topics, wordFormats } from "./catalog.mjs?v=4";
+import { inContext, questionFor } from "./exercises.mjs?v=4";
 import {
   advance, checkAnswer, currentStreak, dailyExpression, dailyTheme, dateKey, findAttempt,
   attempts, drillLengths, getAttempt, getSaved, history, isSaved, newAttempt, practicePool, preferences,
   score, selectAnswer, setPreference, storageAvailable, toggleSaved, typeAnswer
-} from "./study.mjs?v=3.1";
+} from "./study.mjs?v=4";
 import { icon } from "./icons.mjs";
 
 const main = document.querySelector("#main");
@@ -86,7 +86,10 @@ const dailyNotes = {
   study:"Ask questions, talk about learning, and make yourself understood in class.", travel:"Use everyday English on the road and where you’re staying.",
   money:"Talk about spending, sharing costs, and what fits your budget.", culture:"Find the words for your reaction to a book, film, or performance.",
   neighborhood:"Practice the language of crossing paths and sharing a neighborhood.", services:"Explain what needs doing and arrange the details.",
-  plans:"Make an invitation, settle a time, and handle a change of plans.", wellbeing:"Talk about everyday routines, movement, and how you’re feeling."
+  plans:"Make an invitation, settle a time, and handle a change of plans.", wellbeing:"Talk about everyday routines, movement, and how you’re feeling.",
+  stories:"Tell someone what happened, react to the surprising part, and ask a follow-up.",
+  games:"Join a game, follow a close match, and talk through a disputed call.",
+  pets:"Get to know a neighbor’s pet or work out the details with a sitter."
 };
 
 function practicePage() {
@@ -107,7 +110,7 @@ function practicePage() {
   const mixed = findAttempt("mix");
   const setLabel = Object.hasOwn(wordFormats,prefs.format) ? "word quiz" : "practice set";
   const drafts = attempts().filter(a => !a.finished).sort((a,b)=>b.started-a.started);
-  return `${pageHeading("Practice studio","Everyday English in " + Object.keys(topics).length + " topics, from first words to fine distinctions.",date)}
+  return `${pageHeading("Practice studio",number.format(questions.length) + " words and expressions across " + Object.keys(topics).length + " everyday topics.",date)}
     <section class="daily-card" aria-labelledby="daily-title">
       <div class="daily-art"><img src="./assets/cafe-conversation.jpg" alt="Two friends talking over coffee under a striped café awning" width="1350" height="900" fetchpriority="high"></div>
       <div class="daily-copy">

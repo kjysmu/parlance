@@ -1,8 +1,12 @@
 import { questions as scenarios, modes } from "./lessons.mjs";
-import everyday from "./content-everyday.mjs?v=3.1";
-import outside from "./content-outside.mjs?v=3.1";
-import people from "./content-people.mjs?v=3.1";
-import scenarioKorean from "./legacy-ko.mjs?v=3.1";
+import everyday from "./content-everyday.mjs?v=4";
+import outside from "./content-outside.mjs?v=4";
+import people from "./content-people.mjs?v=4";
+import scenarioKorean from "./legacy-ko.mjs?v=4";
+import moreEveryday from "./more-everyday.mjs?v=4";
+import moreOutside from "./more-outside.mjs?v=4";
+import morePeople from "./more-people.mjs?v=4";
+import moreConversation from "./more-conversation.mjs?v=4";
 
 export { modes };
 export const levels = {
@@ -27,7 +31,10 @@ export const topics = {
   neighborhood: ["Neighborhood life", "이웃과 동네 생활", "Around the neighborhood"],
   services: ["Appointments & repairs", "예약과 수리", "Sorting things out"],
   plans: ["Invitations & plans", "초대와 약속", "Making plans"],
-  wellbeing: ["Wellbeing & exercise", "컨디션과 운동", "Finding a routine"]
+  wellbeing: ["Wellbeing & exercise", "컨디션과 운동", "Finding a routine"],
+  stories: ["Stories & reactions", "이야기와 반응", "Telling the story"],
+  games: ["Sports & games", "스포츠와 게임", "Game night"],
+  pets: ["Pets & animals", "반려동물과 동물", "Out with the dog"]
 };
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
@@ -94,7 +101,7 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "conciliatory dismissive take-on-board rubbed-wrong-way see-how-that-sounded presumptuous discretionary imposition " +
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
-export const lexicon = [everyday, outside, people].flatMap(parsePack);
+export const lexicon = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation].flatMap(parsePack);
 export const questions = [...lexicon, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)
 }))];
