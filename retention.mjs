@@ -1,6 +1,6 @@
-import {byId,canonicalId,questions} from "./catalog.mjs?v=12";
-import {makeItem} from "./exercises.mjs?v=12";
-import {isAssessment} from "./journey.mjs?v=12";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=13";
+import {makeItem} from "./exercises.mjs?v=13";
+import {isAssessment} from "./journey.mjs?v=13";
 
 const dayMs = 86400000;
 export const koreanStudyDay = time => Math.floor((time + 9 * 3600000) / dayMs);
@@ -23,10 +23,10 @@ function learningEvents(attempts,sets) {
     a.answers.forEach((answer,i) => {
       const item = a.deck[i];
       const time = a.gradedAt?.[i] || a.finished || a.started || Date.parse((a.completedDay || a.day) + "T12:00:00+09:00");
-      if (!item || !Number.isFinite(time)) return;
+      if (!item || !Number.isFinite(time) || !Number.isInteger(answer) || answer < 0 || answer > 3) return;
       const assisted = item.form === "sentence" || a.listenVia?.[i] === "text";
       const type = a.kind === "memory-review" ? "check" : answer !== 0 && !assisted ? "mistake" : "exposure";
-      events.push({id:item.id,time,type,correct:answer === 0,form:item.form,session:a.id,index:i});
+      events.push({id:item.id,time,type,assisted,correct:answer === 0,form:item.form,session:a.id,index:i});
     });
   }
   for (const set of sets) set.ratings.forEach((rating,i) => {
@@ -36,6 +36,18 @@ function learningEvents(attempts,sets) {
   // Older imports can put several answers at the same timestamp.
   return events.sort((a,b) => a.time-b.time || Number(a.type==="check")-Number(b.type==="check") ||
     a.session.localeCompare(b.session) || a.index-b.index);
+}
+
+// Positive streaks count consecutive independent successes. A miss immediately resets one.
+export function buildQuizMemory(attempts) {
+  const memory = new Map();
+  for (const event of learningEvents(attempts,[])) {
+    if (event.assisted) continue;
+    const id = canonicalId(event.id), previous = memory.get(id)?.streak || 0;
+    const streak = event.correct ? Math.max(0,previous) + 1 : Math.min(0,previous) - 1;
+    memory.set(id,{streak,day:koreanStudyDay(event.time)});
+  }
+  return memory;
 }
 
 // Rebuild from the same account records as quizzes and flashcards, including older sessions.

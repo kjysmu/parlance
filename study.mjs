@@ -1,12 +1,13 @@
-import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=12";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=12";
+import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newWordsIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=13";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=13";
 
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=13";
 import { createProfileStore } from "./profile-store.mjs?v=8";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=12";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=12";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=12";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=13";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=13";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=13";
 
-import { buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=12";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=13";
 
 const dayMs = 86400000;
 let storage;
@@ -14,12 +15,12 @@ try { storage = globalThis.localStorage; } catch { /* Keep practice available fo
 export const profile = createProfileStore(storage);
 const read = profile.read, keys = profile.keys;
 export const storageAvailable = profile.available;
-let cachedAttempts, cachedMistakes, cachedRatings, cachedPlan;
+let cachedAttempts, cachedMistakes, cachedRatings, cachedPlan, cachedQuizMemory;
 let cardDays = new Map(), lastGradeTime = 0;
 const deckCache = new Map();
 
 function write(key,value,volatile = false) {
-  if (key.startsWith("attempt.")) cachedAttempts = cachedMistakes = undefined;
+  if (key.startsWith("attempt.")) cachedAttempts = cachedMistakes = cachedQuizMemory = undefined;
   if (key.startsWith("flash.")) cachedRatings = undefined;
   if (key.startsWith("attempt.") || key.startsWith("flash.") || key.startsWith("saved.") || key === "preferences") cachedPlan = undefined;
   profile.write(key,value,volatile);
@@ -75,7 +76,7 @@ export function setActivity(area,mode) {
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes), types:Object.keys(entryTypes),
   forms:questionForms, listening:audioForms, frequencies:Object.keys(frequencies), tones:Object.keys(tones), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
-  sources:["latest","essentials","recordings","tone","bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
+  sources:["latest","new-words","essentials","recordings","tone","bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
   return area === "daily" && field === "forms" ? wordChoices : optionIds[field];
@@ -84,9 +85,7 @@ function selection(value, allowed, fallback = []) {
   if (!Array.isArray(value)) return fallback;
   return allowed.filter(id => value.includes(id));
 }
-export function setSize(length,count) {
-  return length === "all" ? count : Math.min(length,count);
-}
+export {setSize};
 function validLength(value, fallback) {
   if (value === "all") return value;
   return Number.isInteger(value) && value > 0 ? Math.min(value,questions.length) : fallback;
@@ -220,7 +219,7 @@ export function matchingEntries(config, entries = questions, forQuiz = true) {
     const mistake = missed?.get(q.id);
     const rating = ratings?.get(q.id);
     const inCards = rating && (config.sources.includes(rating.state) || (config.sources.includes("due") && rating.due <= today));
-    const inSource = !config.sources.length || (config.sources.includes("latest") && latestIds.has(q.id)) || (config.sources.includes("essentials") && essentialsIds.has(q.id)) || (config.sources.includes("recordings") && recordedIds.has(q.id)) || (config.sources.includes("tone") && toneIds.has(q.id)) || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
+    const inSource = !config.sources.length || (config.sources.includes("latest") && latestIds.has(q.id)) || (config.sources.includes("essentials") && essentialsIds.has(q.id)) || (config.sources.includes("new-words") && newWordsIds.has(q.id)) || (config.sources.includes("recordings") && recordedIds.has(q.id)) || (config.sources.includes("tone") && toneIds.has(q.id)) || saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
     return inSource && (!forQuiz || !config.forms.length || config.forms.some(form => supportsForm(q,form)));
   });
 }
@@ -290,7 +289,7 @@ export function attempts() {
 }
 profile.subscribe(reason => {
   if (reason === "write") return;
-  cachedAttempts = cachedMistakes = cachedRatings = cachedPlan = undefined;
+  cachedAttempts = cachedMistakes = cachedRatings = cachedPlan = cachedQuizMemory = undefined;
   deckCache.clear(); flashDecks.clear(); cardDays = new Map(); lastGradeTime = 0;
 });
 globalThis.addEventListener?.("storage",e => profile.onStorage(e.key));
@@ -369,13 +368,12 @@ export function findAttempt(kind, sourceId, prefs = preferences()) {
   return candidates.sort((a,b) => timestamp(b) - timestamp(a))[0];
 }
 
+function quizMemory() {
+  return cachedQuizMemory ??= buildQuizMemory(attempts());
+}
+
 function balancedDeck(pool, config) {
-  const seen = new Map();
-  for (const a of attempts()) a.answers.forEach((_, i) => {
-    const id = canonicalId(a.deck[i]?.id);
-    seen.set(id,(seen.get(id) || 0) + 1);
-  });
-  const selected = chooseEntries(pool,config,id => seen.get(id) || 0);
+  const selected = adaptiveEntries(pool,config,quizMemory(),koreanStudyDay(Date.now()));
   const styles = config.forms.length ? config.forms : shuffle(questionForms);
   const times = new Map();
   return selected.map(entry => {
@@ -386,40 +384,7 @@ function balancedDeck(pool, config) {
   });
 }
 
-function chooseEntries(pool,config,previous = () => 0) {
-  // Mix levels, skills and topics while giving less-practiced entries priority within each group.
-  const buckets = new Map();
-  for (const entry of shuffle(pool)) {
-    const key = groupKey(entry.topic,entry.level,entry.mode);
-    if (!buckets.has(key)) buckets.set(key,{entry,items:[]});
-    buckets.get(key).items.push(entry);
-  }
-  const lanes = [...buckets.values()];
-  for (const lane of lanes) lane.items.sort((a,b) => previous(b.id) - previous(a.id));
-  const visits = new Map();
-  const tally = key => visits.get(key) || 0;
-  const deck = [];
-  const length = setSize(config.length,pool.length);
-  const dimensions = [["level",config.levels],["mode",config.skills],["topic",config.topics]];
-  const weights = dimensions.map(([,selected]) => selected.length > 1 ? 4 : 1);
-  while (deck.length < length) {
-    let chosen = -1, bestBalance = Infinity, fewestAttempts = Infinity;
-    for (let i = 0; i < lanes.length; i++) {
-      const {entry,items} = lanes[i];
-      const balance = tally(entry.level)*weights[0] + tally(entry.mode)*weights[1] + tally(entry.topic)*weights[2];
-      const practiced = previous(items.at(-1).id);
-      if (balance < bestBalance || (balance === bestBalance && practiced < fewestAttempts)) {
-        chosen = i; bestBalance = balance; fewestAttempts = practiced;
-      }
-    }
-    const lane = lanes[chosen];
-    const entry = lane.items.pop();
-    if (!lane.items.length) lanes.splice(chosen,1);
-    for (const [field] of dimensions) visits.set(entry[field],tally(entry[field]) + 1);
-    deck.push(entry);
-  }
-  return deck;
-}
+const personalizedKinds = new Set(["daily","mix","saved","collection","listening","listening-collection","skill-practice","exam-practice",...Object.keys(modes)]);
 
 export function newAttempt(kind, sourceId, collection) {
   const day = dateKey();
@@ -441,7 +406,7 @@ export function newAttempt(kind, sourceId, collection) {
     const paused = findAttempt(kind,sourceId);
     if (paused) return paused;
     const fallback = sourceId === "overall" && prefs.targets.band || prefs.practice.levels[0] || "advanced";
-    deck = kind === "checkpoint" ? checkpointDeck(sourceId,attempts()) : trainingDeck(sourceId,attempts(),fallback);
+    deck = kind === "checkpoint" ? checkpointDeck(sourceId,attempts()) : trainingDeck(sourceId,attempts(),fallback,Math.random,quizMemory());
     title = skillTracks[sourceId].label[0] + (kind === "checkpoint" ? " skill check" : " practice");
   } else if (kind === "daily") {
     const selection = dailySelection(prefs);
@@ -455,7 +420,7 @@ export function newAttempt(kind, sourceId, collection) {
       const a = previous.find(a => a.deck.some(item => byId[item.id].level === level));
       return a?.deck.filter(item => byId[item.id].level === level) || [];
     });
-    deck = dailyItems(day,selection.bands,selection.forms,anchors,dailyFrequencies);
+    deck = dailyItems(day,selection.bands,selection.forms,anchors,dailyFrequencies,quizMemory());
     wordFormat = selection.format;
     title = dailyFrequencies.length ? "Daily frequency mix" : dailyTheme(day).title;
   } else if (kind === "listening-lesson") {
@@ -522,6 +487,11 @@ export function newAttempt(kind, sourceId, collection) {
   const level = bands.size === 1 ? [...bands][0] : undefined;
   const record = {id,kind,title,level,day,started:Date.now(),deck,answers:[],gradedAt:[],index:0,selected:null,finished:null,
     edition:quizEdition,scope:configScope(config),wordFormat,dailyFrequencies,written:{},draft:""};
+  if (personalizedKinds.has(kind)) {
+    const memory = quizMemory(), mix = {new:0,retry:0,learning:0,familiar:0};
+    for (const item of deck) mix[practiceStage(memory.get(canonicalId(item.id)))]++;
+    record.selectionMix = mix;
+  }
   if (sourceId) record.sourceId = sourceId;
   saveAttempt(record);
   return record;
@@ -713,7 +683,7 @@ export function startCards(area = "cards", collection, collectionKey = "", repea
   const cards = [];
   for (const entries of tiers) {
     if (cards.length === limit) break;
-    const chosen = chooseEntries(entries,{...config,length:limit - cards.length},id => ratings.get(id)?.reviews || 0);
+    const chosen = balancedEntries(entries,{...config,length:limit - cards.length},id => (ratings.get(id)?.reviews || 0) + Math.random());
     cards.push(...chosen.map(q => q.id));
   }
   const id = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);

@@ -1,4 +1,6 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=12";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=13";
+
+import {adaptiveEntries} from "./adaptive.mjs?v=13";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -136,13 +138,16 @@ function topicTour(topic,level) {
   topicTours.set(key,queue);
   return queue;
 }
-function frequencyTargets(key,level,bands) {
+function frequencyPool(level,bands) {
   const id = [level,...bands].join("/");
   if (!frequencyQueues.has(id)) {
     const entries = [...groups.values()].flat().filter(q => q.level === level && bands.includes(q.frequency));
     frequencyQueues.set(id,shuffle(entries,seeded("frequency-tour/" + id)));
   }
-  const queue = frequencyQueues.get(id), count = Math.min(5,queue.length);
+  return frequencyQueues.get(id);
+}
+function frequencyTargets(key,level,bands) {
+  const queue = frequencyPool(level,bands), count = Math.min(5,queue.length);
   return Array.from({length:count},(_,i) => {
     const pos = dayOffset(key)*count + i, entry = queue[modulo(pos,queue.length)];
     return {entry,sample:modulo(Math.floor(pos / queue.length),entry.samples.length)};
@@ -160,7 +165,19 @@ function dailyTargets(key,level) {
   }),seeded("daily-v1/" + key + "/" + level));
 }
 
-export function dailyItems(key, level = "advanced", format = "definition", priorDeck = [], frequencies = []) {
+function dailySelection(key,level,frequencies,memory) {
+  const tour = frequencies.length ? frequencyTargets(key,level,frequencies) : dailyTargets(key,level);
+  if (!memory?.size) return tour;
+  const topic = topicOfDay(key);
+  const pool = frequencies.length ? frequencyPool(level,frequencies) : Object.keys(modes).flatMap(mode => groups.get(groupKey(topic,level,mode)));
+  if (!pool.some(q => memory.has(q.id))) return tour;
+  const random = seeded(["personal-daily",key,level,...frequencies].join("/"));
+  const config = {length:tour.length,skills:Object.keys(modes)};
+  const selected = adaptiveEntries(pool,config,memory,dayOffset(key) + epoch,random);
+  return selected.map(entry => ({entry,sample:Math.floor(random() * entry.samples.length)}));
+}
+
+export function dailyItems(key, level = "advanced", format = "definition", priorDeck = [], frequencies = [], memory) {
   const bands = Array.isArray(level) ? level : [level];
   const requested = Array.isArray(format) ? format : format === "both" ? ["en-ko","ko-en"] : [format];
   const styles = requested.filter(id => id !== "both" && Object.hasOwn(wordFormats,id));
@@ -170,7 +187,7 @@ export function dailyItems(key, level = "advanced", format = "definition", prior
   const sets = selected.map(band => {
     const previous = priorDeck.filter(item => byId[item.id]?.level === band);
     if (previous.length) return previous.map(item => ({entry:byId[item.id],sample:item.sample}));
-    return frequencies.length ? frequencyTargets(key,band,frequencies) : dailyTargets(key,band);
+    return dailySelection(key,band,frequencies,memory);
   });
   const slots = Array.from({length:Math.max(...sets.map(s => s.length))},(_,i) => sets.flatMap(set => set[i] ? [set[i]] : [])).flat();
   const label = styles.join("+") === "en-ko+ko-en" ? "both" : styles.join("+");

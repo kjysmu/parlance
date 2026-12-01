@@ -1,7 +1,9 @@
-import {byId,levels,lexicon} from "./catalog.mjs?v=12";
-import {inContext,makeItem} from "./exercises.mjs?v=12";
-import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=12";
-import {recordedIds} from "./listening-lessons.mjs?v=12";
+import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=13";
+import {inContext,makeItem} from "./exercises.mjs?v=13";
+import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=13";
+import {adaptiveEntries} from "./adaptive.mjs?v=13";
+import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=13";
+import {recordedIds} from "./listening-lessons.mjs?v=13";
 
 export const skillTracks = {
   overall:{label:["Overall","종합"],icon:"progress"},
@@ -165,9 +167,14 @@ export function trainingFocus(track,records,fallback = "advanced") {
   return {skill,level};
 }
 
-export function trainingDeck(track,previous,fallback,random = Math.random) {
+export function trainingDeck(track,previous,fallback,random = Math.random,memory = buildQuizMemory(previous),today = koreanStudyDay(Date.now())) {
   if (!validTrack(track)) return [];
-  const {skill,level} = trainingFocus(track,skillHistory(previous),fallback);
-  const pick = assessmentPicker(poolFor(skill),previous,random), forms = skillTracks[skill].forms;
-  return Array.from({length:6},(_,i) => makeItem(pick(level),forms[i % forms.length],random,skill === "listening" ? 0 : undefined));
+  const history = skillHistory(previous);
+  const {skill,level} = trainingFocus(track,history,fallback), forms = skillTracks[skill].forms;
+  const assessment = previous.find(a => a.id === history[track][0]?.id);
+  const justTested = new Set(assessment?.deck.map(item => canonicalId(item.id)));
+  const pool = poolFor(skill).filter(q => q.level === level);
+  const fresh = pool.filter(q => !justTested.has(q.id));
+  const selected = adaptiveEntries(fresh.length >= 6 ? fresh : pool,{length:6},memory,today,random);
+  return selected.map((q,i) => makeItem(q,forms[i % forms.length],random,skill === "listening" ? 0 : undefined));
 }

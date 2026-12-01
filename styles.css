@@ -608,6 +608,12 @@ h1, h2, h3, .skill-name { font-family: var(--serif); font-weight: 400; }
 .type-guide dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .75rem 1.5rem; }
 .type-guide dt { font-weight: 650; color: var(--ink); }
 .type-guide dd { margin: .2rem 0 0; }
+.adaptive-note, .selection-mix p { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.adaptive-note { margin: .65rem 0 0; }
+.selection-mix { margin: 0 0 1rem; font-size: .9rem; }
+.selection-mix summary { width: fit-content; cursor: pointer; color: var(--forest); font-weight: 600; }
+.selection-mix ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .55rem 0 .3rem; padding: 0; list-style: none; }
+.selection-mix strong { margin-inline-start: .15rem; }
 .type-guide small, .dialog-option small { display: block; color: var(--muted); font-size: .875rem; line-height: 1.45; }
 .type-guide [lang="en"], .dialog-option small [lang="en"] { font-weight: 600; }
 .context-uses .phrase-example + .phrase-example { margin-top: .7rem; }

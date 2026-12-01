@@ -1,6 +1,6 @@
-import {byId,levels} from "./catalog.mjs?v=12";
-import {dailyGoal} from "./journey.mjs?v=12";
-import {bestBand,hitsForTarget,nextTarget,personalBest,practiceTrack,skillTracks,targetStatus,trackIds,trainingFocus,validTrack} from "./skill-goals.mjs?v=12";
+import {byId,levels} from "./catalog.mjs?v=13";
+import {dailyGoal} from "./journey.mjs?v=13";
+import {bestBand,hitsForTarget,nextTarget,personalBest,practiceTrack,skillTracks,targetStatus,trackIds,trainingFocus,validTrack} from "./skill-goals.mjs?v=13";
 import {icon} from "./icons.mjs?v=9";
 
 const subjectCopy = {
