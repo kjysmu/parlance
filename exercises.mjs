@@ -1,4 +1,4 @@
-import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=4";
+import { byId, groupKey, groups, isTranslation, levels, modes, normalize, questionForms, topics, wordFormats } from "./catalog.mjs?v=5";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -53,6 +53,19 @@ const epoch = Date.UTC(2026,11,1) / 86400000;
 const modulo = (n,m) => ((n % m) + m) % m;
 const dayOffset = key => Date.parse(key + "T00:00:00Z") / 86400000 - epoch;
 export function topicOfDay(key) { return topicIds[modulo(dayOffset(key),topicIds.length)]; }
+const frequencyQueues = new Map();
+function frequencyTargets(key,level,bands) {
+  const id = [level,...bands].join("/");
+  if (!frequencyQueues.has(id)) {
+    const entries = [...groups.values()].flat().filter(q => q.level === level && bands.includes(q.frequency));
+    frequencyQueues.set(id,shuffle(entries,seeded("frequency-tour/" + id)));
+  }
+  const queue = frequencyQueues.get(id), count = Math.min(5,queue.length);
+  return Array.from({length:count},(_,i) => {
+    const pos = dayOffset(key)*count + i, entry = queue[modulo(pos,queue.length)];
+    return {entry,sample:modulo(Math.floor(pos / queue.length),entry.samples.length)};
+  });
+}
 function dailyTargets(key,level) {
   const topic = topicOfDay(key);
   const visit = Math.floor(dayOffset(key) / topicIds.length);
@@ -73,12 +86,22 @@ function dailyTargets(key,level) {
   }),seeded("daily-v1/" + key + "/" + level));
 }
 
-export function dailyItems(key, level = "advanced", format = "definition", priorDeck) {
-  if (!Object.hasOwn(levels,level)) level = "advanced";
-  if (!Object.hasOwn(wordFormats,format)) format = "definition";
-  const slots = priorDeck?.map(item => ({entry:byId[item.id], sample:item.sample})) || dailyTargets(key,level);
-  const random = seeded(["choices-v3",key,level,format].join("/"));
-  return slots.map(({entry,sample},i) => makeItem(entry,directionAt(format,i + dayOffset(key)),random,sample));
+export function dailyItems(key, level = "advanced", format = "definition", priorDeck = [], frequencies = []) {
+  const bands = Array.isArray(level) ? level : [level];
+  const requested = Array.isArray(format) ? format : format === "both" ? ["en-ko","ko-en"] : [format];
+  const styles = requested.filter(id => id !== "both" && Object.hasOwn(wordFormats,id));
+  if (!styles.length) styles.push("definition");
+  const selected = Object.keys(levels).filter(id => bands.includes(id));
+  if (!selected.length) selected.push("advanced");
+  const sets = selected.map(band => {
+    const previous = priorDeck.filter(item => byId[item.id]?.level === band);
+    if (previous.length) return previous.map(item => ({entry:byId[item.id],sample:item.sample}));
+    return frequencies.length ? frequencyTargets(key,band,frequencies) : dailyTargets(key,band);
+  });
+  const slots = Array.from({length:Math.max(...sets.map(s => s.length))},(_,i) => sets.flatMap(set => set[i] ? [set[i]] : [])).flat();
+  const label = styles.join("+") === "en-ko+ko-en" ? "both" : styles.join("+");
+  const random = seeded(["choices-v3",key,selected.join("+"),label].join("/"));
+  return slots.map(({entry,sample},i) => makeItem(entry,styles[modulo(i + dayOffset(key),styles.length)],random,sample));
 }
 
 export function inContext(entry, index = 0) {

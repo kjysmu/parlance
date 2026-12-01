@@ -1,12 +1,18 @@
 import { questions as scenarios, modes } from "./lessons.mjs";
-import everyday from "./content-everyday.mjs?v=4";
-import outside from "./content-outside.mjs?v=4";
-import people from "./content-people.mjs?v=4";
-import scenarioKorean from "./legacy-ko.mjs?v=4";
-import moreEveryday from "./more-everyday.mjs?v=4";
-import moreOutside from "./more-outside.mjs?v=4";
-import morePeople from "./more-people.mjs?v=4";
-import moreConversation from "./more-conversation.mjs?v=4";
+import everyday from "./content-everyday.mjs?v=5";
+import outside from "./content-outside.mjs?v=5";
+import people from "./content-people.mjs?v=5";
+import scenarioKorean from "./legacy-ko.mjs?v=5";
+import moreEveryday from "./more-everyday.mjs?v=5";
+import moreOutside from "./more-outside.mjs?v=5";
+import morePeople from "./more-people.mjs?v=5";
+import moreConversation from "./more-conversation.mjs?v=5";
+
+import wardrobeHosting from "./wardrobe-hosting.mjs?v=5";
+import talkOpinions from "./talk-opinions.mjs?v=5";
+import drivingDeliveries from "./driving-deliveries.mjs?v=5";
+
+import usageFrequency from "./usage-frequency.mjs?v=5";
 
 export { modes };
 export const levels = {
@@ -34,7 +40,16 @@ export const topics = {
   wellbeing: ["Wellbeing & exercise", "컨디션과 운동", "Finding a routine"],
   stories: ["Stories & reactions", "이야기와 반응", "Telling the story"],
   games: ["Sports & games", "스포츠와 게임", "Game night"],
-  pets: ["Pets & animals", "반려동물과 동물", "Out with the dog"]
+  pets: ["Pets & animals", "반려동물과 동물", "Out with the dog"],
+  smalltalk: ["Small talk & introductions","가벼운 대화와 첫인사","Breaking the ice"],
+  opinions: ["Opinions & disagreements","의견과 이견","Seeing it differently"],
+  clothes: ["Clothes & personal style","옷과 스타일","Finding your style"],
+  hosting: ["Celebrations & hosting","축하와 손님맞이","Having people over"],
+  driving: ["Driving & parking","운전과 주차","Behind the wheel"],
+  deliveries: ["Mail & deliveries","우편과 배송","Waiting for a parcel"]
+};
+export const frequencies = {
+  everyday:["Very common","매우 자주 쓰임"], common:["Common","자주 쓰임"], situational:["Situational","특정 상황에서 주로 쓰임"]
 };
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
@@ -101,10 +116,22 @@ const subtlerScenarios = new Set(("qualified-endorsement guarded pointed noncomm
   "conciliatory dismissive take-on-board rubbed-wrong-way see-how-that-sounded presumptuous discretionary imposition " +
   "want-to-impose forthcoming nostalgic candid funny-you-should proviso concession sticking sake-of-argument stretch-to").split(" "));
 
-export const lexicon = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation].flatMap(parsePack);
+export const lexicon = [everyday,outside,people,moreEveryday,moreOutside,morePeople,moreConversation,wardrobeHosting,talkOpinions,drivingDeliveries].flatMap(parsePack);
 export const questions = [...lexicon, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)
 }))];
+const useLabels = {E:"everyday",C:"common",S:"situational"};
+const usage = new Map(usageFrequency.trim().split("\n").map(line => line.split("|")));
+for (const entry of questions) {
+  const value = usage.get(entry.term);
+  if (value === undefined) throw Error("Missing usage classification for " + entry.term);
+  if (Object.hasOwn(useLabels,value)) entry.frequency = useLabels[value];
+  else {
+    const rank = Number(value);
+    entry.frequencyRank = rank;
+    entry.frequency = rank && rank <= 2000 ? "everyday" : rank && rank <= 8000 ? "common" : "situational";
+  }
+}
 export const byId = Object.fromEntries(questions.map(q => [q.id,q]));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }
