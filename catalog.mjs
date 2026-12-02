@@ -37,6 +37,7 @@ import essentialsPack from "./everyday-essentials.mjs?v=12";
 import dailyWordbank from "./daily-wordbank.mjs?v=13";
 import phrasebookWordbank from "./phrasebook-wordbank.mjs?v=14";
 import conversationWordbank from "./conversation-wordbank.mjs?v=15";
+import advancedWordbank from "./advanced-wordbank.mjs?v=16";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
 
 export { modes,entryTypes };
@@ -210,12 +211,14 @@ const core = parsePack(corePack);
 const additions = parsePack(dailyWordbank);
 const thisUpdate = parsePack(phrasebookWordbank);
 const newArrivals = parsePack(conversationWordbank);
-const packed = [...originalPacks.flatMap(parsePack),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals];
+const advancedUpdate = parsePack(advancedWordbank);
+const packed = [...originalPacks.flatMap(parsePack),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate];
+export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));
 export const thisUpdateIds = new Set(thisUpdate.map(q => q.id));
 export const newWordsIds = new Set(additions.map(q => q.id));
 export const essentialsIds = new Set(essentials.map(q => q.id));
-const newIdioms = new Set([...essentials,...additions,...thisUpdate,...newArrivals].filter(q => q.mode === "expressions").map(q => q.id));
+const newIdioms = new Set([...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate].filter(q => q.mode === "expressions").map(q => q.id));
 export const latestTopics = [...new Set(latest.map(q => q.topic))];
 const allEntries = [...packed, ...scenarios.map(q => ({
   ...q, topic:scenarioTopics[q.theme], level:subtlerScenarios.has(q.id) ? "advanced" : "upper", ko:translated.get(q.id)
@@ -252,7 +255,7 @@ for (const row of mergedHeads.trim().split("\n").filter(Boolean)) {
 export const canonicalId = id => merged.get(id) ?? id;
 export const lexicon = packed.filter(q => !merged.has(q.id));
 export const questions = allEntries.filter(q => !merged.has(q.id));
-export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals].map(q => canonicalId(q.id)));
+export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate].map(q => canonicalId(q.id)));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }

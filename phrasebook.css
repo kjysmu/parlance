@@ -129,6 +129,13 @@
 .phrasebook .library-quiz-actions .config-field { max-width: none; }
 .phrasebook-start { margin-top: .55rem; }
 .phrasebook-start .mode-start { width: 100%; }
+.study-list-sync {
+  display: inline-block;
+  grid-column: 1 / -1;
+  margin-top: .55rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .phrasebook .adaptive-note { margin-top: .6rem; color: var(--muted); }
 
 .phrasebook .browse-toolbar { margin: 0 0 .8rem; }

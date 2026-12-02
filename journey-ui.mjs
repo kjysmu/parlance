@@ -1,6 +1,6 @@
-import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=15";
-import { questionFor } from "./exercises.mjs?v=15";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=15";
+import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=16";
+import { questionFor } from "./exercises.mjs?v=16";
+import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=16";
 import { icon } from "./icons.mjs?v=15";
 
 function journeyViews({t,esc,date}) {
@@ -82,11 +82,11 @@ function journeyViews({t,esc,date}) {
       <header class="journey-heading"><h1>${t("Your account","내 계정")}</h1><p>${t("Keep your place when you move between devices.","다른 기기에서도 내 학습 기록을 이어 가세요.")}</p></header>
       <section class="account-card"><span class="account-seal">${icon(user ? "user" : "cloud",31)}</span><div class="account-body">
       <h2>${user ? esc(user.username) : t("Save your progress","학습 기록 저장하기")}</h2>
-      <p>${user ? t("Your quizzes, assessment scores, targets, flashcards, and bookmarks sync with this Puter account.","퀴즈, 점검 점수, 학습 목표, 플래시카드, 북마크를 이 Puter 계정에 동기화해요.") : t("Keep your levels, exam results, and review notebook. In the Puter window, create a free account or choose Log In.","레벨, 시험 결과, 오답노트를 보관할 수 있어요. Puter 창에서 무료로 가입하거나 Log In을 선택하세요.")}</p>
+      <p>${user ? t("Your study list, practice history, and goals sync with this Puter account.","학습 목록, 연습 기록, 학습 목표를 이 Puter 계정에 동기화해요.") : t("Sync your study list and practice history across devices. In the Puter window, create a free account or choose Log In.","학습 목록과 연습 기록을 다른 기기에서 이어서 볼 수 있어요. Puter 창에서 무료로 가입하거나 Log In을 선택하세요.")}</p>
       <div class="account-status" role="status">${icon(status === "saved" ? "check" : "cloud",16)}${t(...(statusText[statusLabel] || statusText.idle))}</div>
       ${user && state.lastSync ? `<small>${t("Last synced","최근 동기화")} · ${esc(new Date(state.lastSync).toLocaleString(t("en-US","ko-KR"),{dateStyle:"medium",timeStyle:"short"}))}</small>` : ""}
       <div class="account-actions">${user ? `${reauth || unavailable ? signButton : `<button class="button primary" type="button" data-act="sync" ${["loading","syncing","signing"].includes(status) ? "disabled" : ""}>${icon("retry",16)}${t("Sync now","지금 동기화")}</button>`}<button class="button subtle" data-act="sign-out" type="button">${t("Sign out","로그아웃")}</button>` : signButton}</div>${user && state.localSignout ? `<p class="signout-pending">${t("You have unsynced changes. You can sync again, or keep them here until your next sign-in on this device.","동기화 전인 기록이 있어요. 다시 동기화하거나 이 기기에 보관하고 나중에 같은 계정으로 로그인하세요.")}</p><button type="button" class="text-button" data-act="sign-out-local">${t("Keep changes here and sign out","기기에 기록을 남기고 로그아웃")}</button>` : ""}</div></section>
-      ${user && (canImport || state.imported || state.hasGuest) ? `<section class="account-import"><h2>${t("Guest practice on this device","이 기기의 게스트 기록")}</h2><p>${state.imported ? t("Guest practice has been added to this account.","이 기기의 게스트 기록을 계정에 추가했어요.") : t("Add your guest quizzes, cards, bookmarks, and settings to this account. Your guest copy stays on this device.","게스트로 푼 퀴즈, 카드, 북마크와 설정을 이 계정에 추가할 수 있어요. 게스트 기록은 이 기기에도 남아요.")}</p>${state.imported ? "" : `<button class="button subtle small" type="button" data-act="import-guest" ${canImport ? "" : "disabled"}>${t("Import guest practice","게스트 기록 가져오기")}</button>`}</section>` : ""}
+      ${user && (canImport || state.imported || state.hasGuest) ? `<section class="account-import"><h2>${t("Guest practice on this device","이 기기의 게스트 기록")}</h2><p>${state.imported ? t("Guest practice has been added to this account.","이 기기의 게스트 기록을 계정에 추가했어요.") : t("Add the study list, quiz history, and settings you saved as a guest to this account.","게스트로 만든 학습 목록과 퀴즈 기록, 설정을 이 계정으로 가져올 수 있어요.")}</p>${state.imported ? `<a class="button subtle small" href="#phrasebook/study-list">${t("Open study list","학습 목록 열기")}</a>` : `<button class="button subtle small" type="button" data-act="import-guest" ${canImport ? "" : "disabled"}>${t("Import guest practice","게스트 기록 가져오기")}</button>`}</section>` : ""}
       <h2 class="account-level-title">${user ? t("Your practice","내 학습") : t("Guest practice on this device","이 기기의 게스트 학습")}</h2>${levelPanel(journey)}
       <a class="journey-back account-progress" href="#progress">${t("View learning history","학습 기록 보기")}${icon("arrow",16)}</a></div>`;
   }

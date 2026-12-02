@@ -1,5 +1,8 @@
 const guestPrefix = "parlance.v1.";
 const marker = "parlance.account.v1";
+// Earlier releases can read this saved-record namespace alongside their bookmarks.
+export const studyListPrefix = "saved.study-list.";
+const legacyListPrefix = "@phrasebookStudyList.";
 export const newId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
 export const validId = id => typeof id === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(id);
 const profilePrefix = owner => owner ? "parlance.user." + owner + "." : guestPrefix;
@@ -67,12 +70,29 @@ export function createProfileStore(storage) {
   const tab = newId();
   const prefix = () => profilePrefix(user?.id);
   const notify = type => { for (const listener of listeners) listener(type); };
+  function migrateStudyList(owner) {
+    const base = profilePrefix(owner), legacy = base + legacyListPrefix;
+    let changed = false;
+    for (const id of keys(legacy)) {
+      const key = studyListPrefix + id;
+      if (!id || !isRecordKey(key) || get(legacy + id) !== true || get(base + key) !== undefined) continue;
+      // Any explicit account edit takes precedence over a migrated selection.
+      put(base + key,owner ? {value:true,t:0,w:""} : true);
+      changed = true;
+    }
+    if (changed) put(base + (owner ? "@dirty" : "@revision"),newId());
+  }
+  migrateStudyList(null);
+  if (user) migrateStudyList(user.id);
   function setUser(value) {
     const next = identity(value);
     put(marker,next);
     const changed = user?.id !== next?.id;
     user = next;
-    if (changed) notify("scope");
+    if (changed) {
+      migrateStudyList(user?.id);
+      notify("scope");
+    }
   }
   function record(key, owner) {
     const base = profilePrefix(owner), raw = get(base + key);
@@ -124,7 +144,12 @@ export function createProfileStore(storage) {
     onStorage(key) {
       if (key === marker || key === null) {
         const next = identity(get(marker));
-        if (user?.id !== next?.id) { user = next; notify("scope"); return; }
+        if (user?.id !== next?.id) {
+          user = next;
+          migrateStudyList(user?.id);
+          notify("scope");
+          return;
+        }
       }
       if (key === null || (key.startsWith(prefix()) && !key.slice(prefix().length).startsWith("@"))) notify("external");
     },
@@ -133,7 +158,9 @@ export function createProfileStore(storage) {
     imported:() => Boolean(user && get(prefix() + "@imported") === (get(guestPrefix + "@revision") || "legacy")),
     importGuest() {
       if (!user) return false;
-      const changed = merge(records(null));
+      migrateStudyList(null);
+      const selections = records(null).filter(record => !record.key.startsWith(studyListPrefix) || record.value === true);
+      const changed = merge(selections);
       put(prefix() + "@imported",get(guestPrefix + "@revision") || "legacy");
       if (changed) { setDirty(); notify("write"); }
       return changed;

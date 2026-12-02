@@ -1,6 +1,6 @@
-import {byId,canonicalId,questions} from "./catalog.mjs?v=15";
-import {makeItem} from "./exercises.mjs?v=15";
-import {isAssessment} from "./journey.mjs?v=15";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=16";
+import {makeItem} from "./exercises.mjs?v=16";
+import {isAssessment} from "./journey.mjs?v=16";
 
 const dayMs = 86400000;
 export const koreanStudyDay = time => Math.floor((time + 9 * 3600000) / dayMs);

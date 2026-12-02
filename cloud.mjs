@@ -1,4 +1,4 @@
-import { newId, validId } from "./profile-store.mjs?v=8";
+import { newId, validId } from "./profile-store.mjs?v=16";
 
 const heads = "parlance-progress-v1-head-";
 const pathFor = (device,slot) => "parlance-progress-v1/" + device + "-" + slot + ".json";

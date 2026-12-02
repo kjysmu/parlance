@@ -1,13 +1,13 @@
-import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=15";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=15";
+import { advancedUpdateIds, byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=16";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=16";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=15";
-import { createProfileStore } from "./profile-store.mjs?v=8";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=15";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=15";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=15";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=16";
+import { createProfileStore, studyListPrefix } from "./profile-store.mjs?v=16";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=16";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=16";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=16";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=15";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=16";
 
 const dayMs = 86400000;
 let storage;
@@ -33,7 +33,7 @@ function bookmarkKeys(id) {
 }
 export function isSaved(id) { return bookmarkKeys(id).some(key => read("saved." + key) === true); }
 export function getSaved() {
-  const saved = keys("saved.").filter(key => read(key) === true).map(key => canonicalId(key.slice(6)));
+  const saved = keys("saved.").filter(key => !key.startsWith(studyListPrefix) && read(key) === true).map(key => canonicalId(key.slice(6)));
   return [...new Set(saved)].map(id => byId[id]).filter(Boolean);
 }
 export function toggleSaved(id) {
@@ -43,12 +43,10 @@ export function toggleSaved(id) {
   return next;
 }
 
-const studyListPrefix = "phrasebookStudyList.";
 export function getStudyList() {
-  const prefix = "@" + studyListPrefix;
-  const ids = profile.keys(prefix)
-    .filter(key => profile.meta(key.slice(1)) === true)
-    .map(key => key.slice(prefix.length))
+  const ids = keys(studyListPrefix)
+    .filter(key => read(key) === true)
+    .map(key => key.slice(studyListPrefix.length))
     .filter(id => Object.hasOwn(byId,id));
   return [...new Set(ids.map(canonicalId))];
 }
@@ -57,8 +55,8 @@ export function toggleStudyList(id) {
   if (!Object.hasOwn(byId,id)) return false;
   const head = canonicalId(id);
   const aliases = bookmarkKeys(head);
-  const added = !aliases.some(key => profile.meta(studyListPrefix + key) === true);
-  for (const key of added ? [head] : aliases) profile.setMeta(studyListPrefix + key,added);
+  const added = !aliases.some(key => read(studyListPrefix + key) === true);
+  for (const key of added ? [head] : aliases) profile.write(studyListPrefix + key,added);
   return added;
 }
 
@@ -93,7 +91,7 @@ export function setActivity(area,mode) {
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
 export const phraseCollections = {
-  "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
+  "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
   essentials:essentialsIds, recordings:recordedIds, tone:toneIds
 };
 export const optionIds = {

@@ -1,6 +1,6 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=15";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=16";
 
-import {adaptiveEntries} from "./adaptive.mjs?v=15";
+import {adaptiveEntries} from "./adaptive.mjs?v=16";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -95,8 +95,8 @@ export function makeItem(entry, format = "definition", random = Math.random, sam
   return multipleChoice(entry,form,random,sampleIndex);
 }
 
-// A level has a fixed tour of its topics. Each topic interleaves three skills,
-// so every core item gets a turn before a new pass changes the feedback example.
+// A level has a fixed tour of its topics. Each topic interleaves the three skills
+// and uses every item before the next pass changes the feedback example.
 const topicIds = Object.keys(topics);
 const epoch = Date.UTC(2026,11,1) / 86400000;
 const modulo = (n,m) => ((n % m) + m) % m;
@@ -113,25 +113,40 @@ function topicTour(topic,level) {
     return shuffle(groups.get(id),seeded("tour-v2/" + id));
   });
   const size = lanes.reduce((n,lane) => n + lane.length,0);
-  const roundCount = Math.ceil(size / 5);
-  // Give each skill a place in every round. Consolidated topics can end with a partial round.
-  const rounds = Array.from({length:roundCount},(_,i) => lanes.slice(0,Math.min(5,size-i*5)).map(lane => lane.pop()).filter(Boolean));
+  let roundCount = Math.ceil(size / 5);
+  const needsRepeats = lanes.some(lane => lane.length < roundCount);
+  const rotation = lanes.map(lane => [...lane].reverse());
+  // Short lanes rotate after their unique entries run out. Leave enough space
+  // for every word and expression alongside the conversation in each round.
+  while (lanes.reduce((n,lane) => n + Math.max(lane.length,roundCount),0) > roundCount * 5) roundCount++;
+  const rounds = Array.from({length:roundCount},(_,i) => {
+    const slots = needsRepeats ? lanes.length : Math.min(5,size-i*5);
+    return lanes.slice(0,slots).map((lane,j) => lane.pop() ?? rotation[j][i % rotation[j].length]).filter(Boolean);
+  });
   const rest = shuffle(lanes.flat(),seeded("extra/" + key));
   for (const [i,round] of rounds.entries()) {
-    const slots = Math.min(5,size-i*5);
-    while (round.length < slots) round.push(rest.pop());
+    const slots = needsRepeats ? 5 : Math.min(5,size-i*5);
+    while (round.length < slots && rest.length) round.push(rest.pop());
   }
-  const last = rounds.at(-1);
-  if (last.length < 5) {
-    const seen = new Set(last.map(q => q.id));
-    const present = new Set(last.map(q => q.mode));
-    const candidates = rounds.flat();
+  const candidates = rounds.flat();
+  for (const [i,round] of rounds.entries()) {
+    if (round.length === 5) continue;
+    const seen = new Set(round.map(q => q.id));
+    const present = new Set(round.map(q => q.mode));
     for (const mode of Object.keys(modes)) {
-      if (!present.has(mode)) { const item = candidates.find(q => q.mode === mode); last.push(item); seen.add(item.id); }
+      if (!present.has(mode)) {
+        const item = candidates.find(q => q.mode === mode);
+        round.push(item);
+        seen.add(item.id);
+      }
     }
-    for (const entry of candidates) {
-      if (last.length === 5) break;
-      if (!seen.has(entry.id)) { last.push(entry); seen.add(entry.id); }
+    const exhausted = needsRepeats ? rotation.filter(lane => lane.length <= i + 1).flat() : [];
+    for (const entry of [...exhausted,...candidates]) {
+      if (round.length === 5) break;
+      if (!seen.has(entry.id)) {
+        round.push(entry);
+        seen.add(entry.id);
+      }
     }
   }
   const queue = rounds.flat();
