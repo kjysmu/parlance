@@ -40,6 +40,7 @@ import conversationWordbank from "./conversation-wordbank.mjs?v=15";
 import advancedWordbank from "./advanced-wordbank.mjs?v=16";
 import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=17";
 import conversationSkills from "./conversation-skills.mjs?v=18";
+import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
 
 export { modes,entryTypes };
@@ -125,6 +126,13 @@ export const conversationMoves = {
   stance:["Discuss different views","서로 다른 의견 나누기"],
   favors:["Exchange favors","부탁과 호의 주고받기"]
 };
+export const roleplayScenes = {
+  reschedule:["Changing plans","약속 바꾸기"], transit:["When travel goes wrong","이동 중 차질 해결하기"],
+  counter:["Returns & service issues","교환·서비스 문의"], repairs:["Getting things fixed","수리 맡기기"],
+  support:["Supporting a friend","친구의 고민에 답하기"], tension:["Awkward conversations","불편한 이야기 꺼내기"],
+  workload:["Sharing the workload","함께 일 나누기"], expenses:["Talking about costs","생활비 조율하기"]
+};
+export const conversationGoals = {...conversationMoves,...roleplayScenes};
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
   "en-ko": ["English → 한국어"],
@@ -191,24 +199,36 @@ function entryData(line) {
   return {term,termKo,meaning,gloss,samples:[sample(first,firstKo,term),sample(second,secondKo,term)],usage,usageKo};
 }
 function parsePack(source, category = "situation") {
-  const labels = category === "move" ? conversationMoves : situations;
-  let topic, level, short, type, tag;
+  const labels = category === "move" ? conversationGoals : situations;
+  let topic, level, short, type, tag, lastEntry;
   const entries = [];
   for (const raw of source.trim().split("\n")) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith("#")) {
+      lastEntry = undefined;
       [topic, level, short, type, tag] = line.slice(1).trim().split(/\s+/);
       if (!topics[topic] || !levels[level] || !skillCodes[short]) throw Error("Unknown content category: " + line);
       if ((type || tag) && (entryTypes[type]?.mode !== skillCodes[short] || !Object.hasOwn(labels,tag))) throw Error("Invalid lesson or entry type: " + line);
+      continue;
+    }
+    if (line.startsWith("+ ")) {
+      const [marked,translation,usage,usageKo] = line.slice(2).split("|");
+      if (!lastEntry?.dialogue || lastEntry.samples.length !== 1 || !usage || !usageKo) throw Error("Incomplete alternate dialogue: " + line);
+      const other = sample(marked,translation,lastEntry.term);
+      if (!other.dialogue) throw Error("Expected two speakers: " + marked);
+      lastEntry.samples.push(other);
+      lastEntry.usage = usage;
+      lastEntry.ko.usage = usageKo;
       continue;
     }
     const {term,termKo,meaning,gloss,samples,usage,usageKo,usageCode,tone} = entryData(line);
     if (!term || !termKo || !gloss || !meaning) throw Error("Incomplete language entry: " + term);
     const slug = normalize(term).replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     const id = ["lex",topic,level,short,slug].join("-");
-    entries.push({id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,usageCode,tone,...(tag ? {type,[category]:tag} : {}),
-      ko:{term:termKo,meaning:gloss,example:samples[0].translation,usage:usageKo}});
+    lastEntry = {id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,usageCode,tone,...(tag ? {type,[category]:tag} : {}),
+      ko:{term:termKo,meaning:gloss,example:samples[0].translation,usage:usageKo}};
+    entries.push(lastEntry);
   }
   return entries;
 }
@@ -234,10 +254,12 @@ const newArrivals = parsePack(conversationWordbank);
 const advancedUpdate = parsePack(advancedWordbank);
 const situationEntries = parsePack(situationWordbank);
 const conversationEntries = parsePack(conversationSkills,"move");
+const roleplayEntries = parsePack(everydayRoleplay,"move");
+export const roleplayIds = new Set(roleplayEntries.map(q => q.id));
 export const conversationSkillIds = new Set(conversationEntries.map(q => q.id));
 export const everydaySituationIds = new Set(situationEntries.map(q => q.id));
 export const situationDecks = Object.fromEntries(Object.keys(situations).map(id => [id,situationEntries.filter(q => q.situation === id).map(q => q.id)]));
-const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries];
+const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries];
 export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));
 export const thisUpdateIds = new Set(thisUpdate.map(q => q.id));
@@ -280,7 +302,7 @@ for (const row of [mergedHeads,situationVariants].join("\n").trim().split("\n").
 export const canonicalId = id => merged.get(id) ?? id;
 export const lexicon = packed.filter(q => !merged.has(q.id));
 export const questions = allEntries.filter(q => !merged.has(q.id));
-export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries].map(q => canonicalId(q.id)));
+export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries].map(q => canonicalId(q.id)));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }

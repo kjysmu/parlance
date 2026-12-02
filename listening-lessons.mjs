@@ -1,6 +1,6 @@
-import { isListening } from "./catalog.mjs?v=18";
+import { isListening } from "./catalog.mjs?v=19";
 
-import recordings from "./listening-recordings.mjs?v=18";
+import recordings from "./listening-recordings.mjs?v=19";
 
 export const recordedIds = new Set(Object.keys(recordings));
 export const listeningLessons = {
@@ -204,7 +204,10 @@ export const listeningLessons = {
   }
 };
 export function recordedAudio(item) {
-  if (item?.form === "listen-line" && !item.sample && recordedIds.has(item.id)) return "./assets/listening/" + recordings[item.id] + ".mp3";
+  if (item?.form !== "listen-line" || !recordedIds.has(item.id)) return;
+  const sample = item.sample ?? 0, recording = recordings[item.id];
+  const file = typeof recording === "string" ? (sample === 0 ? recording : undefined) : recording[sample];
+  if (typeof file === "string") return "./assets/listening/" + file + ".mp3";
 }
 
 export function listeningStats(attempts) {

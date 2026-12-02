@@ -1,13 +1,13 @@
-import { advancedUpdateIds, byId, canonicalId, conversationMoves, conversationSkillIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=18";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=18";
+import { advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=19";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=19";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=18";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=19";
 import { createProfileStore, studyListPrefix } from "./profile-store.mjs?v=16";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=18";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=18";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=18";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=19";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=19";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=19";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=18";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=19";
 
 const dayMs = 86400000;
 let storage;
@@ -91,13 +91,13 @@ export function setActivity(area,mode) {
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
 export const phraseCollections = {
-  "conversation-skills":conversationSkillIds, "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
+  "everyday-roleplay":roleplayIds, "conversation-skills":conversationSkillIds, "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
   essentials:essentialsIds, recordings:recordedIds, tone:toneIds
 };
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes), types:Object.keys(entryTypes),
   forms:questionForms, listening:audioForms, frequencies:Object.keys(frequencies), tones:Object.keys(tones), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
-  quizHistory:["new","retry","learning","familiar"], situations:Object.keys(situations), moves:Object.keys(conversationMoves), studyHistory:["unpracticed","practiced"],
+  quizHistory:["new","retry","learning","familiar"], situations:Object.keys(situations), moves:Object.keys(conversationGoals), studyHistory:["unpracticed","practiced"],
   sources:[...Object.keys(phraseCollections),"bookmarks","study-list","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
@@ -500,9 +500,10 @@ export function newAttempt(kind, sourceId, collection) {
     deck = [{...record.item,order:shuffle(record.item.order)}];
     title = "Mistake review";
   } else if (kind === "reply") {
-    const entry = byId[sourceId];
-    if (!entry?.dialogue) return null;
-    deck = [makeItem(entry,"sentence",Math.random,0)];
+    const [entryId,variant = "0"] = String(sourceId).split("~");
+    const sample = Number(variant), entry = byId[entryId];
+    if (!Number.isInteger(sample) || !entry?.samples?.[sample]?.dialogue) return null;
+    deck = [makeItem(entry,"sentence",Math.random,sample)];
     title = "Practice this reply";
   } else if (speakingKinds.includes(kind)) {
     const pool = kind === "speaking-collection" ? collection || [] : questions;

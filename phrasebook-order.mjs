@@ -1,14 +1,16 @@
-import {seeded, shuffle} from "./exercises.mjs?v=18";
+import {seeded, shuffle} from "./exercises.mjs?v=19";
 
-export function createPhrasebookOrder(entries) {
-  let cachedSeed, deck;
+export function createPhrasebookOrder(entries,spokenCounts = {}) {
+  let cachedSeed, deck, frequencyDeck;
 
   function arrange(matches, order) {
     if (matches.length < 2) return matches;
     if (order?.by === "frequency") {
-      const bands = {everyday:[],common:[],situational:[]};
-      for (const entry of matches) bands[entry.frequency].push(entry);
-      return [...bands.everyday,...bands.common,...bands.situational];
+      // Equal observed counts have no frequency ordering. Keep ties stable across pages and filters.
+      frequencyDeck ??= shuffle(entries,seeded("spoken-frequency-ties"))
+        .sort((a,b) => (spokenCounts[b.id] ?? -1) - (spokenCounts[a.id] ?? -1));
+      const included = new Set(matches);
+      return frequencyDeck.filter(entry => included.has(entry));
     }
     if (!order?.seed) return matches;
     if (order.seed !== cachedSeed) {
