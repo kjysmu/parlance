@@ -45,6 +45,41 @@
 .phrasebook-search input::placeholder { color: #535e53; opacity: 1; }
 .phrasebook-search:focus-within { outline-color: #b8e8c8; }
 
+.situation-shelf { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); }
+.situation-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.situation-heading h2 { font: 650 1.14rem/1.35 var(--sans); }
+.situation-heading .phrasebook-disclosure { gap: .6rem; }
+.situation-heading .phrasebook-reset { margin-inline-start: auto; }
+#situation-choices > p { margin: .25rem 0 .8rem; font-size: .9rem; color: var(--muted); }
+.situation-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .55rem; }
+.situation-choice {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-content: start;
+  gap: .3rem .35rem;
+  padding: .75rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: start;
+}
+.situation-choice:hover { border-color: var(--forest); }
+.situation-choice[aria-pressed="true"] { background: var(--phrasebook-tint); border-color: var(--forest); }
+.situation-name { color: var(--ink); font-weight: 650; line-height: 1.3; }
+.situation-check {
+  display: grid; place-items: center; margin-top: .1rem; width: 1.05rem; height: 1.05rem;
+  border: 1px solid var(--control-line,var(--muted)); border-radius: 4px;
+}
+.situation-choice[aria-pressed="false"] .situation-check svg { visibility: hidden; }
+.situation-choice[aria-pressed="true"] .situation-check { color: var(--on-accent,#fff); background: var(--forest); border-color: var(--forest); }
+.situation-count { grid-column: 1/-1; color: var(--muted); font-size: .815rem; font-variant-numeric: tabular-nums; }
+.situation-unpracticed { display: inline-flex; align-items: center; gap: .5rem; min-height: 38px; margin-top: .3rem; font-size: .9rem; cursor: pointer; }
+.situation-unpracticed input { width: 1rem; height: 1rem; accent-color: var(--forest); }
+.situation-choice progress { grid-column: 1/-1; appearance: none; width: 100%; height: 4px; margin-top: .15rem; border: 0; border-radius: 4px; background: var(--line); color: var(--forest); }
+.situation-choice progress::-webkit-progress-bar { background: var(--line); border-radius: 4px; }
+.situation-choice progress::-webkit-progress-value { background: var(--forest); border-radius: 4px; }
+.situation-choice progress::-moz-progress-bar { background: var(--forest); border-radius: 4px; }
+
 .phrasebook-collections, .phrasebook-collection-actions {
   display: flex;
   align-items: center;
@@ -184,6 +219,8 @@
 }
 
 @media (max-width: 820px) {
+  .situation-shelf { padding: .35rem 0; }
+  .situation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); padding-bottom: .65rem; }
   .phrasebook-hero::before { inset-inline-start: 27%; opacity: .68; }
   .phrasebook-workspace { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .phrasebook-sidebar { gap: .45rem; }

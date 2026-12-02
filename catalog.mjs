@@ -38,6 +38,7 @@ import dailyWordbank from "./daily-wordbank.mjs?v=13";
 import phrasebookWordbank from "./phrasebook-wordbank.mjs?v=14";
 import conversationWordbank from "./conversation-wordbank.mjs?v=15";
 import advancedWordbank from "./advanced-wordbank.mjs?v=16";
+import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=17";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
 
 export { modes,entryTypes };
@@ -107,6 +108,16 @@ export const topics = {
 export const frequencies = {
   everyday:["Very common","매우 자주 쓰임"], common:["Common","자주 쓰임"], situational:["Situational","특정 상황에서 주로 쓰임"]
 };
+export const situations = {
+  sleep:["Sleep & waking up","잠들기와 기상"],
+  cleaning:["Cleaning & tidying","청소와 정리"],
+  supermarket:["At the supermarket","마트에서 장보기"],
+  takeout:["Takeout & leftovers","포장 주문과 남은 음식"],
+  plans:["Making plans","약속 조율"],
+  repairs:["Fixing things","고장과 수리"],
+  meetings:["Meetings & teamwork","회의와 협업"],
+  feelings:["Talking about feelings","감정 표현"]
+};
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
   "en-ko": ["English → 한국어"],
@@ -173,21 +184,22 @@ function entryData(line) {
   return {term,termKo,meaning,gloss,samples:[sample(first,firstKo,term),sample(second,secondKo,term)],usage,usageKo};
 }
 function parsePack(source) {
-  let topic, level, short;
+  let topic, level, short, type, situation;
   const entries = [];
   for (const raw of source.trim().split("\n")) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith("#")) {
-      [topic, level, short] = line.slice(1).trim().split(/\s+/);
+      [topic, level, short, type, situation] = line.slice(1).trim().split(/\s+/);
       if (!topics[topic] || !levels[level] || !skillCodes[short]) throw Error("Unknown content category: " + line);
+      if ((type || situation) && (entryTypes[type]?.mode !== skillCodes[short] || !Object.hasOwn(situations,situation))) throw Error("Invalid situation or entry type: " + line);
       continue;
     }
     const {term,termKo,meaning,gloss,samples,usage,usageKo,usageCode,tone} = entryData(line);
     if (!term || !termKo || !gloss || !meaning) throw Error("Incomplete language entry: " + term);
     const slug = normalize(term).replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     const id = ["lex",topic,level,short,slug].join("-");
-    entries.push({id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,usageCode,tone,
+    entries.push({id,topic,level,mode:skillCodes[short],term,meaning,...samples[0],samples,usage,usageCode,tone,...(situation ? {situation,type} : {}),
       ko:{term:termKo,meaning:gloss,example:samples[0].translation,usage:usageKo}});
   }
   return entries;
@@ -212,7 +224,10 @@ const additions = parsePack(dailyWordbank);
 const thisUpdate = parsePack(phrasebookWordbank);
 const newArrivals = parsePack(conversationWordbank);
 const advancedUpdate = parsePack(advancedWordbank);
-const packed = [...originalPacks.flatMap(parsePack),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate];
+const situationEntries = parsePack(situationWordbank);
+export const everydaySituationIds = new Set(situationEntries.map(q => q.id));
+export const situationDecks = Object.fromEntries(Object.keys(situations).map(id => [id,situationEntries.filter(q => q.situation === id).map(q => q.id)]));
+const packed = [...originalPacks.flatMap(parsePack),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries];
 export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));
 export const thisUpdateIds = new Set(thisUpdate.map(q => q.id));
@@ -226,7 +241,7 @@ const allEntries = [...packed, ...scenarios.map(q => ({
 const useLabels = {E:"everyday",C:"common",S:"situational"};
 const usage = new Map(usageFrequency.trim().split("\n").map(line => line.split("|")));
 for (const entry of allEntries) {
-  entry.type = newIdioms.has(entry.id) ? "idiom" : entryType(entry);
+  entry.type ??= newIdioms.has(entry.id) ? "idiom" : entryType(entry);
   entry.mode = entryTypes[entry.type].mode;
   // All numeric grades, including those embedded in newer packs, use the same
   // CC BY-SA 4.0 OpenSubtitles ranks credited in usage-frequency.mjs.
@@ -243,7 +258,7 @@ for (const entry of allEntries) {
 // Old decks must still resolve their original prompts and distractors exactly.
 export const byId = Object.fromEntries(allEntries.map(q => [q.id,q]));
 const merged = new Map();
-for (const row of mergedHeads.trim().split("\n").filter(Boolean)) {
+for (const row of [mergedHeads,situationVariants].join("\n").trim().split("\n").filter(Boolean)) {
   const [head,...uses] = row.trim().split(/\s+/);
   if (!byId[head] || byId[head].contexts) throw Error("Invalid core headword: " + head);
   byId[head].contexts = uses;
@@ -255,7 +270,7 @@ for (const row of mergedHeads.trim().split("\n").filter(Boolean)) {
 export const canonicalId = id => merged.get(id) ?? id;
 export const lexicon = packed.filter(q => !merged.has(q.id));
 export const questions = allEntries.filter(q => !merged.has(q.id));
-export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate].map(q => canonicalId(q.id)));
+export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries].map(q => canonicalId(q.id)));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }

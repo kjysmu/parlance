@@ -1,10 +1,16 @@
-import {seeded, shuffle} from "./exercises.mjs?v=16";
+import {seeded, shuffle} from "./exercises.mjs?v=17";
 
 export function createPhrasebookOrder(entries) {
   let cachedSeed, deck;
 
   function arrange(matches, order) {
-    if (!order?.seed || matches.length < 2) return matches;
+    if (matches.length < 2) return matches;
+    if (order?.by === "frequency") {
+      const bands = {everyday:[],common:[],situational:[]};
+      for (const entry of matches) bands[entry.frequency].push(entry);
+      return [...bands.everyday,...bands.common,...bands.situational];
+    }
+    if (!order?.seed) return matches;
     if (order.seed !== cachedSeed) {
       deck = shuffle(entries, seeded(order.seed));
       cachedSeed = order.seed;

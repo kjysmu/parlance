@@ -1,6 +1,6 @@
-import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=16";
-import { questionFor } from "./exercises.mjs?v=16";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=16";
+import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=17";
+import { questionFor } from "./exercises.mjs?v=17";
+import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=17";
 import { icon } from "./icons.mjs?v=15";
 
 function journeyViews({t,esc,date}) {

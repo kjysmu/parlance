@@ -1,6 +1,6 @@
-import {byId,canonicalId,questions} from "./catalog.mjs?v=16";
-import {makeItem} from "./exercises.mjs?v=16";
-import {isAssessment} from "./journey.mjs?v=16";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=17";
+import {makeItem} from "./exercises.mjs?v=17";
+import {isAssessment} from "./journey.mjs?v=17";
 
 const dayMs = 86400000;
 export const koreanStudyDay = time => Math.floor((time + 9 * 3600000) / dayMs);
@@ -107,7 +107,9 @@ export function buildReviewPlan(attempts,sets,saved,today,includeBookmarks=true)
   }
   for (const ids of upcoming.values()) ids.sort((a,b)=>byId[a].term.localeCompare(byId[b].term,"en"));
   const nextDay = upcoming.size ? [...upcoming.keys()].reduce((a,b)=>Math.min(a,b)) : null;
-  return {today,due,upcoming,nextDay,total:active.length,weekRecall:weekRecall.size,delayedChecks,delayedCorrect,sessions};
+  const practicedIds = new Set();
+  for (const row of rows.values()) if (row.lastSeen !== null) practicedIds.add(row.id);
+  return {today,due,upcoming,nextDay,total:active.length,weekRecall:weekRecall.size,delayedChecks,delayedCorrect,sessions,practicedIds};
 }
 
 export function reviewDeck(plan,settings,random=Math.random) {
