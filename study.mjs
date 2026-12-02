@@ -1,13 +1,13 @@
-import { advancedUpdateIds, byId, canonicalId, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=17";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=17";
+import { advancedUpdateIds, byId, canonicalId, conversationMoves, conversationSkillIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=18";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=18";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=17";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=18";
 import { createProfileStore, studyListPrefix } from "./profile-store.mjs?v=16";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=17";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=17";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=17";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=18";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=18";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=18";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=17";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=18";
 
 const dayMs = 86400000;
 let storage;
@@ -91,13 +91,13 @@ export function setActivity(area,mode) {
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
 export const phraseCollections = {
-  "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
+  "conversation-skills":conversationSkillIds, "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
   essentials:essentialsIds, recordings:recordedIds, tone:toneIds
 };
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes), types:Object.keys(entryTypes),
   forms:questionForms, listening:audioForms, frequencies:Object.keys(frequencies), tones:Object.keys(tones), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
-  quizHistory:["new","retry","learning","familiar"], situations:Object.keys(situations), studyHistory:["unpracticed","practiced"],
+  quizHistory:["new","retry","learning","familiar"], situations:Object.keys(situations), moves:Object.keys(conversationMoves), studyHistory:["unpracticed","practiced"],
   sources:[...Object.keys(phraseCollections),"bookmarks","study-list","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
@@ -132,7 +132,7 @@ export function preferences() {
   const format = value.edition === quizEdition && Object.hasOwn(formats,value.format) ? value.format : "definition";
   const wordFormat = Object.hasOwn(wordFormats,value.wordFormat) ? value.wordFormat : "definition";
   const length = validLength(value.length,6);
-  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],types:[],situations:[],studyHistory:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],quizHistory:[],listening:[],length};
+  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],types:[],situations:[],moves:[],studyHistory:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],quizHistory:[],listening:[],length};
   return {edition:quizEdition,korean:value.korean === true,targets:readTargets(value.targets),review:reviewSettings(value.review),listeningAreas:selection(value.listeningAreas,activityAreas),level,dailyLevel,topic,format,wordFormat,length,
     practice:readConfig("practice",value.practice,defaults),
     library:readConfig("library",value.library,{...defaults,levels:[],topics:[],forms:oldForms(wordFormat),length}),
@@ -241,6 +241,7 @@ export function matchingEntries(config, entries = questions, forQuiz = true) {
     if (!includes(config.levels,q.level) || !includes(config.skills,q.mode) || !includes(config.topics,q.topic) || !includes(config.frequencies,q.frequency)) return false;
     if (config.types?.length && !config.types.includes(q.type)) return false;
     if (config.situations?.length && !config.situations.includes(q.situation)) return false;
+    if (config.moves?.length && !config.moves.includes(q.move)) return false;
     if (practiced && practiced.has(q.id) !== config.studyHistory.includes("practiced")) return false;
     if (config.tones?.length && !config.tones.includes(q.tone?.key)) return false;
     if (config.examples?.length && !config.examples.includes(q.dialogue ? "dialogue" : "sentence")) return false;
@@ -263,6 +264,7 @@ function configScope(config) {
   if (config.sources.includes("study-list")) scope.push({studyList:getStudyList().sort()});
   if (config.quizHistory?.length) scope.push({quizHistory:config.quizHistory});
   if (config.situations?.length) scope.push({situations:config.situations});
+  if (config.moves?.length) scope.push({moves:config.moves});
   if (config.studyHistory?.length === 1) scope.push({studyHistory:config.studyHistory});
   return JSON.stringify(scope);
 }
@@ -360,7 +362,7 @@ export function getMistakes() {
 const timestamp = attempt => attempt.finished || attempt.started;
 export function history() { return attempts().filter(a => a.finished).sort((a, b) => b.finished - a.finished); }
 function legacyScopeMatches(a,config,sourceId) {
-  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length || config.tones?.length || config.types?.length || config.quizHistory?.length || config.situations?.length || config.studyHistory?.length === 1) return false;
+  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length || config.tones?.length || config.types?.length || config.quizHistory?.length || config.situations?.length || config.moves?.length || config.studyHistory?.length === 1) return false;
   const [level,topic,length,format] = a.scope.split("/");
   if (Number(length) !== config.length) return false;
   const same = (actual,expected) => actual.join() === expected.join();

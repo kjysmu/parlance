@@ -45,6 +45,12 @@
 .phrasebook-search input::placeholder { color: #535e53; opacity: 1; }
 .phrasebook-search:focus-within { outline-color: #b8e8c8; }
 
+.conversation-goals { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.conversation-goals h2 { margin: 0 0 .55rem; font: 650 1.1rem/1.35 var(--sans); }
+.conversation-goals .chips { gap: .4rem; }
+.conversation-goals .choice-chip { min-height: 38px; }
+.collection-practice .reply-shortcut { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; }
+
 .situation-shelf { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); }
 .situation-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
 .situation-heading h2 { font: 650 1.14rem/1.35 var(--sans); }
@@ -229,6 +235,7 @@
   .phrasebook .collection-practice > #collection-controls { grid-column: 1 / -1; grid-row: 2; }
   .phrasebook-start { grid-column: 2; grid-row: 1; margin-top: 0; }
   .phrasebook-start .mode-start { padding-inline: .7rem; }
+  .collection-practice .reply-shortcut { grid-column: 1 / -1; justify-self: start; }
   .phrasebook-disclosure { min-height: 39px; }
   .phrasebook-filter-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding-bottom: .4rem; }
   .phrasebook-filter-more { grid-column: 1 / -1; }
@@ -241,7 +248,7 @@
   .phrasebook-hero::before { inset-inline-start: 14%; opacity: .36; }
   .phrasebook-intro p { max-width: 19rem; }
   .phrasebook-collections { padding-block: .7rem; gap: .55rem; }
-  .phrasebook-collections > .chips { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; gap: .35rem; }
+  .phrasebook-collections > .chips { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); width: 100%; gap: .35rem; }
   .phrasebook-collections > .chips .choice-chip { min-width: 0; padding-inline: .15rem; text-align: center; font-size: .8125rem; }
   .phrasebook-collections > .chips .choice-chip :is(.icon, small) { display: none; }
   .phrasebook-collections .choice-chip { padding-inline: .65rem; }

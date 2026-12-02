@@ -1,6 +1,6 @@
-import { isListening } from "./catalog.mjs?v=17";
+import { isListening } from "./catalog.mjs?v=18";
 
-import recordings from "./listening-recordings.mjs?v=11";
+import recordings from "./listening-recordings.mjs?v=18";
 
 export const recordedIds = new Set(Object.keys(recordings));
 export const listeningLessons = {
