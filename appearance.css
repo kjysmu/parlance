@@ -73,8 +73,7 @@
 [data-theme="dark"] .meta,
 [data-theme="dark"] .daily-reset,
 [data-theme="dark"] .skill-bottom > span:first-child,
-[data-theme="dark"] .activity-choice small,
-[data-theme="dark"] .collection-heading .library-count { color: var(--muted); }
+[data-theme="dark"] .activity-choice small { color: var(--muted); }
 [data-theme="dark"] .language-toggle,
 [data-theme="dark"] .theme-control { background: var(--inset); border-color: var(--line); color: var(--ink); }
 [data-theme="dark"] .language-toggle[aria-pressed='true'] { background: var(--positive-bg); border-color: var(--positive-edge); }

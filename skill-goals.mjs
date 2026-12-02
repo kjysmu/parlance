@@ -1,9 +1,9 @@
-import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=14";
-import {inContext,makeItem} from "./exercises.mjs?v=14";
-import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=14";
-import {adaptiveEntries} from "./adaptive.mjs?v=14";
-import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=14";
-import {recordedIds} from "./listening-lessons.mjs?v=14";
+import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=15";
+import {inContext,makeItem} from "./exercises.mjs?v=15";
+import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=15";
+import {adaptiveEntries} from "./adaptive.mjs?v=15";
+import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=15";
+import {recordedIds} from "./listening-lessons.mjs?v=15";
 
 export const skillTracks = {
   overall:{label:["Overall","종합"],icon:"progress"},

@@ -1,13 +1,13 @@
-import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newWordsIds, thisUpdateIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=14";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=14";
+import { byId, canonicalId, entryTypes, essentialsIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, tones, topics, wordFormats } from "./catalog.mjs?v=15";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=15";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=14";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=15";
 import { createProfileStore } from "./profile-store.mjs?v=8";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=14";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=14";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=14";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=15";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=15";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=15";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=14";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=15";
 
 const dayMs = 86400000;
 let storage;
@@ -43,6 +43,25 @@ export function toggleSaved(id) {
   return next;
 }
 
+const studyListPrefix = "phrasebookStudyList.";
+export function getStudyList() {
+  const prefix = "@" + studyListPrefix;
+  const ids = profile.keys(prefix)
+    .filter(key => profile.meta(key.slice(1)) === true)
+    .map(key => key.slice(prefix.length))
+    .filter(id => Object.hasOwn(byId,id));
+  return [...new Set(ids.map(canonicalId))];
+}
+
+export function toggleStudyList(id) {
+  if (!Object.hasOwn(byId,id)) return false;
+  const head = canonicalId(id);
+  const aliases = bookmarkKeys(head);
+  const added = !aliases.some(key => profile.meta(studyListPrefix + key) === true);
+  for (const key of added ? [head] : aliases) profile.setMeta(studyListPrefix + key,added);
+  return added;
+}
+
 const koreanDate = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
 export function dateKey(date = new Date()) {
   const parts = Object.fromEntries(koreanDate.formatToParts(date).map(p => [p.type,p.value]));
@@ -74,13 +93,14 @@ export function setActivity(area,mode) {
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
 export const phraseCollections = {
-  "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
+  "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
   essentials:essentialsIds, recordings:recordedIds, tone:toneIds
 };
 export const optionIds = {
   levels:Object.keys(levels), topics:Object.keys(topics), skills:Object.keys(modes), types:Object.keys(entryTypes),
   forms:questionForms, listening:audioForms, frequencies:Object.keys(frequencies), tones:Object.keys(tones), examples:["sentence","dialogue"], fronts:["en-ko","ko-en"],
-  sources:[...Object.keys(phraseCollections),"bookmarks","mistakes","learning","due","known"], status:["pending","reviewed"]
+  quizHistory:["new","retry","learning","familiar"],
+  sources:[...Object.keys(phraseCollections),"bookmarks","study-list","mistakes","learning","due","known"], status:["pending","reviewed"]
 };
 export function optionsFor(area,field) {
   return area === "daily" && field === "forms" ? wordChoices : optionIds[field];
@@ -114,7 +134,7 @@ export function preferences() {
   const format = value.edition === quizEdition && Object.hasOwn(formats,value.format) ? value.format : "definition";
   const wordFormat = Object.hasOwn(wordFormats,value.wordFormat) ? value.wordFormat : "definition";
   const length = validLength(value.length,6);
-  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],types:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],listening:[],length};
+  const defaults = {levels:[level],topics:topic === "all" ? [] : [topic],skills:[],types:[],frequencies:[],examples:[],tones:[],forms:oldForms(format),sources:[],status:[],quizHistory:[],listening:[],length};
   return {edition:quizEdition,korean:value.korean === true,targets:readTargets(value.targets),review:reviewSettings(value.review),listeningAreas:selection(value.listeningAreas,activityAreas),level,dailyLevel,topic,format,wordFormat,length,
     practice:readConfig("practice",value.practice,defaults),
     library:readConfig("library",value.library,{...defaults,levels:[],topics:[],forms:oldForms(wordFormat),length}),
@@ -213,19 +233,22 @@ const includes = (selected,value) => !selected.length || selected.includes(value
 export function matchingEntries(config, entries = questions, forQuiz = true) {
   const collections = config.sources.filter(id => Object.hasOwn(phraseCollections,id)).map(id => phraseCollections[id]);
   const saved = config.sources.includes("bookmarks") ? new Set(getSaved().map(q => q.id)) : null;
+  const studyList = config.sources.includes("study-list") ? new Set(getStudyList()) : null;
   const missed = config.sources.includes("mistakes") ? getMistakes() : null;
   const ratings = config.sources.some(id => ["learning","due","known"].includes(id)) ? getCardRatings() : null;
+  const memory = config.quizHistory?.length ? quizMemory() : null;
   const today = ratings ? dayNumber(dateKey()) : 0;
   return entries.filter(q => {
     if (!includes(config.levels,q.level) || !includes(config.skills,q.mode) || !includes(config.topics,q.topic) || !includes(config.frequencies,q.frequency)) return false;
     if (config.types?.length && !config.types.includes(q.type)) return false;
     if (config.tones?.length && !config.tones.includes(q.tone?.key)) return false;
     if (config.examples?.length && !config.examples.includes(q.dialogue ? "dialogue" : "sentence")) return false;
+    if (memory && !config.quizHistory.includes(practiceStage(memory.get(canonicalId(q.id))))) return false;
     const mistake = missed?.get(q.id);
     const rating = ratings?.get(q.id);
     const inCards = rating && (config.sources.includes(rating.state) || (config.sources.includes("due") && rating.due <= today));
     const inSource = !config.sources.length || collections.some(collection => collection.has(q.id)) ||
-      saved?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
+      saved?.has(q.id) || studyList?.has(q.id) || (mistake && includes(config.status,mistake.status)) || inCards;
     return inSource && (!forQuiz || !config.forms.length || config.forms.some(form => supportsForm(q,form)));
   });
 }
@@ -234,8 +257,11 @@ export function practicePool(kind, settings = preferences()) {
   return matchingEntries(kind === "mix" ? config : {...config,skills:[kind]});
 }
 function configScope(config) {
-  return JSON.stringify([config.levels,config.topics,config.skills,config.frequencies,config.forms,config.sources,
-    config.sources.includes("mistakes") ? config.status : [],config.length,...(config.examples?.length ? [config.examples] : []),...(config.tones?.length ? [config.tones] : []),...(config.types?.length ? [{types:config.types}] : [])]);
+  const scope = [config.levels,config.topics,config.skills,config.frequencies,config.forms,config.sources,
+    config.sources.includes("mistakes") ? config.status : [],config.length,...(config.examples?.length ? [config.examples] : []),...(config.tones?.length ? [config.tones] : []),...(config.types?.length ? [{types:config.types}] : [])];
+  if (config.sources.includes("study-list")) scope.push({studyList:getStudyList().sort()});
+  if (config.quizHistory?.length) scope.push({quizHistory:config.quizHistory});
+  return JSON.stringify(scope);
 }
 
 // Long sets store their fixed deck once. Selecting an answer only rewrites the progress record.
@@ -331,7 +357,7 @@ export function getMistakes() {
 const timestamp = attempt => attempt.finished || attempt.started;
 export function history() { return attempts().filter(a => a.finished).sort((a, b) => b.finished - a.finished); }
 function legacyScopeMatches(a,config,sourceId) {
-  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length || config.tones?.length || config.types?.length) return false;
+  if (typeof a.scope !== "string" || a.scope.startsWith("[") || config.frequencies.length || config.status.length || config.examples?.length || config.tones?.length || config.types?.length || config.quizHistory?.length) return false;
   const [level,topic,length,format] = a.scope.split("/");
   if (Number(length) !== config.length) return false;
   const same = (actual,expected) => actual.join() === expected.join();
@@ -365,7 +391,7 @@ export function findAttempt(kind, sourceId, prefs = preferences()) {
     const same = a.scope === scope && (!["collection","speaking-collection","listening-collection"].includes(kind) || a.sourceId === sourceId);
     if (!same && !legacyScopeMatches(a,config,sourceId)) return false;
     // A changed bookmark or review status can change a collection while a round is paused.
-    if (kind === "saved" || config.sources.length) {
+    if (kind === "saved" || config.sources.length || config.quizHistory?.length) {
       const remaining = a.deck.slice(a.answers.length).map(item => byId[canonicalId(item.id)]);
       return matchingEntries(kind === "saved" ? {...config,sources:["bookmarks"]} : config,remaining).length === remaining.length;
     }
@@ -482,7 +508,8 @@ export function newAttempt(kind, sourceId, collection) {
     const eligible = matchingEntries(kind === "saved" ? {...config,sources:["bookmarks"]} : config,pool);
     deck = balancedDeck(eligible,config);
     title = kind === "saved" || config.sources.join() === "bookmarks" ? "Bookmark practice"
-      : config.sources.join() === "mistakes" ? "Mistake notebook" : config.forms.join() === "tone" ? "Tone practice" : "Phrasebook practice";
+      : config.sources.join() === "mistakes" ? "Mistake notebook" : config.sources.join() === "study-list" ? "Study list practice"
+      : config.forms.join() === "tone" ? "Tone practice" : "Phrasebook practice";
   } else if (kind === "mix" || Object.hasOwn(modes,kind)) {
     deck = balancedDeck(practicePool(kind,prefs),config);
     title = kind !== "mix" ? modes[kind].title : config.topics.length === 1 ? topics[config.topics[0]][0] : "Your practice set";

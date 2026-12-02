@@ -1,6 +1,6 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=14";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=15";
 
-import {adaptiveEntries} from "./adaptive.mjs?v=14";
+import {adaptiveEntries} from "./adaptive.mjs?v=15";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
