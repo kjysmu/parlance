@@ -1,6 +1,7 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=21";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=22";
 
-import {adaptiveEntries} from "./adaptive.mjs?v=21";
+import {speakingPrompt} from "./scenes.mjs?v=22";
+import {adaptiveEntries} from "./adaptive.mjs?v=22";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -221,8 +222,14 @@ const wordPrompts = {
   "ko-en":["Choose the matching English word or expression.","뜻이 같은 영어 단어나 표현을 고르세요."]
 };
 export function questionFor(item) {
-  const q = inContext(byId[item.id],item.sample);
+  const entry = inContext(byId[item.id],item.sample);
+  const q = item.form === "sentence" ? speakingPrompt(entry,item) : entry;
   if (!item.form) return q;
+  if (item.form === "recall" && item.translate) {
+    return {...q,form:item.form,translate:true,scene:q.ko.term,surface:q.term,options:[q.term],note:q.meaning,
+      ask:"Type the English word or expression from the Phrasebook.",
+      ko:{...q.ko,ask:"표현집에서 배운 영어 단어나 표현을 입력해 보세요.",scene:"",options:[q.ko.term],note:q.ko.meaning}};
+  }
   if (item.form === "sentence") {
     return {...q,form:item.form,scene:q.dialogue?.replyKo ?? q.ko.example,model:q.dialogue?.reply ?? q.example,
       ask:"How would you say this in English?",note:q.usage || q.meaning,options:[],

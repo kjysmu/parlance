@@ -1,0 +1,98 @@
+.training-links, .training-head, .training-layout, .role-library, .mastery-panel, .train-finish {
+  --tint: color-mix(in srgb, var(--forest) 7%, var(--surface));
+  --soft: color-mix(in srgb, var(--rust) 10%, var(--surface));
+}
+.training-links {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+}
+.training-links a { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; border-radius: 14px; }
+.training-links a + a { border-left: 1px solid var(--line); }
+.training-links a:hover, .role-tools a[aria-current], .train-row:hover { background: var(--tint); }
+.training-links strong, .training-links small { display: block; }
+.training-links small, .train-note, .role-meta, .role-card p, .mastery-row p { font-size: .9rem; color: var(--muted); }
+.train-symbol, .part-index { display: inline-grid; flex: none; place-items: center; border-radius: 50%; background: var(--tint); color: var(--forest); }
+.train-symbol { width: 42px; height: 42px; }
+.training-links a:nth-child(2) .train-symbol { background: var(--soft); color: var(--rust); }
+.training-head > .text-button { margin-bottom: .8rem; }
+.training-head .page-heading { margin-bottom: 1rem; }
+.training-head nav { display: flex; gap: 1.4rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.training-head nav a { display: grid; align-items: center; padding: .7rem 0; color: var(--muted); font-weight: 650; border-bottom: 3px solid transparent; }
+.training-head nav a[aria-current], .training-head nav a:hover { border-color: var(--forest); color: var(--forest); }
+.training-layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(255px,1fr); align-items: start; gap: 1.35rem; }
+.train-panel { padding: clamp(1.1rem,2.8vw,2rem); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.train-panel h2 { font-size: clamp(1.7rem,3vw,2.4rem); line-height: 1.15; margin: .35rem 0 .7rem; }
+.train-side { display: grid; gap: 1rem; }
+.train-side .config-field { margin-top: 1rem; }
+.plan-sizes { margin: 1rem 0; }
+.train-row { display: flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--forest); }
+.train-side section .train-row { padding: .45rem 0; }
+.plan-progress, .role-meta, .role-tools, .mastery-row, .phrase-mastery { display: flex; gap: .7rem; align-items: center; justify-content: space-between; }
+.plan-progress { margin: 1.3rem 0 .4rem; }
+.plan-progress progress { flex: 1; min-width: 0; height: 10px; accent-color: var(--forest); }
+.plan-parts { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.plan-parts li { display: flex; gap: .8rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.part-index { width: 32px; height: 32px; font-weight: 650; }
+.plan-parts li span:last-child { margin-left: auto; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plan-start { width: 100%; margin: .6rem 0; }
+.train-note { margin-top: .85rem; }
+.role-tools { flex-wrap: wrap; margin-bottom: 1.2rem; }
+.role-tools a[aria-current] { border-color: var(--forest); color: var(--forest); }
+.role-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.role-card { display: flex; flex-direction: column; padding: 1.35rem; }
+.role-card h2 { font-size: 1.8rem; margin-top: 1rem; }
+.role-card p { font-size: 1rem; margin-bottom: 1.4rem; }
+.role-card button { margin-top: auto; align-self: start; }
+.role-meta, .phrase-mastery { flex-wrap: wrap; }
+.mastery-panel { max-width: 880px; margin-inline: auto; }
+.mastery-bar { display: flex; height: 12px; margin: 1rem 0; border-radius: 12px; overflow: hidden; }
+.stage-new { --stage: #8a908b; }
+.stage-learning { --stage: #c66b4b; }
+.stage-recognized { --stage: #bd9428; }
+.stage-recalled { --stage: #5789af; }
+.stage-mastered { --stage: #44956c; }
+.mastery-bar span { background: var(--stage); }
+.mastery-row { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.mastery-row p { margin-top: .25rem; }
+.mastery-row button { flex: none; }
+.stage-link { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.stage-link::before, .mastery-badge::before { content: ""; display: inline-block; width: .68rem; height: .68rem; margin-right: .45rem; background: var(--stage); border-radius: 50%; }
+.phrase-mastery { margin: .5rem 0; gap: .35rem; font-size: .875rem; color: var(--muted); }
+.phrase-mastery .text-button { font-size: .875rem; min-height: 32px; }
+.train-context { margin: 1rem 0; color: var(--forest); font-weight: 600; }
+.train-context details { margin-top: .5rem; font-size: .95rem; }
+.train-context details p { margin: .45rem 0; font-weight: 400; color: var(--ink); }
+.train-context .prior-answer { padding-left: 1.2rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.target-check, .personal-clue { margin-top: .65rem; }
+.path-picker { min-width: 0; margin: 1rem; padding: .8rem; border: 1px solid var(--line); border-radius: 12px; }
+.path-picker legend { padding: 0 .4rem; font-weight: 650; }
+.path-picker button { width: 100%; padding: .75rem; text-align: start; border: 1px solid var(--line); border-radius: 9px; }
+.path-picker button + button { margin-top: .45rem; }
+.path-picker button[aria-pressed="true"] { border-color: var(--forest); background: color-mix(in srgb,var(--forest) 13%,var(--surface)); font-weight: 700; }
+.path-picker button[aria-pressed="true"]::before { content: "✓ "; }
+.sentence-decision .decision-buttons { display: flex; flex-wrap: wrap; gap: .55rem; }
+.sentence-decision .decision-buttons button { flex: 1 1 145px; white-space: normal; min-height: 46px; height: auto; padding: .65rem; }
+.train-finish { margin: 1rem 0; }
+.train-finish .chips { margin-top: .75rem; }
+@media (max-width: 900px) {
+  .role-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .training-links a { padding: .8rem; gap: .55rem; }
+}
+@media (max-width: 700px) {
+  .training-layout, .role-grid { grid-template-columns: minmax(0,1fr); }
+  .training-links { margin-bottom: 1rem; }
+  .training-links a { flex-direction: column; justify-content: start; text-align: center; gap: .3rem; padding: .65rem .15rem; font-size: .875rem; }
+  .training-links small { display: none; }
+  .train-symbol { width: 32px; height: 32px; }
+  .training-head nav { justify-content: space-between; gap: .7rem; font-size: .9rem; }
+  .mastery-row { flex-wrap: wrap; }
+
+  .train-side .train-panel { padding: 1rem; }
+  .train-side .config-field { margin-top: .5rem; }
+  .plan-sizes { margin: .65rem 0; }
+  .role-card { padding: 1.1rem; }
+}

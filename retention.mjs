@@ -1,6 +1,6 @@
-import {byId,canonicalId,questions} from "./catalog.mjs?v=21";
-import {makeItem} from "./exercises.mjs?v=21";
-import {isAssessment} from "./journey.mjs?v=21";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=22";
+import {makeItem} from "./exercises.mjs?v=22";
+import {isAssessment} from "./journey.mjs?v=22";
 
 const dayMs = 86400000;
 export const koreanStudyDay = time => Math.floor((time + 9 * 3600000) / dayMs);
@@ -16,7 +16,7 @@ export function reviewSettings(raw) {
   };
 }
 
-function learningEvents(attempts,sets) {
+export function learningEvents(attempts,sets) {
   const events = [];
   for (const a of attempts) {
     if (isAssessment(a.kind) && !a.finished) continue;
@@ -25,8 +25,9 @@ function learningEvents(attempts,sets) {
       const time = a.gradedAt?.[i] || a.finished || a.started || Date.parse((a.completedDay || a.day) + "T12:00:00+09:00");
       if (!item || !Number.isFinite(time) || !Number.isInteger(answer) || answer < 0 || answer > 3) return;
       const assisted = item.form === "sentence" || a.listenVia?.[i] === "text";
-      const type = a.kind === "memory-review" ? "check" : answer !== 0 && !assisted ? "mistake" : "exposure";
-      events.push({id:item.id,time,type,assisted,correct:answer === 0,form:item.form,session:a.id,index:i});
+      const scheduled = a.kind === "memory-review" || (a.kind === "training" && item.scheduled);
+      const type = scheduled ? "check" : answer !== 0 && !assisted ? "mistake" : "exposure";
+      events.push({id:item.id,time,type,assisted,correct:answer === 0,form:item.form,session:a.id,index:i,item,hinted:Boolean(a.hints?.[i]),independent:Boolean(a.independent?.[i])});
     });
   }
   for (const set of sets) set.ratings.forEach((rating,i) => {

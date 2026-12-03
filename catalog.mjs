@@ -42,6 +42,7 @@ import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=1
 import conversationSkills from "./conversation-skills.mjs?v=18";
 import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
 import naturalReplies from "./natural-replies.mjs?v=20";
+import activeWords from "./active-words.mjs?v=22";
 import everydaySpeaking from "./everyday-speaking.mjs?v=21";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
 
@@ -288,7 +289,9 @@ const situationEntries = parsePack(situationWordbank);
 const conversationEntries = parsePack(conversationSkills,"move");
 const roleplayEntries = parsePack(everydayRoleplay,"move");
 const replyEntries = parsePack(naturalReplies,"move");
-const speakingEntries = parsePack(everydaySpeaking,"move");
+const activeEntries = parsePack(activeWords,"move");
+export const activeWordIds = new Set(activeEntries.map(q => q.id));
+const speakingEntries = [...parsePack(everydaySpeaking,"move"),...activeEntries];
 export const everydaySpeakingIds = new Set(speakingEntries.map(q => q.id));
 export const naturalReplyIds = new Set(replyEntries.map(q => q.id));
 export const roleplayIds = new Set(roleplayEntries.map(q => q.id));
