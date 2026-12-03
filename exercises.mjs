@@ -1,8 +1,9 @@
-import {nuanceQuestion} from "./nuances.mjs?v=23";
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=23";
+import {equivalentGroup} from "./word-senses.mjs?v=24";
+import {nuanceQuestion} from "./nuances.mjs?v=24";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=24";
 
 import {speakingPrompt} from "./scenes.mjs?v=22";
-import {adaptiveEntries} from "./adaptive.mjs?v=23";
+import {adaptiveEntries} from "./adaptive.mjs?v=24";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -62,19 +63,24 @@ function multipleChoice(entry,form,random,sampleIndex) {
   const sample = sampleIndex ?? variant(entry), target = inContext(entry,sample);
   const seen = choiceKeys(target,form).map(key => new Set([key]));
   const ids = new Set([entry.id]), peers = [], peerSamples = [];
+  const equivalents=new Set([equivalentGroup(entry)]);
   function consider(other) {
     if (ids.has(other.id)) return;
+    const group=equivalentGroup(other);
+    if (group!==undefined && equivalents.has(group)) return;
     ids.add(other.id);
     const index = variant(other), keys = choiceKeys(inContext(other,index),form);
     if (keys.some((key,i) => seen[i].has(key))) return;
     keys.forEach((key,i) => seen[i].add(key));
+    equivalents.add(group);
     peers.push(other.id); peerSamples.push(index);
   }
   const local = groups.get(groupKey(entry.topic,entry.level,entry.mode)).filter(q => q.type === entry.type);
   const nearby = shuffle(local,random);
   if (form === "listen-line") nearby.sort((a,b) => Number(Boolean(b.dialogue)===Boolean(target.dialogue)) - Number(Boolean(a.dialogue)===Boolean(target.dialogue)));
   for (const q of nearby) { consider(q); if (peers.length === 3) break; }
-  for (const key of [entry.level + "/" + entry.type,entry.type]) {
+  const sameBand=entry.level + "/" + entry.type;
+  for (const key of entry.mode==="vocabulary" ? [sameBand] : [sameBand,entry.type]) {
     if (peers.length === 3) break;
     const pool = peersByType.get(key), start = Math.floor(random()*pool.length);
     for (let i=0; i<pool.length && peers.length<3; i++) consider(pool[(start+i)%pool.length]);

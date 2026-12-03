@@ -1,9 +1,9 @@
-import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=23";
-import {inContext,makeItem} from "./exercises.mjs?v=23";
-import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=23";
-import {adaptiveEntries} from "./adaptive.mjs?v=23";
-import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=23";
-import {recordedIds} from "./listening-lessons.mjs?v=23";
+import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=24";
+import {inContext,makeItem} from "./exercises.mjs?v=24";
+import {assessmentPicker,examResult,examSkillAt,isAssessment,testedLevel} from "./journey.mjs?v=24";
+import {adaptiveEntries} from "./adaptive.mjs?v=24";
+import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=24";
+import {recordedIds} from "./listening-lessons.mjs?v=24";
 
 export const skillTracks = {
   overall:{label:["Overall","종합"],icon:"progress"},
@@ -53,7 +53,7 @@ function tally(a,indices,band) {
   const byLevel = Object.fromEntries(bands.map(key => [key,{right:0,total:0}]));
   let correct = 0;
   for (const index of indices) {
-    const group = byLevel[byId[a.deck[index].id].level];
+    const group = byLevel[testedLevel(a,index)];
     group.total++;
     if (a.answers[index] === 0) { group.right++; correct++; }
   }

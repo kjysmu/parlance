@@ -1,8 +1,8 @@
-import {topics,realTalkIds,byId} from "./catalog.mjs?v=23";
-import {attempts,flashSets,getMistakes,findAttempt} from "./study.mjs?v=23";
-import {recordedIds,recordedAudio} from "./listening-lessons.mjs?v=23";
-import {labels,areas,isoDay,monday,weeklyHistory,practiceReport,targetedItems} from "./lab.mjs?v=23";
-import {trios,trioFor} from "./nuances.mjs?v=23";
+import {topics,realTalkIds,byId} from "./catalog.mjs?v=24";
+import {attempts,flashSets,getMistakes,findAttempt} from "./study.mjs?v=24";
+import {recordedIds,recordedAudio} from "./listening-lessons.mjs?v=24";
+import {labels,areas,isoDay,monday,weeklyHistory,practiceReport,targetedItems} from "./lab.mjs?v=24";
+import {trios,trioFor} from "./nuances.mjs?v=24";
 import {icon} from "./icons.mjs?v=15";
 
 const details={

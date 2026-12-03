@@ -1,5 +1,5 @@
-import { byId, levels, lexicon, modes } from "./catalog.mjs?v=23";
-import { makeItem, shuffle } from "./exercises.mjs?v=23";
+import { byId, levels, lexicon, modes } from "./catalog.mjs?v=24";
+import { makeItem, shuffle } from "./exercises.mjs?v=24";
 
 export const dailyGoal = 5;
 const bands = Object.keys(levels), skills = Object.keys(modes);
@@ -39,14 +39,22 @@ export function buildExam(previous = [], random = Math.random) {
 // Each historical exam cycles through the three skills in this order at every level.
 export const examSkillAt = index => skills[index % skills.length];
 
+// Tests are stored in four equal level blocks. Score against the band tested
+// at the time, even if an individual headword is reclassified later.
+export function testedLevel(attempt,index) {
+  if (attempt.kind === "exam" || attempt.kind === "checkpoint") {
+    return bands[Math.floor(index * bands.length / attempt.deck.length)];
+  }
+  return byId[attempt.deck[index].id].level;
+}
+
 export function examResult(attempt) {
   if (attempt?.kind !== "exam" || !attempt.finished || attempt.deck.length !== 24 || attempt.answers.length !== 24) return null;
   const byLevel = Object.fromEntries(bands.map(key => [key,0])), bySkill = Object.fromEntries(skills.map(key => [key,0]));
   let correct = 0, band = null;
   attempt.answers.forEach((answer,index) => {
     if (answer !== 0) return;
-    const entry = byId[attempt.deck[index].id];
-    byLevel[entry.level]++; bySkill[examSkillAt(index)]++; correct++;
+    byLevel[testedLevel(attempt,index)]++; bySkill[examSkillAt(index)]++; correct++;
   });
   for (const key of bands) { if (byLevel[key] < 4) break; band = key; }
   return {correct,percent:Math.round(correct / 24 * 100),band,byLevel,bySkill};

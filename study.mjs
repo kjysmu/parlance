@@ -1,17 +1,17 @@
-import {weeklyKey,weeklyDeck,nuanceDeck,shadowDeck,targetedItems} from "./lab.mjs?v=23";
-import {trioFor} from "./nuances.mjs?v=23";
+import {weeklyKey,weeklyDeck,nuanceDeck,shadowDeck,targetedItems} from "./lab.mjs?v=24";
+import {trioFor} from "./nuances.mjs?v=24";
 import {contextKey,turns,storyById,situations as speakingTasks} from "./scenes.mjs?v=22";
-import {masteryFrom,stageFor,stages,trainingDeck as buildTraining,storyDeck,personalItem,planSizes} from "./active.mjs?v=23";
-import { realTalkIds,activeWordIds,advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, everydaySpeakingIds, hasDialoguePair, naturalReplyIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=23";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=23";
+import {masteryFrom,stageFor,stages,trainingDeck as buildTraining,storyDeck,personalItem,planSizes} from "./active.mjs?v=24";
+import { realTalkIds,activeWordIds,advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, everydaySpeakingIds, hasDialoguePair, naturalReplyIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=24";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=24";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=23";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=24";
 import { createProfileStore, studyListPrefix } from "./profile-store.mjs?v=23";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=23";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=23";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=23";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=24";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=24";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=24";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=23";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=24";
 
 const dayMs = 86400000;
 let storage;
@@ -221,13 +221,26 @@ export function setPreference(key,value) {
   }
   write("preferences",p);
 }
+// A learner can still open an old deck by ID. A new level-filtered start
+// must not silently resume a deck containing words outside that selection.
+function fitsBands(item,bands) {
+  const target=byId[item.id];
+  if (!target || !bands.includes(target.level)) return false;
+  return target.mode!=="vocabulary" || item.form==="nuance" ||
+    (item.peers || []).every(id=>byId[id]?.level===target.level);
+}
+function currentDeckKey(id,bands) {
+  const existing=getAttempt(id);
+  return existing && !existing.finished && !existing.deck.every(item=>fitsBands(item,bands)) ? id+"-regraded" : id;
+}
+
 export function dailySelection(prefs = preferences()) {
   const bands = prefs.daily.levels.length ? prefs.daily.levels : optionIds.levels;
   const forms = prefs.daily.forms.length ? prefs.daily.forms : wordChoices;
   const format = forms.join("+") === "en-ko+ko-en" ? "both" : forms.join("+");
   const frequencies = prefs.daily.frequencies.length === optionIds.frequencies.length ? [] : prefs.daily.frequencies;
   const id = ["daily" + quizEdition,dateKey(),bands.join("+"),format,...frequencies].join("-");
-  return {bands,forms,format,frequencies,id};
+  return {bands,forms,format,frequencies,id:currentDeckKey(id,bands)};
 }
 
 export function dailyTheme(key = dateKey()) {
@@ -430,6 +443,7 @@ export function findAttempt(kind, sourceId, prefs = preferences()) {
     if (a.edition !== quizEdition) return false;
     const same = a.scope === scope && (!collectionKinds.includes(kind) || a.sourceId === sourceId);
     if (!same && !legacyScopeMatches(a,config,sourceId)) return false;
+    if (config.levels.length && !a.deck.slice(a.answers.length).every(item=>fitsBands(item,config.levels))) return false;
     // A changed bookmark or review status can change a collection while a round is paused.
     if (kind==="shadow-collection") {
       const remaining=a.deck.slice(a.answers.length).map(item=>byId[item.id]);
@@ -460,7 +474,7 @@ export function setTrainingLength(length) {
 }
 function trainingKey(prefs) {
   const {bands,frequencies} = dailySelection(prefs);
-  return ["training",dateKey(),prefs.trainingLength,...bands,...frequencies].join("-");
+  return currentDeckKey(["training",dateKey(),prefs.trainingLength,...bands,...frequencies].join("-"),bands);
 }
 export function todaysTraining() {
   const prefs = preferences(), key = trainingKey(prefs);
@@ -554,8 +568,11 @@ export function newAttempt(kind, sourceId, collection) {
     const previous = attempts().filter(a => a.kind === "daily" && a.edition === quizEdition && a.day === day &&
       (a.dailyFrequencies || []).join() === dailyFrequencies.join());
     const anchors = selection.bands.flatMap(level => {
-      const a = previous.find(a => a.deck.some(item => byId[item.id].level === level));
-      return a?.deck.filter(item => byId[item.id].level === level) || [];
+      for (const a of previous) {
+        const same=a.deck.filter(item=>byId[item.id].level===level);
+        if (same.length===5 && same.every(item=>fitsBands(item,[level]))) return same;
+      }
+      return [];
     });
     deck = dailyItems(day,selection.bands,selection.forms,anchors,dailyFrequencies,quizMemory());
     wordFormat = selection.format;

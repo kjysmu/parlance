@@ -1,7 +1,7 @@
-import {byId,canonicalId,questions} from "./catalog.mjs?v=23";
-import {makeItem,seeded,shuffle} from "./exercises.mjs?v=23";
-import {learningEvents,koreanStudyDay} from "./retention.mjs?v=23";
-import {recordedIds} from "./listening-lessons.mjs?v=23";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=24";
+import {makeItem,seeded,shuffle} from "./exercises.mjs?v=24";
+import {learningEvents,koreanStudyDay} from "./retention.mjs?v=24";
+import {recordedIds} from "./listening-lessons.mjs?v=24";
 import {contextKey,situations,storyById,turns} from "./scenes.mjs?v=22";
 
 export const stages = {

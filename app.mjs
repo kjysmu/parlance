@@ -1,9 +1,10 @@
-import {labViews,shadowPlayback} from "./lab-ui.mjs?v=23";
-import {labels as labLabels} from "./lab.mjs?v=23";
+import {familiarMeaning,needsContext} from "./word-senses.mjs?v=24";
+import {labViews,shadowPlayback} from "./lab-ui.mjs?v=24";
+import {labels as labLabels} from "./lab.mjs?v=24";
 import {coachViews} from "./coach.mjs?v=23";
-import { byId, canonicalId, conversationGoals, conversationSets, hasDialoguePair, entryTypes, formats, frequencies, isListening, isTranslation, latestTopics, listeningFormats, levels, modes, normalize, questions, searchKey, situationDecks, situations, skillKorean, tones, topics, wordFormats } from "./catalog.mjs?v=23";
-import { inContext, questionFor } from "./exercises.mjs?v=23";
-import { createPhrasebookOrder } from "./phrasebook-order.mjs?v=23";
+import { byId, canonicalId, conversationGoals, conversationSets, hasDialoguePair, entryTypes, formats, frequencies, isListening, isTranslation, latestTopics, listeningFormats, levels, modes, normalize, questions, searchKey, situationDecks, situations, skillKorean, tones, topics, wordFormats } from "./catalog.mjs?v=24";
+import { inContext, questionFor } from "./exercises.mjs?v=24";
+import { createPhrasebookOrder } from "./phrasebook-order.mjs?v=24";
 import { newId } from "./profile-store.mjs?v=23";
 import {
   activityFor, advance, checkAnswer, collectionKinds, completedCardSets, currentStreak, dailyExpression, dailyTheme, dateKey, findAttempt,
@@ -11,23 +12,23 @@ import {
   history, isSaved, lengthPresets, matchingEntries, pausedCards, rateCard, startCards,
   newAttempt, optionsFor, phraseCollections, preferences, rateSentence, revealSentence, setActivity, setOptions, setSize,
   score, selectAnswer, setListeningAccess, setPreference, setReviewSettings, setSkillTarget, setWeeklyGoal, setDialogueCue, showDialogueCue, storageAvailable, toggleSaved, toggleStudyList, typeAnswer
-} from "./study.mjs?v=23";
+} from "./study.mjs?v=24";
 import { icon } from "./icons.mjs?v=15";
 import { createAccount } from "./cloud.mjs?v=23";
-import { profile, flashSets, setWeeklyScore } from "./study.mjs?v=23";
-import { examResult, isAssessment, practiceJourney } from "./journey.mjs?v=23";
-import { nextTarget, practiceTrack, recentPractice, skillHistory, skillTracks, speakingFollowup, validTrack } from "./skill-goals.mjs?v=23";
-import { retentionViews } from "./retention-ui.mjs?v=23";
-import { goalViews } from "./goals-ui.mjs?v=23";
-import { journeyViews } from "./journey-ui.mjs?v=23";
-import { listeningLessons, listeningStats, recordedAudio } from "./listening-lessons.mjs?v=23";
+import { profile, flashSets, setWeeklyScore } from "./study.mjs?v=24";
+import { examResult, isAssessment, practiceJourney } from "./journey.mjs?v=24";
+import { nextTarget, practiceTrack, recentPractice, skillHistory, skillTracks, speakingFollowup, validTrack } from "./skill-goals.mjs?v=24";
+import { retentionViews } from "./retention-ui.mjs?v=24";
+import { goalViews } from "./goals-ui.mjs?v=24";
+import { journeyViews } from "./journey-ui.mjs?v=24";
+import { listeningLessons, listeningStats, recordedAudio } from "./listening-lessons.mjs?v=24";
 import { createListeningPlayer } from "./listening-player.mjs?v=9";
-import { listeningViews } from "./listening-ui.mjs?v=23";
+import { listeningViews } from "./listening-ui.mjs?v=24";
 import {spokenCorpus,spokenCounts} from "./spoken-counts.mjs?v=23";
-import {trainingViews} from "./training-ui.mjs?v=23";
-import {stages} from "./active.mjs?v=23";
+import {trainingViews} from "./training-ui.mjs?v=24";
+import {stages} from "./active.mjs?v=24";
 import {storyById,turns} from "./scenes.mjs?v=22";
-import {choosePath,noteHint,stageCounts,setTrainingLength} from "./study.mjs?v=23";
+import {choosePath,noteHint,stageCounts,setTrainingLength} from "./study.mjs?v=24";
 import { createRecorder } from "./voice.mjs?v=6";
 
 const main = document.querySelector("#main");
@@ -102,7 +103,7 @@ const filterTables = {
   examples:{sentence:["Single sentences","예문"],dialogue:["Two-person dialogues","두 사람의 대화"]},
   studyHistory:{unpracticed:["Not practiced yet","아직 연습 안 함"],practiced:["Already practiced","연습한 적 있음"]},
   skills:Object.fromEntries(Object.entries(modes).map(([id,m]) => [id,[m.title,skillKorean[id]]])),
-  sources:{...stageSources(stages),"real-life-talk":["New everyday English","새 생활 영어"],"active-words":["Active words & expressions","활용 단어와 표현"],"everyday-speaking":["Everyday speaking","실전 말하기"],"natural-replies":["Natural replies","자연스러운 대답"],"everyday-roleplay":["Advanced roleplays","고급 상황 회화"],"conversation-skills":["Conversation skills","실전 대화"],"everyday-scenes":["Everyday situations","생활 상황"],"advanced-update":["Advanced words & idioms","고급 단어·숙어 모음"],"new-arrivals":["Conversation word bank","일상 대화 모음"],"this-update":["Everyday word bank","생활 표현 모음"],latest:["All recent additions","최근 추가 전체"],"new-words":["Daily words & idioms","일상 단어·숙어"],essentials:["Everyday essentials","생활 필수 단어·숙어"],recordings:["Recorded dialogues","음원이 있는 대화"],tone:["Tone pairs","말투 비교"],bookmarks:["Bookmarks","북마크"],"study-list":["Study list","학습 목록"],mistakes:["Mistakes","오답노트"],learning:["Study again","다시 볼 단어"],due:["Due now","오늘 복습"],known:["Known","아는 단어"]},
+  sources:{...stageSources(stages),"real-life-talk":["New everyday English","새 생활 영어"],"active-words":["Active words & expressions","활용 단어와 표현"],"everyday-speaking":["Everyday speaking","실전 말하기"],"natural-replies":["Natural replies","자연스러운 대답"],"everyday-roleplay":["Advanced roleplays","고급 상황 회화"],"conversation-skills":["Conversation skills","실전 대화"],"everyday-scenes":["Everyday situations","생활 상황"],"advanced-update":["Words & idioms by topic","주제별 단어·숙어 모음"],"new-arrivals":["Conversation word bank","일상 대화 모음"],"this-update":["Everyday word bank","생활 표현 모음"],latest:["All recent additions","최근 추가 전체"],"new-words":["Daily words & idioms","일상 단어·숙어"],essentials:["Everyday essentials","생활 필수 단어·숙어"],recordings:["Recorded dialogues","음원이 있는 대화"],tone:["Tone pairs","말투 비교"],bookmarks:["Bookmarks","북마크"],"study-list":["Study list","학습 목록"],mistakes:["Mistakes","오답노트"],learning:["Study again","다시 볼 단어"],due:["Due now","오늘 복습"],known:["Known","아는 단어"]},
   status:{pending:["To review","복습할 항목"],reviewed:["Answered correctly since","다시 맞힌 항목"]},
   quizHistory:{new:["No quiz result","퀴즈 정오답 기록 없음"],retry:["Last answer missed","마지막에 틀림"],learning:["1–2 correct in a row","연속 정답 1~2회"],familiar:["3+ correct in a row","연속 정답 3회 이상"]}
 };
@@ -242,6 +243,24 @@ function typeExample(type) {
 }
 function typeGuide() {
   return `<details class="type-guide"><summary>${bilingual("How the types differ","단어·숙어 분류 기준")}</summary><dl>${Object.values(entryTypes).map(t => `<div><dt>${bilingual(...t.label)}</dt><dd>${typeExample(t)}</dd></div>`).join("")}</dl></details>`;
+}
+const advancedWordCount=questions.filter(q=>q.type==="word" && q.level==="advanced").length;
+function levelHelp() {
+  return `<p class="dialog-help">${bilingual("Single words are graded by the headword. A familiar word can have a less familiar meaning in its example. Expressions are graded as a whole.","단일 단어는 표제어 자체로 난이도를 정해요. 쉬운 단어도 예문에서는 낯선 뜻으로 쓰일 수 있어요. 숙어와 복합 어휘는 표현 전체를 기준으로 봐요.")}</p>
+    <details class="frequency-help"><summary>${bilingual("How word levels work","단어 레벨을 정하는 기준")}</summary>
+    <p>${bilingual("Beginner covers core everyday words such as see and give. Intermediate and Upper intermediate cover a broader vocabulary. Advanced is reserved for selected challenging headwords such as meticulous and unequivocal. Frequency is a separate filter.","초급에는 see, give 같은 기초 단어가 들어가요. 중급과 중상급에서 어휘 범위를 넓히고, 고급에는 meticulous, unequivocal처럼 난도가 높은 단어를 선별했어요. 사용 빈도는 별도의 필터예요.")}</p>
+    <p>${bilingual("These are Parlance study levels. We adapted the following references and made individual adjustments.","앱 자체 학습 기준이며, 아래 자료를 참고해 개별 단어의 수준을 조정했어요.")}</p>
+    <p><a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">CEFR-J Wordlist 1.5</a> · Yukio Tono, Tokyo University of Foreign Studies © Tono Laboratory · Octanove Vocabulary Profile C1/C2 1.0, Octanove Labs</p>
+    <p>${bilingual("Adapted word level table","수정한 단어 등급표")} · <a href="./vocabulary-levels.mjs?v=24" target="_blank" rel="noopener">Parlance</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></details>`;
+}
+function contextCue(q) {
+  return needsContext(q) ? `<div class="word-context"><small>${bilingual("Meaning in this example","이 문장에서 쓰인 뜻")}</small><p lang="en">${esc(q.example)}</p></div>` : "";
+}
+function senseNote(q) {
+  const base=familiarMeaning(q);
+  if (!base) return "";
+  return `<dl class="word-senses"><div><dt>${bilingual("Familiar meaning","기본 뜻")}</dt><dd>${esc(base.en)}${korean(base.ko)}</dd></div>
+    <div><dt>${bilingual("In this example","이 예문의 뜻")}</dt><dd>${esc(q.meaning)}${korean(q.ko.term)}</dd></div></dl>`;
 }
 function frequencyHelp() {
   return `<details class="frequency-help"><summary>${bilingual("How frequency is estimated","빈도 분류 기준")}</summary>
@@ -527,6 +546,7 @@ function phrasebookPage() {
       <div class="chips" role="group" aria-label="${bilingual("Phrase collections","표현집 모음")}">${chips("library","sources",counts,phrasebookCollections)}</div>
       <div class="phrasebook-collection-actions">
         <button class="choice-chip" type="button" id="library-sources" title="${bilingual("Choose collections","학습 모음 선택")}" aria-haspopup="dialog" data-act="edit-options" data-area="library" data-field="sources">${esc(collectionLabel)}${otherCollections.length > 1 ? ` <small>${otherCollections.length}</small>` : ""}${icon("chevron",14)}</button>
+        <a class="choice-chip advanced-words-link" href="#phrasebook/advanced-words" ${prefs.library.levels.join()==="advanced" && prefs.library.types.join()==="word" && !prefs.library.sources.length && !library.search && Object.keys(emptyContentFilters).every(k=>["levels","types"].includes(k)||!prefs.library[k]?.length)?'aria-current="true"':""}>${bilingual("Advanced words only","고급 단어만")} · ${number.format(advancedWordCount)}</a>
         <a class="phrasebook-study-list" id="phrasebook-study-list" href="#phrasebook/study-list" ${studyListActive ? 'aria-current="true"' : ""}>${icon("list",18)}${bilingual("Study list","학습 목록")} <span id="study-list-count">${number.format(counts["study-list"])}</span></a>
         <a class="choice-chip phrasebook-planner" href="#review" aria-label="${bilingual("Review planner","복습 플래너")}" title="${bilingual("Review planner","복습 플래너")}">${icon("calendar",17)}<span>${bilingual("Review planner","복습 플래너")}</span></a>
       </div>
@@ -560,9 +580,10 @@ function searchableEntry(q) {
   if (entrySearchData.has(q.id)) return entrySearchData.get(q.id);
   const term = normalize(q.term), headword = libraryHeadword(term), termKo = normalize(q.ko.term);
   const variants = (q.contexts || []).map(id => byId[id]);
-  const fields = [term,...variants.flatMap(v => [v.term,v.ko.term,v.example,v.ko.example]),q.meaning,q.ko.meaning,termKo,q.example,q.ko.example,q.samples?.[1]?.example,
+  const familiar=familiarMeaning(q);
+  const fields = [term,familiar?.en,familiar?.ko,...variants.flatMap(v => [v.term,v.ko.term,v.example,v.ko.example]),q.meaning,q.ko.meaning,termKo,q.example,q.ko.example,q.samples?.[1]?.example,
     q.samples?.[1]?.translation,q.usage,q.ko.usage,q.tone?.reply,q.tone?.replyKo,...topics[q.topic].slice(0,2),...(situations[q.situation] || []),...(conversationGoals[q.move] || [])].filter(Boolean);
-  const data = {term,headword,termKo,text:normalize(fields.join(" ")),heads:[term,headword,termKo,...variants.map(v=>v.term)].map(searchKey),
+  const data = {term,headword,termKo,text:normalize(fields.join(" ")),heads:[term,headword,termKo,familiar?.ko,...variants.map(v=>v.term)].filter(Boolean).map(searchKey),
     definition:searchKey([q.meaning,q.ko.meaning,termKo].join(" ")),folded:fields.map(searchKey).join("\n")};
   entrySearchData.set(q.id,data);
   return data;
@@ -717,14 +738,14 @@ function replyAction(q,index = 0) {
 }
 function phraseCard(q,picked,recall) {
   const rating = getCardRatings().get(q.id);
-  const meaning = `<p class="phrase-meaning">${esc(q.meaning)}${recall || q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p>
+  const meaning = `${senseNote(q) || `<p class="phrase-meaning">${esc(q.meaning)}${recall || q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p>`}
       <div class="phrase-example">${exampleMarkup(q)}${listenControl(q)}</div>
       ${toneComparison(q)}${replyAction(q)}${recordedAudio({id:q.id,form:"listen-line"})?`<button class="text-button" data-act="start" data-kind="shadowing" data-id="${esc(q.id)}">${icon("headphones",15)}${bilingual("Shadow this exchange","이 대화 섀도잉")}</button>`:""}
       ${mistakeDetails(q)}${contextExamples(q)}${q.samples?.[1] ? `<details class="usage-details"><summary>${q.usage ? bilingual("Another example & usage note","추가 예문과 쓰임새") : bilingual("Another example","추가 예문")}</summary><div class="phrase-example">${exampleMarkup(inContext(q,1))}${listenControl(q,1)}</div>${replyAction(q,1)}${q.usage ? `<p class="usage-note">${esc(q.usage)}${korean(q.ko.usage)}</p>` : ""}</details>` : ""}`;
   return `<article class="phrase-card ${q.mode}" data-entry="${q.id}">
     <div class="phrase-top"><span class="phrasebook-kind">${bilingual(...entryTypes[q.type].badge)}</span><div class="phrase-card-actions">${studyListControl(q,picked.has(q.id))}${saveControl(q,true)}</div></div>
     <div class="phrase-mastery">${trainingUI.badge(q.id)}<button class="text-button" data-act="start" data-kind="personal" data-id="${q.id}">${bilingual("Use it in a sentence","내 문장으로 말하기")}</button></div>
-    <div class="phrase-term"><h2 tabindex="-1"><span lang="en">${esc(q.term)}</span>${recall ? "" : korean(q.ko.term)}</h2>${pronounceControl(q)}</div>
+    <div class="phrase-term"><h2 tabindex="-1"><span lang="en">${esc(q.term)}</span>${recall ? "" : korean(familiarMeaning(q)?.ko || q.ko.term)}</h2>${pronounceControl(q)}</div>
     <div class="entry-meta">${esc(bilingual(...levels[q.level]))} <i>·</i> ${esc(bilingual(...topics[q.topic].slice(0,2)))} ${browseOrder()?.by === "frequency" ? observedFrequency(q) : frequencyTag(q)}</div>
     ${recall ? `<details class="phrase-reveal" data-reveal="${q.id}" ${library.openCards.has(q.id) ? "open" : ""}><summary>${bilingual("Meaning & example","뜻과 예문")}${icon("chevron",15)}</summary><div class="phrase-answer">${meaning}</div></details>` : `<div class="phrase-answer">${meaning}</div>`}
     ${rating ? `<p class="entry-review">${icon("cards",14)}${esc(cardStatus(rating))}</p>` : ""}
@@ -819,8 +840,8 @@ function cardSession(s) {
     <div class="question-position"><span>Card <b>${index + 1}</b> of ${number.format(s.cards.length)}</span><span>${esc(bilingual(...levels[q.level]))} · ${esc(bilingual(...topics[q.topic].slice(0,2)))}</span></div>
     <progress class="long-progress" value="${index}" max="${s.cards.length}" aria-label="Flashcard progress"></progress>
     <section class="study-card ${s.revealed ? "revealed" : ""}" aria-label="Flashcard"><div class="card-top"><span class="type-label ${q.mode}"><span></span>${bilingual(...entryTypes[q.type].badge)}</span>${frequencyTag(q)}${saveControl(q,true,!s.revealed)}</div>
-      <div class="flash-word"><span class="eyebrow">${promptLanguage}</span><h2 lang="${fromKorean ? "ko" : "en"}">${esc(front)}</h2>${tools}</div>
-      ${s.revealed ? `<div class="card-answer" aria-live="polite"><span class="eyebrow">${answerLanguage}</span><h3 lang="${fromKorean ? "en" : "ko"}">${esc(back)}</h3><p>${esc(q.meaning)}${q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p>
+      <div class="flash-word"><span class="eyebrow">${promptLanguage}</span><h2 lang="${fromKorean ? "ko" : "en"}">${esc(front)}</h2>${tools}</div>${!fromKorean && !s.revealed ? contextCue(q) : ""}
+      ${s.revealed ? `<div class="card-answer" aria-live="polite"><span class="eyebrow">${answerLanguage}</span><h3 lang="${fromKorean ? "en" : "ko"}">${esc(back)}</h3>${senseNote(q) || `<p>${esc(q.meaning)}${q.ko.meaning !== q.ko.term ? korean(q.ko.meaning) : ""}</p>`}
         <div class="phrase-example">${exampleMarkup(q)}${listenControl(q)}</div>${toneComparison(q)}</div>` : ""}
       <div class="turn-card"><button type="button" class="button subtle" data-act="flip">${icon("retry",16)}${s.revealed ? bilingual("Show front","앞면 보기") : bilingual("Show answer","정답 보기")}</button></div>
     </section><div class="card-ratings"><button type="button" class="rate-again" data-act="rate" data-value="learning">${icon("retry",17)}${bilingual("Study again","다시 볼래요")}</button><button type="button" class="rate-known" data-act="rate" data-value="known">${icon("check",17)}${bilingual("Know it","알아요")}</button></div>
@@ -946,7 +967,7 @@ function sceneText(q,item,practiceCue = false) {
         ${showCue ? `<p${toggle ? ' id="reply-cue"' : ""} lang="ko">${esc(q.scene)}</p>` : `<span id="reply-cue" hidden></span><p class="open-reply">${bilingual("Answer your partner in your own words.","자신의 말로 상대방에게 답해 보세요.")}</p>`}</div></div>`;
   }
   if (item.form === "tone") return `<div class="tone-partner">${partnerTurn(q,item)}</div>`;
-  if (Object.hasOwn(wordFormats,item.form)) return `<p class="quiz-term" lang="${item.form === "ko-en" ? "ko" : "en"}">${esc(q.scene)}</p>`;
+  if (Object.hasOwn(wordFormats,item.form)) return `<p class="quiz-term" lang="${item.form === "ko-en" ? "ko" : "en"}">${esc(q.scene)}</p>${["en-ko","definition"].includes(item.form)?contextCue(q):""}`;
   if (item.form === "contrast") {
     const other = inContext(byId[item.peers[0]],item.peerSamples?.[0]);
     return [q,other].map((entry,i) => `<p class="scene-line"><span class="line-no">${i+1}</span><span>${markedLine(entry)}${korean(entry.ko.example)}</span></p>`).join("");
@@ -957,6 +978,7 @@ function sceneText(q,item,practiceCue = false) {
 }
 function reasoning(q,item,answer) {
   if (item.form==="nuance") return lab.comparison(item.id);
+  if (familiarMeaning(q) && ["en-ko","ko-en","definition","listen-word"].includes(item.form)) return senseNote(q);
   if (item.form === "sentence") return "";
   const translatedNote = isTranslation(item.form) && q.ko.note === q.ko.term ? "" : korean(q.ko.note);
   let html = item.form === "definition" && !q.usage ? "" : `<p>${esc(q.note)}${translatedNote}</p>`;
@@ -1213,7 +1235,7 @@ function openOptions(button) {
     const searchable = allowed.length > 10;
     const counts = field === "sources" ? collectionCounts() : null;
     const filterLabel = field === "topics" ? bilingual("Find a topic","주제 검색") : bilingual("Search options","옵션 검색");
-    body = `<p class="dialog-help">${field === "tones" ? bilingual("Choose one or more tones for the alternate reply.","다른 대답에서 연습하고 싶은 말투를 하나 이상 골라 보세요.") : bilingual("Choose one or more.","여러 개를 고를 수 있어요.")}</p>${field === "frequencies" ? frequencyHelp() : ""}
+    body = `<p class="dialog-help">${field === "tones" ? bilingual("Choose one or more tones for the alternate reply.","다른 대답에서 연습하고 싶은 말투를 하나 이상 골라 보세요.") : bilingual("Choose one or more.","여러 개를 고를 수 있어요.")}</p>${field === "frequencies" ? frequencyHelp() : field==="levels" ? levelHelp() : ""}
       ${searchable ? `<label class="search-field option-search">${icon("search",18)}<input type="search" id="option-search" autocomplete="off" placeholder="${filterLabel}" aria-label="${filterLabel}" aria-controls="dialog-options"></label><p class="option-empty" id="option-empty" role="status" hidden>${bilingual("No options match","검색과 일치하는 옵션이 없어요")}</p>` : ""}
       <div class="dialog-shortcuts"><button type="button" class="choice-chip" data-act="all-options" aria-pressed="${!current.length}">${esc(allLabel(field))}</button>
       ${field === "types" ? corePreset(current,area) : ""}${both ? `<button type="button" class="choice-chip" data-act="translation-pair" aria-pressed="${current.join("+") === "en-ko+ko-en"}">${bilingual("Both directions","양방향 번역")}</button>` : ""}</div>
@@ -1308,6 +1330,11 @@ function applyLibraryRoute() {
     const entry = byId[canonicalId(topic)];
     library.search = entry.term; library.searchOrder = null; library.limit = phrasePageSize;
     setOptions("library",{...emptyContentFilters,sources:[],types:[entry.type]});
+    window.history.replaceState(null,"","#phrasebook"); return;
+  }
+  if (route==="phrasebook" && source==="advanced-words") {
+    library.search=""; library.searchOrder=null; library.limit=phrasePageSize;
+    setOptions("library",{...emptyContentFilters,sources:[],levels:["advanced"],types:["word"]});
     window.history.replaceState(null,"","#phrasebook"); return;
   }
   const typeLinks = {words:["word"],idioms:["idiom"],core:["word","idiom"]};

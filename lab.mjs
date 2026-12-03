@@ -1,8 +1,8 @@
-import {byId,canonicalId,isListening,questions} from "./catalog.mjs?v=23";
-import {makeItem,seeded,shuffle} from "./exercises.mjs?v=23";
-import {koreanStudyDay,learningEvents} from "./retention.mjs?v=23";
-import {recordedIds} from "./listening-lessons.mjs?v=23";
-import {trios,trioFor} from "./nuances.mjs?v=23";
+import {byId,canonicalId,isListening,questions} from "./catalog.mjs?v=24";
+import {makeItem,seeded,shuffle} from "./exercises.mjs?v=24";
+import {koreanStudyDay,learningEvents} from "./retention.mjs?v=24";
+import {recordedIds} from "./listening-lessons.mjs?v=24";
+import {trios,trioFor} from "./nuances.mjs?v=24";
 
 export const labels = {
   coach:["AI writing coach","AI 문장 코치"],chat:["Free conversation","AI 자유 대화"],

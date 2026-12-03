@@ -1,7 +1,7 @@
 import { questions as scenarios, modes } from "./lessons.mjs";
-import everyday from "./content-everyday.mjs?v=5";
+import everyday from "./content-everyday.mjs?v=24";
 import outside from "./content-outside.mjs?v=5";
-import people from "./content-people.mjs?v=5";
+import people from "./content-people.mjs?v=24";
 import scenarioKorean from "./legacy-ko.mjs?v=5";
 import moreEveryday from "./more-everyday.mjs?v=5";
 import moreOutside from "./more-outside.mjs?v=5";
@@ -42,6 +42,7 @@ import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=1
 import conversationSkills from "./conversation-skills.mjs?v=18";
 import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
 import naturalReplies from "./natural-replies.mjs?v=20";
+import {vocabularyLevel} from "./vocabulary-levels.mjs?v=24";
 import realLifeTalk from "./real-life-talk.mjs?v=23";
 import activeWords from "./active-words.mjs?v=22";
 import everydaySpeaking from "./everyday-speaking.mjs?v=21";
@@ -332,6 +333,12 @@ const usage = new Map(usageFrequency.trim().split("\n").map(line => line.split("
 for (const entry of allEntries) {
   entry.type ??= newIdioms.has(entry.id) ? "idiom" : entryType(entry);
   entry.mode = entryTypes[entry.type].mode;
+  // The original pack band is part of the permanent ID. Regrade before building
+  // any pools, without changing bookmarks, audio keys or historical decks.
+  entry.packLevel = entry.level;
+  if (entry.mode === "vocabulary") {
+    entry.level = vocabularyLevel(entry.term) ?? (entry.packLevel === "advanced" ? "upper" : entry.packLevel);
+  }
   // All numeric grades, including those embedded in newer packs, use the same
   // CC BY-SA 4.0 OpenSubtitles ranks credited in usage-frequency.mjs.
   const value = entry.usageCode ?? usage.get(entry.term);

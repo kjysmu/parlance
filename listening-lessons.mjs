@@ -1,4 +1,4 @@
-import { isListening } from "./catalog.mjs?v=23";
+import { isListening } from "./catalog.mjs?v=24";
 
 import recordings from "./listening-recordings.mjs?v=23";
 

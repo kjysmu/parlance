@@ -1,6 +1,7 @@
-import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=23";
-import { questionFor } from "./exercises.mjs?v=23";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=23";
+import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=24";
+import { questionFor } from "./exercises.mjs?v=24";
+import {needsContext} from "./word-senses.mjs?v=24";
+import { dailyGoal, examFocus, examResult, testedLevel } from "./journey.mjs?v=24";
 import { icon } from "./icons.mjs?v=15";
 
 function journeyViews({t,esc,date}) {
@@ -51,8 +52,8 @@ function journeyViews({t,esc,date}) {
     const item = a.deck[a.index], q = questionFor(item), typed = item.form === "recall", length = a.deck.length;
     const focused = a.kind === "checkpoint", last = a.index + 1 === length;
     const scene = item.form === "meaning" ? `${esc(q.before)}<mark>${esc(q.surface)}</mark>${esc(q.after)}` : esc(q.scene);
-    const prompt = audio || `<div class="situation"><span class="eyebrow">${item.form==="nuance"?t("Meaning and tone","의미와 말투"):t(...levels[q.level])+" · "+t(...topics[q.topic].slice(0,2))}</span>
-      <p class="scene" lang="${item.form === "ko-en" ? "ko" : "en"}">${scene}</p>${typed ? `<p class="meaning-cue">${esc(q.meaning)}<span class="ko-text" lang="ko">${esc(q.ko.term)}</span></p>` : ""}</div>`;
+    const prompt = audio || `<div class="situation"><span class="eyebrow">${item.form==="nuance"?t("Meaning and tone","의미와 말투"):t(...levels[testedLevel(a,a.index)])+" · "+t(...topics[q.topic].slice(0,2))}</span>
+      <p class="scene" lang="${item.form === "ko-en" ? "ko" : "en"}">${scene}</p>${["definition","en-ko"].includes(item.form) && needsContext(q)?`<p class="word-context" lang="en">${esc(q.example)}</p>`:""}${typed ? `<p class="meaning-cue">${esc(q.meaning)}<span class="ko-text" lang="ko">${esc(q.ko.term)}</span></p>` : ""}</div>`;
     const options = typed ? `<label for="written-answer" class="writing-label">${t("Your English answer","내 영어 답")}</label><input id="written-answer" class="written-answer" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(a.draft)}">` :
       `<div class="options">${item.order.map((choice,i) => `<label class="option"><input type="radio" name="choice" value="${choice}" ${a.selected === choice ? "checked" : ""}><span class="option-letter">${"ABCD"[i]}</span><span class="option-text" lang="${item.form === "en-ko" || audio ? "ko" : "en"}">${esc(q.options[choice])}</span></label>`).join("")}</div>`;
     return `<div class="study-shell" data-session="${esc(a.id)}" data-index="${a.index}">
