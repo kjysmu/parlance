@@ -1,13 +1,13 @@
-import { advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=19";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=19";
+import { advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, naturalReplyIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=20";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=20";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=19";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=20";
 import { createProfileStore, studyListPrefix } from "./profile-store.mjs?v=16";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=19";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=19";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=19";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=20";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=20";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=20";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=19";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=20";
 
 const dayMs = 86400000;
 let storage;
@@ -91,7 +91,7 @@ export function setActivity(area,mode) {
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
 export const phraseCollections = {
-  "everyday-roleplay":roleplayIds, "conversation-skills":conversationSkillIds, "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
+  "natural-replies":naturalReplyIds, "everyday-roleplay":roleplayIds, "conversation-skills":conversationSkillIds, "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
   essentials:essentialsIds, recordings:recordedIds, tone:toneIds
 };
 export const optionIds = {

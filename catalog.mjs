@@ -41,6 +41,7 @@ import advancedWordbank from "./advanced-wordbank.mjs?v=16";
 import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=17";
 import conversationSkills from "./conversation-skills.mjs?v=18";
 import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
+import naturalReplies from "./natural-replies.mjs?v=20";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
 
 export { modes,entryTypes };
@@ -132,7 +133,21 @@ export const roleplayScenes = {
   support:["Supporting a friend","친구의 고민에 답하기"], tension:["Awkward conversations","불편한 이야기 꺼내기"],
   workload:["Sharing the workload","함께 일 나누기"], expenses:["Talking about costs","생활비 조율하기"]
 };
-export const conversationGoals = {...conversationMoves,...roleplayScenes};
+const replySituations = {
+  flow:["Keeping a conversation going","자연스럽게 말 이어 가기"],
+  hedging:["How sure are you?","확신의 정도 표현하기"],
+  repairing:["Correcting yourself","말을 고쳐서 설명하기"],
+  inclusion:["Including others","모임에서 어울리기"],
+  tact:["Saying no tactfully","부드럽게 선 긋기"],
+  reactions:["Reacting to news","소식에 반응하기"],
+  updates:["Catching up","근황 주고받기"],
+  household:["Sharing a home","같이 사는 생활"],
+  errands:["Running errands","일상 볼일 보기"]
+};
+export const conversationSets = {
+  "natural-replies":replySituations, "everyday-roleplay":roleplayScenes, "conversation-skills":conversationMoves
+};
+export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations};
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
   "en-ko": ["English → 한국어"],
@@ -255,11 +270,13 @@ const advancedUpdate = parsePack(advancedWordbank);
 const situationEntries = parsePack(situationWordbank);
 const conversationEntries = parsePack(conversationSkills,"move");
 const roleplayEntries = parsePack(everydayRoleplay,"move");
+const replyEntries = parsePack(naturalReplies,"move");
+export const naturalReplyIds = new Set(replyEntries.map(q => q.id));
 export const roleplayIds = new Set(roleplayEntries.map(q => q.id));
 export const conversationSkillIds = new Set(conversationEntries.map(q => q.id));
 export const everydaySituationIds = new Set(situationEntries.map(q => q.id));
 export const situationDecks = Object.fromEntries(Object.keys(situations).map(id => [id,situationEntries.filter(q => q.situation === id).map(q => q.id)]));
-const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries];
+const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries];
 export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));
 export const thisUpdateIds = new Set(thisUpdate.map(q => q.id));
@@ -302,7 +319,7 @@ for (const row of [mergedHeads,situationVariants].join("\n").trim().split("\n").
 export const canonicalId = id => merged.get(id) ?? id;
 export const lexicon = packed.filter(q => !merged.has(q.id));
 export const questions = allEntries.filter(q => !merged.has(q.id));
-export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries].map(q => canonicalId(q.id)));
+export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries].map(q => canonicalId(q.id)));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }

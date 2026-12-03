@@ -255,7 +255,7 @@
   .phrasebook-hero::before { inset-inline-start: 14%; opacity: .36; }
   .phrasebook-intro p { max-width: 19rem; }
   .phrasebook-collections { padding-block: .7rem; gap: .55rem; }
-  .phrasebook-collections > .chips { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); width: 100%; gap: .35rem; }
+  .phrasebook-collections > .chips { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: .35rem; }
   .phrasebook-collections > .chips .choice-chip { min-width: 0; padding-inline: .15rem; text-align: center; font-size: .8125rem; }
   .phrasebook-collections > .chips .choice-chip :is(.icon, small) { display: none; }
   .phrasebook-collections .choice-chip { padding-inline: .65rem; }
