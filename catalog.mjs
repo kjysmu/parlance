@@ -42,6 +42,7 @@ import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=1
 import conversationSkills from "./conversation-skills.mjs?v=18";
 import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
 import naturalReplies from "./natural-replies.mjs?v=20";
+import everydaySpeaking from "./everyday-speaking.mjs?v=21";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
 
 export { modes,entryTypes };
@@ -144,10 +145,26 @@ const replySituations = {
   household:["Sharing a home","같이 사는 생활"],
   errands:["Running errands","일상 볼일 보기"]
 };
+const speakingSituations = {
+  energy:["Energy and mood","컨디션과 기분"],
+  choices:["Making a tough choice","어려운 결정 내리기"],
+  messages:["Calls and messages","전화와 메시지"],
+  meals:["Eating together","같이 식사하기"],
+  renting:["Homes and neighbors","집과 이웃"],
+  road:["Getting around","운전과 이동"],
+  trust:["Trust and gossip","신뢰와 소문"],
+  apologies:["Making things right","사과하고 관계 풀기"],
+  praise:["Giving credit","칭찬과 공로 인정"],
+  worktalk:["Work priorities","업무 우선순위"],
+  spending:["Deciding what to buy","소비와 예산"],
+  downtime:["Time off","취미와 여가"]
+};
 export const conversationSets = {
+  "everyday-speaking":speakingSituations,
   "natural-replies":replySituations, "everyday-roleplay":roleplayScenes, "conversation-skills":conversationMoves
 };
-export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations};
+export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations,...speakingSituations};
+export const hasDialoguePair = q => Boolean(q.samples?.[0]?.dialogue && q.samples[1]?.dialogue);
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
   "en-ko": ["English → 한국어"],
@@ -271,12 +288,15 @@ const situationEntries = parsePack(situationWordbank);
 const conversationEntries = parsePack(conversationSkills,"move");
 const roleplayEntries = parsePack(everydayRoleplay,"move");
 const replyEntries = parsePack(naturalReplies,"move");
+const speakingEntries = parsePack(everydaySpeaking,"move");
+export const everydaySpeakingIds = new Set(speakingEntries.map(q => q.id));
 export const naturalReplyIds = new Set(replyEntries.map(q => q.id));
 export const roleplayIds = new Set(roleplayEntries.map(q => q.id));
 export const conversationSkillIds = new Set(conversationEntries.map(q => q.id));
 export const everydaySituationIds = new Set(situationEntries.map(q => q.id));
 export const situationDecks = Object.fromEntries(Object.keys(situations).map(id => [id,situationEntries.filter(q => q.situation === id).map(q => q.id)]));
-const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries];
+const recentEntries = [...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries,...speakingEntries];
+const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...recentEntries];
 export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));
 export const thisUpdateIds = new Set(thisUpdate.map(q => q.id));
@@ -319,7 +339,7 @@ for (const row of [mergedHeads,situationVariants].join("\n").trim().split("\n").
 export const canonicalId = id => merged.get(id) ?? id;
 export const lexicon = packed.filter(q => !merged.has(q.id));
 export const questions = allEntries.filter(q => !merged.has(q.id));
-export const latestIds = new Set([...latest,...essentials,...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries].map(q => canonicalId(q.id)));
+export const latestIds = new Set([...latest,...essentials,...recentEntries].map(q => canonicalId(q.id)));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();
 export function groupKey(topic, level, mode) { return [topic,level,mode].join("/"); }

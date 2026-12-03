@@ -1,4 +1,4 @@
-import {seeded, shuffle} from "./exercises.mjs?v=20";
+import {seeded, shuffle} from "./exercises.mjs?v=21";
 
 export function createPhrasebookOrder(entries,spokenCounts = {}) {
   let cachedSeed, deck, frequencyDeck;
