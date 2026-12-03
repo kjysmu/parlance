@@ -42,7 +42,8 @@ import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=1
 import conversationSkills from "./conversation-skills.mjs?v=18";
 import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
 import naturalReplies from "./natural-replies.mjs?v=20";
-import {vocabularyLevel} from "./vocabulary-levels.mjs?v=24";
+import {headword,vocabularyLevel} from "./vocabulary-levels.mjs?v=25";
+import advancedDaily from "./advanced-daily.mjs?v=25";
 import realLifeTalk from "./real-life-talk.mjs?v=23";
 import activeWords from "./active-words.mjs?v=22";
 import everydaySpeaking from "./everyday-speaking.mjs?v=21";
@@ -175,12 +176,27 @@ const realLifeTopics = {
   "real-judgment":["Expressing an opinion","의견과 판단"],
   "real-timing":["Timing and plans","시간과 일정"]
 };
+const advancedDailyTopics = {
+  "fluent-people":["Reading people","성격과 태도"],
+  "fluent-feelings":["Putting feelings into words","미묘한 감정"],
+  "fluent-conflict":["Handling disagreements","의견 충돌"],
+  "fluent-talk":["How something sounded","말투와 반응"],
+  "fluent-judgment":["Weighing an argument","의견과 근거"],
+  "fluent-work":["Decisions at work","직장과 의사 결정"],
+  "fluent-money":["Costs and agreements","돈과 계약"],
+  "fluent-life":["Everyday mishaps","일상의 돌발 상황"],
+  "fluent-social":["Social dynamics","인간관계"],
+  "fluent-health":["Energy and recovery","몸 상태와 회복"],
+  "fluent-change":["Plans and setbacks","계획과 차질"],
+  "fluent-opinions":["Describing experiences","경험과 감상"]
+};
 export const conversationSets = {
+  "advanced-daily":advancedDailyTopics,
   "real-life-talk":realLifeTopics,
   "everyday-speaking":speakingSituations,
   "natural-replies":replySituations, "everyday-roleplay":roleplayScenes, "conversation-skills":conversationMoves
 };
-export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations,...speakingSituations,...realLifeTopics};
+export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations,...speakingSituations,...realLifeTopics,...advancedDailyTopics};
 export const hasDialoguePair = q => Boolean(q.samples?.[0]?.dialogue && q.samples[1]?.dialogue);
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
@@ -305,6 +321,8 @@ const situationEntries = parsePack(situationWordbank);
 const conversationEntries = parsePack(conversationSkills,"move");
 const roleplayEntries = parsePack(everydayRoleplay,"move");
 const replyEntries = parsePack(naturalReplies,"move");
+const fluentEntries = parsePack(advancedDaily,"move");
+export const fluentIds = new Set(fluentEntries.map(q=>q.id));
 const realEntries = parsePack(realLifeTalk,"move");
 export const realTalkIds = new Set(realEntries.map(q=>q.id));
 const activeEntries = parsePack(activeWords,"move");
@@ -316,7 +334,7 @@ export const roleplayIds = new Set(roleplayEntries.map(q => q.id));
 export const conversationSkillIds = new Set(conversationEntries.map(q => q.id));
 export const everydaySituationIds = new Set(situationEntries.map(q => q.id));
 export const situationDecks = Object.fromEntries(Object.keys(situations).map(id => [id,situationEntries.filter(q => q.situation === id).map(q => q.id)]));
-const recentEntries = [...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries,...speakingEntries,...realEntries];
+const recentEntries = [...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries,...speakingEntries,...realEntries,...fluentEntries];
 const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...recentEntries];
 export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));
@@ -366,6 +384,26 @@ for (const row of [mergedHeads,situationVariants].join("\n").trim().split("\n").
 export const canonicalId = id => merged.get(id) ?? id;
 export const lexicon = packed.filter(q => !merged.has(q.id));
 export const questions = allEntries.filter(q => !merged.has(q.id));
+
+// A practical starting set across packs. Select for conversational usefulness,
+// then check for attestation in speech or subtitles (see vocabulary-levels tests).
+const conversationPicks = new Set(`
+feasible rapport understatement resentment culprit banter lapse hindsight temperament tact
+ambivalent recoup expedite defer cumbersome wary versatile replenish erratic strenuous
+accountability discreet plausible adamant resourceful restraint waive remorse patronizing evasive
+repercussion rectify alienate reconcile scapegoat credibility tangible apprehensive salvage meticulous
+elaborate abrasive lenient poignant viable lethargic resonate resent reminisce exorbitant
+undermine susceptible resilient pertinent fabricate conscientious pretentious alleviate compelling impeccable
+superficial provoke oblivious detrimental belittle prudent gullible tedious gauge dubious
+contemplate obnoxious smug uncanny prone conclusive presume mundane convoluted demeanor
+aggravate backlash callous complacent ludicrous qualms loophole riveting quandary unnerving
+knack fickle skewed hypocritical dwindle sabotage overstate flabbergasted leery exacerbate
+stigma debacle mayhem shortchange preposterous self-serving overcompensate euphemism connotation leeway
+disgruntled apathy ostracized sedentary incremental hypocrisy blatant cynical irate dismal
+`.trim().split(/\s+/));
+export const everydayAdvancedIds = new Set(questions.filter(q =>
+  q.type === "word" && q.level === "advanced" && conversationPicks.has(headword(q.term))
+).map(q => q.id));
 export const latestIds = new Set([...latest,...essentials,...recentEntries].map(q => canonicalId(q.id)));
 export const toneIds = new Set(lexicon.filter(q => q.tone).map(q => q.id));
 export const groups = new Map();

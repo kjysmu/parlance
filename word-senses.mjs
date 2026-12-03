@@ -1,4 +1,4 @@
-import {headword} from "./vocabulary-levels.mjs?v=24";
+import {headword} from "./vocabulary-levels.mjs?v=25";
 
 // Keep the original sense, examples and answers on existing cards. Supply a
 // familiar meaning alongside that sense, and context before English prompts.

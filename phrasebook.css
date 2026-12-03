@@ -45,6 +45,17 @@
 .phrasebook-search input::placeholder { color: #535e53; opacity: 1; }
 .phrasebook-search:focus-within { outline-color: #b8e8c8; }
 
+.advanced-guide {
+  margin-top: .85rem;
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  background: var(--phrasebook-tint);
+  line-height: 1.55;
+  font-size: .925rem;
+}
+.advanced-guide p { margin: 0; }
+.advanced-guide nav { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; margin-top: .25rem; }
+.advanced-guide a { color: inherit; font-weight: 650; padding-block: .35rem; text-decoration: underline; text-underline-offset: .2em; }
 .conversation-goals { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .conversation-goals h2 { margin: 0 0 .55rem; font: 650 1.1rem/1.35 var(--sans); }
 .conversation-goals .chips { gap: .4rem; }

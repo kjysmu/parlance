@@ -1,4 +1,4 @@
-import {byId,questions} from "./catalog.mjs?v=24";
+import {byId,questions} from "./catalog.mjs?v=25";
 import {icon} from "./icons.mjs?v=15";
 
 export function retentionViews({t,esc,shortDate,weekday,showKorean}) {

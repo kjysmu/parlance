@@ -1,4 +1,4 @@
-import {questions} from "./catalog.mjs?v=24";
+import {questions} from "./catalog.mjs?v=25";
 
 // Each trio contrasts three intentions. The prompt describes an intention without giving away the word.
 const rows = `

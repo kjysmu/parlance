@@ -1,9 +1,9 @@
-import {equivalentGroup} from "./word-senses.mjs?v=24";
-import {nuanceQuestion} from "./nuances.mjs?v=24";
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=24";
+import {equivalentGroup} from "./word-senses.mjs?v=25";
+import {nuanceQuestion} from "./nuances.mjs?v=25";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=25";
 
 import {speakingPrompt} from "./scenes.mjs?v=22";
-import {adaptiveEntries} from "./adaptive.mjs?v=24";
+import {adaptiveEntries} from "./adaptive.mjs?v=25";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];

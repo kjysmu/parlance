@@ -1,17 +1,17 @@
-import {weeklyKey,weeklyDeck,nuanceDeck,shadowDeck,targetedItems} from "./lab.mjs?v=24";
-import {trioFor} from "./nuances.mjs?v=24";
+import {weeklyKey,weeklyDeck,nuanceDeck,shadowDeck,targetedItems} from "./lab.mjs?v=25";
+import {trioFor} from "./nuances.mjs?v=25";
 import {contextKey,turns,storyById,situations as speakingTasks} from "./scenes.mjs?v=22";
-import {masteryFrom,stageFor,stages,trainingDeck as buildTraining,storyDeck,personalItem,planSizes} from "./active.mjs?v=24";
-import { realTalkIds,activeWordIds,advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, everydaySpeakingIds, hasDialoguePair, naturalReplyIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=24";
-import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=24";
+import {masteryFrom,stageFor,stages,trainingDeck as buildTraining,storyDeck,personalItem,planSizes} from "./active.mjs?v=25";
+import { everydayAdvancedIds,fluentIds,realTalkIds,activeWordIds,advancedUpdateIds, byId, canonicalId, conversationGoals, conversationSkillIds, everydaySpeakingIds, hasDialoguePair, naturalReplyIds, roleplayIds, entryTypes, essentialsIds, everydaySituationIds, formats, frequencies, groupKey, groups, isListening, latestIds, listeningFormats, toneIds, levels, modes, newArrivalIds, newWordsIds, thisUpdateIds, questionForms, questions, situations, tones, topics, wordFormats } from "./catalog.mjs?v=25";
+import { dailyItems, inContext, makeItem, matchesRecall, shuffle, supportsForm, topicOfDay } from "./exercises.mjs?v=25";
 
-import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=24";
+import {adaptiveEntries,balancedEntries,practiceStage,setSize} from "./adaptive.mjs?v=25";
 import { createProfileStore, studyListPrefix } from "./profile-store.mjs?v=23";
-import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=24";
-import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=24";
-import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=24";
+import { listeningLessons, recordedIds } from "./listening-lessons.mjs?v=25";
+import { buildExam, examFocus, examResult, isAssessment } from "./journey.mjs?v=25";
+import { checkpointDeck, readTargets, skillTracks, speakingFollowup, trainingDeck, validScore, validTrack } from "./skill-goals.mjs?v=25";
 
-import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=24";
+import { buildQuizMemory, buildReviewPlan, koreanStudyDay, reviewDeck, reviewSettings } from "./retention.mjs?v=25";
 
 const dayMs = 86400000;
 let storage;
@@ -99,7 +99,7 @@ export function setActivity(area,mode) {
   write("activity." + area,mode === "listening" ? "quiz" : mode);
 }
 export const phraseCollections = {
-  "real-life-talk":realTalkIds, "active-words":activeWordIds, "everyday-speaking":everydaySpeakingIds,
+  "advanced-picks":everydayAdvancedIds, "advanced-daily":fluentIds, "real-life-talk":realTalkIds, "active-words":activeWordIds, "everyday-speaking":everydaySpeakingIds,
   "natural-replies":naturalReplyIds, "everyday-roleplay":roleplayIds, "conversation-skills":conversationSkillIds, "everyday-scenes":everydaySituationIds, "advanced-update":advancedUpdateIds, "new-arrivals":newArrivalIds, "this-update":thisUpdateIds, latest:latestIds, "new-words":newWordsIds,
   essentials:essentialsIds, recordings:recordedIds, tone:toneIds
 };

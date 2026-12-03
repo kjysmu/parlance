@@ -1,4 +1,4 @@
-import {groupKey} from "./catalog.mjs?v=24";
+import {groupKey} from "./catalog.mjs?v=25";
 
 export function setSize(length,count) {
   return length === "all" ? count : Math.min(length,count);
