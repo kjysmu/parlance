@@ -1,6 +1,6 @@
-import { isListening } from "./catalog.mjs?v=22";
+import { isListening } from "./catalog.mjs?v=23";
 
-import recordings from "./listening-recordings.mjs?v=22";
+import recordings from "./listening-recordings.mjs?v=23";
 
 export const recordedIds = new Set(Object.keys(recordings));
 export const listeningLessons = {
@@ -213,7 +213,7 @@ export function recordedAudio(item) {
 export function listeningStats(attempts) {
   let byEar = 0, correctByEar = 0, withText = 0;
   for (const a of attempts) {
-    if (a.kind === "checkpoint" && !a.finished) continue;
+    if ((a.kind === "checkpoint" || a.kind === "weekly") && !a.finished) continue;
     a.answers.forEach((answer,i) => {
       if (!isListening(a.deck[i]?.form)) return;
       if (a.listenVia?.[i] === "audio") { byEar++; if (answer === 0) correctByEar++; }

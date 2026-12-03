@@ -1,7 +1,8 @@
-import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=22";
+import {nuanceQuestion} from "./nuances.mjs?v=23";
+import { byId, groupKey, groups, isListening, isTranslation, levels, lexicon, modes, normalize, questionForms, tones, topics, wordFormats } from "./catalog.mjs?v=23";
 
 import {speakingPrompt} from "./scenes.mjs?v=22";
-import {adaptiveEntries} from "./adaptive.mjs?v=22";
+import {adaptiveEntries} from "./adaptive.mjs?v=23";
 
 export function shuffle(items, random = Math.random) {
   const copy = [...items];
@@ -225,6 +226,7 @@ export function questionFor(item) {
   const entry = inContext(byId[item.id],item.sample);
   const q = item.form === "sentence" ? speakingPrompt(entry,item) : entry;
   if (!item.form) return q;
+  if (item.form==="nuance") return nuanceQuestion(q);
   if (item.form === "recall" && item.translate) {
     return {...q,form:item.form,translate:true,scene:q.ko.term,surface:q.term,options:[q.term],note:q.meaning,
       ask:"Type the English word or expression from the Phrasebook.",

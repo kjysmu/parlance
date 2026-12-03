@@ -1,9 +1,9 @@
-import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=22";
-import {inContext,makeItem} from "./exercises.mjs?v=22";
-import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=22";
-import {adaptiveEntries} from "./adaptive.mjs?v=22";
-import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=22";
-import {recordedIds} from "./listening-lessons.mjs?v=22";
+import {byId,canonicalId,levels,lexicon} from "./catalog.mjs?v=23";
+import {inContext,makeItem} from "./exercises.mjs?v=23";
+import {assessmentPicker,examResult,examSkillAt,isAssessment} from "./journey.mjs?v=23";
+import {adaptiveEntries} from "./adaptive.mjs?v=23";
+import {buildQuizMemory,koreanStudyDay} from "./retention.mjs?v=23";
+import {recordedIds} from "./listening-lessons.mjs?v=23";
 
 export const skillTracks = {
   overall:{label:["Overall","종합"],icon:"progress"},
@@ -21,7 +21,8 @@ export const validScore = n => Number.isInteger(n) && n >= 1 && n <= 100;
 export function readTargets(raw) {
   const scores = {};
   for (const key of trackIds) if (validScore(raw?.scores?.[key])) scores[key] = raw.scores[key];
-  return {scores,band:bands.includes(raw?.band) ? raw.band : null,
+  const weeklyScore=raw?.weeklyScore;
+  return {scores,...(Number.isInteger(weeklyScore) && weeklyScore>=40 && weeklyScore<=1000 && weeklyScore%40===0 ? {weeklyScore} : {}),band:bands.includes(raw?.band) ? raw.band : null,
     weeklyDays:Number.isInteger(raw?.weeklyDays) && raw.weeklyDays >= 1 && raw.weeklyDays <= 7 ? raw.weeklyDays : 3};
 }
 

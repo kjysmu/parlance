@@ -1,7 +1,7 @@
-import {byId,canonicalId,questions} from "./catalog.mjs?v=22";
-import {makeItem,seeded,shuffle} from "./exercises.mjs?v=22";
-import {learningEvents,koreanStudyDay} from "./retention.mjs?v=22";
-import {recordedIds} from "./listening-lessons.mjs?v=22";
+import {byId,canonicalId,questions} from "./catalog.mjs?v=23";
+import {makeItem,seeded,shuffle} from "./exercises.mjs?v=23";
+import {learningEvents,koreanStudyDay} from "./retention.mjs?v=23";
+import {recordedIds} from "./listening-lessons.mjs?v=23";
 import {contextKey,situations,storyById,turns} from "./scenes.mjs?v=22";
 
 export const stages = {
@@ -21,6 +21,7 @@ export const planSizes = [8,20,40];
 export function masteryFrom(attempts,sets) {
   const result = new Map();
   for (const e of learningEvents(attempts,sets)) {
+    if (e.item?.shadow) continue;
     const id = canonicalId(e.id);
     const row = result.get(id) || {stage:"learning",uses:new Map()};
     result.set(id,row);

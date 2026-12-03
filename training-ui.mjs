@@ -1,7 +1,7 @@
-import {activeWordIds} from "./catalog.mjs?v=22";
-import {stages,stageFor,trainingParts,planSizes} from "./active.mjs?v=22";
+import {activeWordIds} from "./catalog.mjs?v=23";
+import {stages,stageFor,trainingParts,planSizes} from "./active.mjs?v=23";
 import {stories,storyById,turns} from "./scenes.mjs?v=22";
-import {attempts,findAttempt,getMastery,stageCounts,todaysTraining,dateKey} from "./study.mjs?v=22";
+import {attempts,findAttempt,getMastery,stageCounts,todaysTraining,dateKey} from "./study.mjs?v=23";
 import {icon} from "./icons.mjs?v=15";
 
 const categories = {social:["Friends & family","친구와 가족"],errands:["Out and about","외출과 일상"],work:["Work & study","직장과 학업"]};

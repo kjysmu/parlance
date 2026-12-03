@@ -31,6 +31,7 @@ export default {
   "lex-airports-advanced-c-would-the-two-bookings-stay-linked": "airports-3d1559b76e7a3417",
   "lex-airports-advanced-c-would-we-be-giving-up-our-confirmed-seats": "airports-177b42fb1c3db959",
   "lex-airports-advanced-c-would-you-mind-if-we-let-them-off-first": "airports-7e7ca18a7fc53742",
+  "lex-airports-advanced-e-fight-your-way-through": "airports-259ca67c3c271bb1",
   "lex-airports-advanced-e-on-a-knife-edge": "airports-763cd9adc17ac4a5",
   "lex-airports-advanced-e-run-aground": "airports-130de9c9d009baaf",
   "lex-airports-advanced-v-detain": "airports-5f86fb32e4c16f39",
@@ -86,6 +87,7 @@ export default {
   "lex-airports-upper-c-would-you-mind-letting-me-out": "airports-12ffd265627f87a3",
   "lex-airports-upper-e-camp-out": "airports-4578694d2d437a13",
   "lex-airports-upper-e-fan-out": "airports-d50584ad81abe5ee",
+  "lex-airports-upper-v-duty": "airports-384a0020c2453d84",
   "lex-airports-upper-v-escort": "airports-f54aba8683991c82",
   "lex-bakeries-advanced-c-can-the-top-tier-come-off-in-one-piece": "bakeries-0213e498653a9aee",
   "lex-bakeries-advanced-c-could-i-see-todays-ingredient-list-for-that-loaf": "bakeries-6f79d24f839bd8ab",
@@ -188,6 +190,7 @@ export default {
   "lex-boundaries-advanced-v-waver": "boundaries-5096fc3054167e22",
   "lex-boundaries-intermediate-e-a-bit-much": "boundaries-65bd33a2ae4d74e7",
   "lex-boundaries-intermediate-v-regret": "boundaries-2075b05b5c5827e2",
+  "lex-boundaries-upper-e-a-low-blow": "boundaries-51f7fdaf998e43c7",
   "lex-boundaries-upper-e-a-two-way-street": "boundaries-d70a685053d55a3e",
   "lex-boundaries-upper-e-back-down": "boundaries-5c1f3fbabedfc991",
   "lex-boundaries-upper-e-back-off": {
@@ -202,6 +205,7 @@ export default {
   },
   "lex-boundaries-upper-e-in-good-conscience": "boundaries-1c44da9e272320d4",
   "lex-boundaries-upper-e-no-questions-asked": "boundaries-ef5354c871d79d90",
+  "lex-boundaries-upper-e-play-the-victim": "boundaries-7866a0273c7c9ba0",
   "lex-boundaries-upper-e-stick-your-nose-in": "boundaries-89a7c51d1c91f11e",
   "lex-boundaries-upper-e-turn-down": {
     "0": "boundaries-b3d1b6dc7c34c5b1",
@@ -247,6 +251,7 @@ export default {
   "lex-childcare-advanced-c-we-can-draw-a-line-under-today": "childcare-8ba2f3093f201880",
   "lex-childcare-advanced-c-we-can-work-around-the-handover": "childcare-9a8a3f72ed7cbe1b",
   "lex-childcare-advanced-c-whos-actually-doing-the-handover": "childcare-db60fdab9062ecda",
+  "lex-childcare-advanced-e-a-live-wire": "childcare-d521c99fb4939c1b",
   "lex-childcare-beginner-c-can-i-bring-my-bear": "childcare-50690d6909e2c69b",
   "lex-childcare-beginner-c-can-we-play-outside": "childcare-9c42a1cac9f4c47a",
   "lex-childcare-beginner-c-can-you-tie-my-shoes": "childcare-dba4331e277dcc50",
@@ -296,7 +301,14 @@ export default {
   "lex-childcare-upper-c-we-can-trade-evenings-next-week": "childcare-0ae5be45c6edbcce",
   "lex-childcare-upper-c-who-do-i-tell-about-a-late-pickup": "childcare-7e01390ecc36e609",
   "lex-childcare-upper-c-would-you-put-that-in-her-bag": "childcare-41fbe55670ab4884",
+  "lex-childcare-upper-e-talk-back": "childcare-5bda3f1ce0f77c7e",
+  "lex-childcare-upper-v-parenting": "childcare-da016f6662bd9308",
+  "lex-childcare-upper-v-pout": "childcare-475a7c84c19ddf45",
+  "lex-clothes-advanced-v-fray": "clothes-03ce916f246386c4",
+  "lex-clothes-advanced-v-gaudy": "clothes-1fcebf837da16fd6",
+  "lex-clothes-upper-e-wear-well": "clothes-3c305a4a2b0a4b43",
   "lex-clothes-upper-v-flashy": "clothes-5d9e1be4f2a44c20",
+  "lex-clothes-upper-v-trendy": "clothes-038a1c7142dbc4de",
   "lex-culture-advanced-e-sit-through": {
     "0": "culture-3b0b876b2e0144eb",
     "1": "culture-39cf8f8b66896628"
@@ -305,24 +317,35 @@ export default {
     "0": "culture-72374ba08f37278e",
     "1": "culture-c77ffdf995708d2c"
   },
+  "lex-culture-advanced-v-acclaimed": "culture-61b3e67063238785",
   "lex-culture-advanced-v-cinematography": "culture-688008d40a4398dc",
+  "lex-culture-advanced-v-mesmerizing": "culture-17eee380ddbf0786",
   "lex-culture-advanced-v-spoof": "culture-662b9ddcdaf96c07",
+  "lex-culture-upper-e-age-well": "culture-1daedc1f13c53714",
   "lex-culture-upper-e-cant-get-enough-of": {
     "0": "culture-4a9d8f77c0163b59",
     "1": "culture-50e7c16507aec7fa"
   },
   "lex-culture-upper-e-laugh-your-head-off": "culture-2aa4e0ba69d82f10",
+  "lex-culture-upper-e-poke-fun-at": "culture-ec83582325baa20f",
   "lex-culture-upper-e-queue-something-up": {
     "0": "culture-a7254102b1851f4b",
     "1": "culture-ba37b154c9c024ba"
   },
+  "lex-culture-upper-e-round-something-off": "culture-5a3100f15516a96a",
   "lex-culture-upper-e-tune-in": "culture-022b590c4af5c4d4",
+  "lex-culture-upper-v-cheesy": "culture-3c5d2c6735ae337e",
   "lex-culture-upper-v-corny": {
     "0": "culture-49672d13eb93abc9",
     "1": "culture-2d3b28acee4af127"
   },
+  "lex-culture-upper-v-credits": "culture-56da10d0913f8874",
+  "lex-culture-upper-v-dubbing": "culture-83bcecc2265c597b",
+  "lex-culture-upper-v-forgettable": "culture-57e912398a07e23b",
+  "lex-culture-upper-v-franchise": "culture-473ef8b3e0b92870",
   "lex-culture-upper-v-mainstream": "culture-aa7609f9dbcb5781",
   "lex-culture-upper-v-rerun": "culture-0aa133196335b3ac",
+  "lex-culture-upper-v-sappy": "culture-3cadaa89ebdf50bc",
   "lex-culture-upper-v-sidekick": "culture-48519d3357f67105",
   "lex-culture-upper-v-sitcom": "culture-e49214009c8971ec",
   "lex-culture-upper-v-teaser": "culture-f17ce8c02e77ca8d",
@@ -358,6 +381,10 @@ export default {
   "lex-dating-advanced-c-what-does-taking-it-slowly-mean-to-you-day-to-day": "dating-64edaacf7eb44805",
   "lex-dating-advanced-c-what-would-exclusivity-change-for-you-in-practice": "dating-73d6754942b9ae06",
   "lex-dating-advanced-e-on-the-rocks": "dating-becd77c887b9b3da",
+  "lex-dating-advanced-e-play-coy": "dating-bfb4df0ffe08a9bc",
+  "lex-dating-advanced-v-lovesick": "dating-df1a2b6c8d7919d0",
+  "lex-dating-advanced-v-monogamy": "dating-44967baf68a6b8d6",
+  "lex-dating-advanced-v-nonchalant": "dating-b14fd051f3e0aad9",
   "lex-dating-beginner-c-can-i-hold-your-hand": "dating-4a765de584f9222f",
   "lex-dating-beginner-c-i-dont-drink-coffee": "dating-4c1e79c2d8d33134",
   "lex-dating-beginner-c-i-like-your-jacket": "dating-bb0eb38e2e3cb65d",
@@ -408,6 +435,14 @@ export default {
   "lex-dating-upper-c-would-you-mind-meeting-me-there": "dating-b913d47ec273589f",
   "lex-dating-upper-c-you-dont-have-to-answer-that-tonight": "dating-bf9118f2655354dd",
   "lex-dating-upper-e-get-back-together": "dating-d1ea9901b117e516",
+  "lex-dating-upper-e-hit-on-someone": "dating-87a13602f3e53fb8",
+  "lex-dating-upper-e-make-it-official": "dating-2d76440a70a52877",
+  "lex-dating-upper-e-set-someone-up": "dating-81ee35008865425e",
+  "lex-dating-upper-e-split-up": "dating-5dc738af68f08460",
+  "lex-dating-upper-v-matchmaking": "dating-0cbd15cf39f64f79",
+  "lex-dating-upper-v-unfaithful": "dating-bc93b96b70d63ec1",
+  "lex-dating-upper-v-wingman": "dating-7df29204b8b543f4",
+  "lex-deliveries-advanced-v-postmarked": "deliveries-b3f0aa5dd2882c76",
   "lex-deliveries-upper-e-send-away-for": "deliveries-8ef003ef7722a636",
   "lex-deliveries-upper-v-mailroom": "deliveries-86b5a053cfb74b98",
   "lex-digital-advanced-e-dash-something-off": {
@@ -415,6 +450,7 @@ export default {
     "1": "digital-27c8b4912d6ffa47"
   },
   "lex-digital-advanced-v-a-double-negative": "digital-40e032e6c18491fb",
+  "lex-digital-advanced-v-persona": "digital-ab1eaa373beb3a85",
   "lex-digital-intermediate-v-colon": "digital-146d1802354eb8bc",
   "lex-digital-intermediate-v-plural": "digital-9ca7dc374a27536f",
   "lex-digital-intermediate-v-slash": "digital-3a95c73f9f6ada02",
@@ -441,6 +477,7 @@ export default {
     "0": "dining-4b9db195a01ee2f2",
     "1": "dining-228cdcc3cc9e0b1d"
   },
+  "lex-dining-advanced-v-braised": "dining-b77852a163cf1bc3",
   "lex-dining-advanced-v-hover": {
     "0": "dining-61dd041d60818b53",
     "1": "dining-57074c7816ad765f"
@@ -450,16 +487,20 @@ export default {
     "1": "dining-f320e6b153064c88"
   },
   "lex-dining-upper-e-catch-someone-out": "dining-198439cf3567d6b7",
+  "lex-dining-upper-e-go-light-on-something": "dining-40d20ee77c624bb1",
   "lex-dining-upper-e-make-an-issue-of-something": "dining-743071ae893e0447",
   "lex-dining-upper-e-not-agree-with-someone": {
     "0": "dining-0e0f5d0f372f2216",
     "1": "dining-294825413871108b"
   },
   "lex-dining-upper-e-order-in": "dining-059f0914dfd0d40c",
+  "lex-dining-upper-e-wait-tables": "dining-c71ebb1a03c6c4fc",
+  "lex-dining-upper-v-entree": "dining-e99f6314118b3df3",
   "lex-dining-upper-v-rave": {
     "0": "dining-0be19f59b8d3ad4b",
     "1": "dining-68e6c79e1f85eb75"
   },
+  "lex-dining-upper-v-sampler": "dining-3e282a5867eeac8a",
   "lex-dining-upper-v-solely": "dining-19779e794feafb8f",
   "lex-dining-upper-v-stuffed": {
     "0": "dining-9a9d9959ab031e96",
@@ -475,10 +516,13 @@ export default {
     "0": "driving-2dfc803ae328b82e",
     "1": "driving-a5ccf6ecdd3acde6"
   },
+  "lex-driving-advanced-e-ride-the-brakes": "driving-d98a1df7c7aafbd8",
   "lex-driving-advanced-e-shake-someone-up": {
     "0": "driving-2886d536ff0d0d13",
     "1": "driving-9d59638fae52a0d7"
   },
+  "lex-driving-advanced-e-stop-on-a-dime": "driving-9526d0dfd82ffba5",
+  "lex-driving-advanced-v-barrel": "driving-12f7dc82d020b24d",
   "lex-driving-advanced-v-clunk": "driving-065cdc11ed47584f",
   "lex-driving-advanced-v-flyover": "driving-ec9cf0e8c766679f",
   "lex-driving-advanced-v-impound": "driving-30eb800f08b67e70",
@@ -489,16 +533,20 @@ export default {
     "0": "driving-47238649f8be70d8",
     "1": "driving-3d864d8c2320235f"
   },
+  "lex-driving-upper-e-blow-a-tire": "driving-db954e8852822b8b",
   "lex-driving-upper-e-branch-off": "driving-6f3bbccc9307bd77",
+  "lex-driving-upper-e-gas-up": "driving-b1a71e38b9e39169",
   "lex-driving-upper-e-hang-a-left": "driving-0647c9da1d46ab8d",
   "lex-driving-upper-e-have-a-clear-run": "driving-95021b808da41c84",
   "lex-driving-upper-e-lean-on-the-horn": "driving-d51411ee25c08310",
   "lex-driving-upper-e-make-a-pit-stop": "driving-de94a4aeda684b14",
+  "lex-driving-upper-e-spin-out": "driving-93b20c816a7137b1",
   "lex-driving-upper-e-wave-someone-on": "driving-b75697c69ddd21ff",
   "lex-driving-upper-v-blinker": {
     "0": "driving-9d80812e9dd2a35b",
     "1": "driving-e45ea542e509e47f"
   },
+  "lex-driving-upper-v-expressway": "driving-1b938b39d5bf208e",
   "lex-driving-upper-v-honk": {
     "0": "driving-6e7fdf146dd83d6e",
     "1": "driving-c1c4f5cb44d7b609"
@@ -507,13 +555,16 @@ export default {
     "0": "driving-c1f4ab247203f798",
     "1": "driving-088304bd403a1f54"
   },
+  "lex-driving-upper-v-rev": "driving-15893697e51137c9",
   "lex-driving-upper-v-sleet": "driving-349ff21e55575973",
+  "lex-driving-upper-v-taillight": "driving-3564fad0f72cb4dc",
   "lex-driving-upper-v-tow": {
     "0": "driving-f45e6521969e6777",
     "1": "driving-071f39974cdab39b"
   },
   "lex-driving-upper-v-twisty": "driving-281689eac91e07e6",
   "lex-driving-upper-v-valet": "driving-2c46b97a27720a7d",
+  "lex-driving-upper-v-wreck": "driving-c7922b588f842af8",
   "lex-family-advanced-e-dredge-up": {
     "0": "family-73d755363752bbaf",
     "1": "family-29a88ebf414bce64"
@@ -524,13 +575,17 @@ export default {
     "0": "family-0c53452cb300d287",
     "1": "family-524e62b764c82808"
   },
+  "lex-family-advanced-e-spill-over": "family-38b340060ea12fda",
   "lex-family-advanced-e-throw-something-back-in-someones-face": "family-8c52f5439eddf17e",
   "lex-family-advanced-e-wise-beyond-your-years": "family-5e03381b9f941014",
   "lex-family-advanced-v-bereft": "family-67a180d9108738ca",
   "lex-family-advanced-v-bitterness": "family-28511b4386de1f81",
+  "lex-family-advanced-v-clan": "family-b801b91a63264b6f",
+  "lex-family-advanced-v-doting": "family-161e56b36c541096",
   "lex-family-advanced-v-fester": "family-d2f605280e460aea",
   "lex-family-advanced-v-formative": "family-dd5e3ee9f57d3ca7",
   "lex-family-advanced-v-fortitude": "family-456d3b43d7473458",
+  "lex-family-advanced-v-godmother": "family-48905dc7bab8160b",
   "lex-family-advanced-v-petulant": "family-0a53b0a0bc0a6b10",
   "lex-family-advanced-v-resurface": "family-1d1eb78e1164c195",
   "lex-family-advanced-v-testy": "family-d88b5ff312c46399",
@@ -545,7 +600,10 @@ export default {
   "lex-family-intermediate-v-forgiveness": "family-8cc4c3ef55d90fa6",
   "lex-family-intermediate-v-humiliate": "family-bacfa75ec241cfba",
   "lex-family-upper-c-i-know-the-feeling": "family-7a9d9ca94730c1db",
+  "lex-family-upper-e-a-family-affair": "family-f69b1a0421399366",
   "lex-family-upper-e-a-moments-peace": "family-96f1f44c57f95bad",
+  "lex-family-upper-e-a-smart-cookie": "family-052d7024a6a9cbfb",
+  "lex-family-upper-e-act-your-age": "family-1bead2e5a7154068",
   "lex-family-upper-e-be-a-credit-to-someone": "family-04e5ba1dbfaabfd2",
   "lex-family-upper-e-cool-off": {
     "0": "family-abdad025a75ef5d4",
@@ -560,6 +618,7 @@ export default {
     "0": "family-2487e052aee493be",
     "1": "family-a6a1164ea0b9f520"
   },
+  "lex-family-upper-e-have-no-filter": "family-944cdddef370466f",
   "lex-family-upper-e-have-your-heart-in-the-right-place": "family-03b17eb1ff92dd8e",
   "lex-family-upper-e-hit-someone-hard": "family-8c36ad0719d588aa",
   "lex-family-upper-e-let-someone-down": {
@@ -574,6 +633,7 @@ export default {
     "0": "family-962a10a9ca658a7c",
     "1": "family-9a6059c65bcc8e99"
   },
+  "lex-family-upper-e-marry-into-a-family": "family-5dcc5ddec9a8029d",
   "lex-family-upper-e-open-up-to-someone": "family-643d6a6641b14ea5",
   "lex-family-upper-e-out-of-character": {
     "0": "family-5bc92c722544c6aa",
@@ -591,6 +651,8 @@ export default {
   "lex-family-upper-e-throw-a-fit": "family-9eabd9f6679e4e52",
   "lex-family-upper-e-to-this-day": "family-3d0cb44e1d1feff1",
   "lex-family-upper-e-two-wrongs-dont-make-a-right": "family-916c18ba3320e163",
+  "lex-family-upper-e-worry-yourself-sick": "family-df363a074f2d89a6",
+  "lex-family-upper-v-bachelor": "family-207774ce8bba41f7",
   "lex-family-upper-v-bicker": "family-12d51857c1db59e6",
   "lex-family-upper-v-breakthrough": "family-67efcaaf96b51a3c",
   "lex-family-upper-v-cheerleader": "family-9491027b648b123d",
@@ -601,13 +663,19 @@ export default {
   "lex-family-upper-v-disrespectful": "family-3accdd405fd725d6",
   "lex-family-upper-v-exasperated": "family-8a7bd660eb116414",
   "lex-family-upper-v-feud": "family-f7734a1cbe62040f",
+  "lex-family-upper-v-goofball": "family-3fccc3053502acd4",
+  "lex-family-upper-v-headstrong": "family-7a2fd2e880e9f206",
   "lex-family-upper-v-heal": "family-4c6082e279e164bb",
   "lex-family-upper-v-misfortune": "family-1ce0279fabf7d9e4",
+  "lex-family-upper-v-overjoyed": "family-457815a787504c4f",
+  "lex-family-upper-v-powerless": "family-84324a06e6b97554",
   "lex-family-upper-v-secrecy": "family-4b876d20c6100e3b",
   "lex-family-upper-v-secretive": "family-7ce7fc7631f12118",
   "lex-family-upper-v-shaken": "family-5a23b933a8c796f2",
   "lex-family-upper-v-shame": "family-0b11f24fe194d993",
+  "lex-family-upper-v-sob": "family-353ccf36e80baac4",
   "lex-family-upper-v-truce": "family-b181333af86dad74",
+  "lex-family-upper-v-widowed": "family-8d27a501e8013819",
   "lex-feedback-advanced-e-dance-around-something": "feedback-10a71a19196de15a",
   "lex-feedback-advanced-e-dial-something-back": {
     "0": "feedback-0a8d9fc1e0c773df",
@@ -636,6 +704,8 @@ export default {
   "lex-feedback-intermediate-e-kind-of": "feedback-6bfb23378ef464dc",
   "lex-feedback-intermediate-v-flaw": "feedback-840ee680d20595fc",
   "lex-feedback-intermediate-v-quite": "feedback-3182e5454d619772",
+  "lex-feedback-upper-e-a-straight-shooter": "feedback-b04f22305193fa6c",
+  "lex-feedback-upper-e-cut-deep": "feedback-6e3eec4a07778b1f",
   "lex-feedback-upper-e-in-some-respects": "feedback-bcc4ea2d04a33017",
   "lex-feedback-upper-e-on-point": {
     "0": "feedback-bca446a7655206b6",
@@ -662,28 +732,47 @@ export default {
     "1": "feedback-b849090f37a392c7"
   },
   "lex-food-advanced-e-choke-something-down": "food-2005b1811582bc0e",
+  "lex-food-advanced-e-gorge-on-something": "food-23612fb2cee777d7",
   "lex-food-advanced-e-have-a-hankering-for": {
     "0": "food-2e9603aab70913f7",
     "1": "food-1a78a29247fc7159"
   },
+  "lex-food-advanced-e-punch-something-up": "food-afef5cc04226458b",
+  "lex-food-advanced-e-sit-well-with-someone": "food-b98b2edf762013e6",
   "lex-food-advanced-e-stave-off": {
     "0": "food-f983d4093c2cc3ba",
     "1": "food-dc541f67f8e9a654"
   },
   "lex-food-advanced-v-gristle": "food-77f1eb0292df6a89",
   "lex-food-advanced-v-sickly": "food-32168db301d4e831",
+  "lex-food-advanced-v-slab": "food-7e8652d5734c2564",
+  "lex-food-upper-e-a-square-meal": "food-56f9d7d58fe66ffd",
+  "lex-food-upper-e-burn-something-off": "food-e488013e6468274b",
+  "lex-food-upper-e-chow-down": "food-9cfaa376c4b15072",
+  "lex-food-upper-e-load-up-on-something": "food-b735430b861ef4f2",
   "lex-food-upper-e-pig-out": {
     "0": "food-938117c1c3aa8878",
     "1": "food-57fddc3a455b290d"
   },
+  "lex-food-upper-e-send-out-for-something": "food-11d98e70e7a49c7d",
   "lex-food-upper-e-shrivel-up": "food-3d7ede67ca161949",
+  "lex-food-upper-e-stir-something-in": "food-ad672f31e77dfb4f",
   "lex-food-upper-e-water-something-down": {
     "0": "food-06985adec8129396",
     "1": "food-292c84373398fcd3"
   },
+  "lex-food-upper-v-chug": "food-60cff957548482c7",
   "lex-food-upper-v-fiery": "food-06d80d0dfbb4723c",
+  "lex-food-upper-v-fishy": "food-4a530c424ab1dd49",
   "lex-food-upper-v-fluffy": "food-009bf22f2a0bae3d",
+  "lex-food-upper-v-homegrown": "food-b13cd5a819755c27",
+  "lex-food-upper-v-intolerance": "food-b6b69861d3efeeab",
+  "lex-food-upper-v-limp": "food-24e321b7e8c2b279",
+  "lex-food-upper-v-munch": "food-dae3d934d9542e1e",
+  "lex-food-upper-v-scrumptious": "food-71bd92b9abf44402",
+  "lex-food-upper-v-skillet": "food-60bffe70542b74ec",
   "lex-food-upper-v-slurp": "food-d5db424b2b4379e3",
+  "lex-food-upper-v-swig": "food-71671d2d48419668",
   "lex-friends-advanced-e-a-cheap-shot": {
     "0": "friends-797ab6ae6d39195c",
     "1": "friends-d817639f00a6278d"
@@ -692,6 +781,7 @@ export default {
     "0": "friends-29d29514b7349af4",
     "1": "friends-cd6598851f106b57"
   },
+  "lex-friends-advanced-e-a-gut-punch": "friends-a24e4fbe8a39cf8d",
   "lex-friends-advanced-e-a-stab-in-the-back": "friends-f22930170f5a2134",
   "lex-friends-advanced-e-be-thrown-together": "friends-b56049c7d9870680",
   "lex-friends-advanced-e-club-together": {
@@ -710,6 +800,8 @@ export default {
     "0": "friends-b9b614190bbd6645",
     "1": "friends-90c1d5ec2f781af9"
   },
+  "lex-friends-advanced-e-have-history": "friends-ef202fe52e09812b",
+  "lex-friends-advanced-e-high-and-mighty": "friends-226cb2abcb689d60",
   "lex-friends-advanced-e-in-your-heart-of-hearts": "friends-2f033c084dabfb01",
   "lex-friends-advanced-e-lie-through-your-teeth": "friends-6de0f995b44d97bb",
   "lex-friends-advanced-e-make-someones-heart-sing": "friends-793a76815550fb76",
@@ -774,7 +866,11 @@ export default {
   "lex-friends-intermediate-v-peace-offering": "friends-98eb7c1132df3147",
   "lex-friends-intermediate-v-unwise": "friends-00fa23632038c0ad",
   "lex-friends-intermediate-v-yikes": "friends-f99969d47ee241c6",
+  "lex-friends-upper-e-a-friend-of-a-friend": "friends-e2ce998cf517cc21",
   "lex-friends-upper-e-a-silver-lining": "friends-27de65b607cf2408",
+  "lex-friends-upper-e-a-third-wheel": "friends-15b732488c623243",
+  "lex-friends-upper-e-an-old-soul": "friends-c89d806a969a3843",
+  "lex-friends-upper-e-at-your-lowest": "friends-e4e18896076c0c86",
   "lex-friends-upper-e-bail-on-someone": {
     "0": "friends-088907b9d83c903b",
     "1": "friends-db8f287d9a87601b"
@@ -806,6 +902,8 @@ export default {
     "1": "friends-518efa5377e14c32"
   },
   "lex-friends-upper-e-count-your-lucky-stars": "friends-5a6f6319e72e2dfc",
+  "lex-friends-upper-e-cry-it-out": "friends-c08e5b58027aff2f",
+  "lex-friends-upper-e-egg-someone-on": "friends-e771021eb240be7b",
   "lex-friends-upper-e-feel-for-someone": "friends-301c6d0ce58e68d1",
   "lex-friends-upper-e-feel-ten-feet-tall": "friends-c428064c240347c3",
   "lex-friends-upper-e-fish-for-compliments": {
@@ -838,6 +936,7 @@ export default {
     "0": "friends-3178c7bef31c8ae2",
     "1": "friends-bb5de4466d629824"
   },
+  "lex-friends-upper-e-let-it-all-out": "friends-5390f14c7746e9b3",
   "lex-friends-upper-e-look-out-for-someone": "friends-39d4b07e45c62e1e",
   "lex-friends-upper-e-make-things-right": {
     "0": "friends-b768bb29cc5f9314",
@@ -847,6 +946,7 @@ export default {
   "lex-friends-upper-e-pair-off": "friends-b008e30eeaafb597",
   "lex-friends-upper-e-pull-for-someone": "friends-24942c9c376ecf95",
   "lex-friends-upper-e-pull-some-strings": "friends-45eba8b62a29cff0",
+  "lex-friends-upper-e-put-on-an-act": "friends-c68feb358ffc0306",
   "lex-friends-upper-e-put-someone-out": "friends-4670337e2c24f313",
   "lex-friends-upper-e-rag-on-someone": "friends-3bc3a18c018f1e7c",
   "lex-friends-upper-e-return-the-compliment": "friends-96faaca1bd041389",
@@ -862,13 +962,16 @@ export default {
     "0": "friends-fe8b986761f8067c",
     "1": "friends-c88bdadf5cd8a22d"
   },
+  "lex-friends-upper-e-stop-by": "friends-b082d31c8c085420",
   "lex-friends-upper-e-strength-in-numbers": "friends-26bcf6cfa12315d1",
   "lex-friends-upper-e-take-something-back": {
     "0": "friends-31c8538a82d0a684",
     "1": "friends-a9da3528e747a81c"
   },
   "lex-friends-upper-e-take-something-off-someones-plate": "friends-24aeca695b4966a2",
+  "lex-friends-upper-e-talk-sense-into-someone": "friends-a55dd2b9e3b0d35c",
   "lex-friends-upper-e-the-least-i-can-do": "friends-9804100a6490b5e1",
+  "lex-friends-upper-e-the-life-of-the-party": "friends-924663c53c2ec325",
   "lex-friends-upper-e-turn-on-someone": "friends-d9fb1fa9fc0e244c",
   "lex-friends-upper-e-walk-tall": "friends-6a49b1271df0d89b",
   "lex-friends-upper-e-win-back": {
@@ -877,18 +980,21 @@ export default {
   },
   "lex-friends-upper-v-adrift": "friends-0b9ddb4adcdc4b75",
   "lex-friends-upper-v-agony": "friends-745f45301a3089e6",
+  "lex-friends-upper-v-argumentative": "friends-da30ad3d486647a0",
   "lex-friends-upper-v-aversion": "friends-de765c959bb85539",
   "lex-friends-upper-v-betrayal": "friends-f419b97a74e06b4a",
   "lex-friends-upper-v-blab": {
     "0": "friends-80181156b2939224",
     "1": "friends-33b6c5542f2e3f48"
   },
+  "lex-friends-upper-v-breakup": "friends-ca6ffd43063cc21e",
   "lex-friends-upper-v-conscience": "friends-0db9f6a148215861",
   "lex-friends-upper-v-decency": "friends-1a92799ea847385f",
   "lex-friends-upper-v-disheartened": "friends-1b02b20ecfe58ea9",
   "lex-friends-upper-v-dishonest": "friends-eb0219de83b59ef1",
   "lex-friends-upper-v-disloyal": "friends-9d49f959a01ff2f5",
   "lex-friends-upper-v-easygoing": "friends-c1dc82521c03a7ba",
+  "lex-friends-upper-v-envy": "friends-43bb66758d352888",
   "lex-friends-upper-v-glimmer": "friends-dc588c5701542a15",
   "lex-friends-upper-v-gutted": {
     "0": "friends-a125faaf6cd767e0",
@@ -915,6 +1021,7 @@ export default {
     "0": "friends-e3064b714f2a8cc0",
     "1": "friends-f1e264854d370119"
   },
+  "lex-friends-upper-v-soulmate": "friends-6846874146e379ce",
   "lex-friends-upper-v-spat": "friends-74487a2900adc57e",
   "lex-friends-upper-v-thankless": "friends-c1eada1bbee54dde",
   "lex-friends-upper-v-thrilled": {
@@ -932,8 +1039,11 @@ export default {
   "lex-friends-upper-v-twitchy": "friends-23de8e54e0c5854e",
   "lex-friends-upper-v-understandably": "friends-21cb3658edea717d",
   "lex-friends-upper-v-unforgivable": "friends-ca7a2efa62bd7fab",
+  "lex-friends-upper-v-vent": "friends-7591229c96be2e2d",
   "lex-games-upper-e-join-in": "games-e361e9b8da50377e",
+  "lex-games-upper-e-show-someone-up": "games-8498e9813b58bf8c",
   "lex-games-upper-v-addictive": "games-407833859bf218ab",
+  "lex-games-upper-v-cocky": "games-378f681e8aa333df",
   "lex-groupchats-advanced-e-a-wall-of-text": {
     "0": "groupchats-804b6e5ee279f17d",
     "1": "groupchats-67eb9ba7841d79a3"
@@ -974,7 +1084,9 @@ export default {
   },
   "lex-groupchats-upper-e-thats-news-to-me": "groupchats-0ff1222fe9f1c156",
   "lex-groupchats-upper-e-think-better-of-something": "groupchats-d3e0f57a6613f106",
+  "lex-groupchats-upper-v-bestie": "groupchats-238d7211174ae7ee",
   "lex-groupchats-upper-v-caps": "groupchats-2d9779fc788db717",
+  "lex-groupchats-upper-v-horrified": "groupchats-530a0f6c8e29de7f",
   "lex-groupchats-upper-v-misinformation": {
     "0": "groupchats-018246e9f4393ac9",
     "1": "groupchats-d7443608fa1fbcf6"
@@ -997,6 +1109,8 @@ export default {
     "0": "hobbies-f82be137c83c4593",
     "1": "hobbies-88241141a4a1be27"
   },
+  "lex-hobbies-advanced-v-caricature": "hobbies-ddee1be0772d0a34",
+  "lex-hobbies-advanced-v-connoisseur": "hobbies-5b93cd91e42c38e9",
   "lex-hobbies-advanced-v-hiatus": {
     "0": "hobbies-a1f7b30d52f7f7a1",
     "1": "hobbies-d25704bf36837454"
@@ -1005,12 +1119,16 @@ export default {
     "0": "hobbies-50885a6e708884a2",
     "1": "hobbies-186d9f6e2d2e0771"
   },
+  "lex-hobbies-advanced-v-whittle": "hobbies-ba795223c8d79aae",
+  "lex-hobbies-upper-e-dive-into-something": "hobbies-b571cd9d1d5c9129",
+  "lex-hobbies-upper-e-get-a-buzz-out-of": "hobbies-53e41a57f7f93248",
   "lex-hobbies-upper-e-make-it-look-easy": {
     "0": "hobbies-296088d7ac2a8c30",
     "1": "hobbies-80d3969225306e60"
   },
   "lex-hobbies-upper-e-on-and-off": "hobbies-b2ba03684e7a2e84",
   "lex-hobbies-upper-e-on-your-last-legs": "hobbies-bcdc02b5809d7400",
+  "lex-hobbies-upper-e-stick-with-something": "hobbies-c614d7ae5c934b80",
   "lex-hobbies-upper-e-take-off": "hobbies-9c5246e0bb54ec76",
   "lex-hobbies-upper-e-take-something-up": {
     "0": "hobbies-76548132bec3edb1",
@@ -1022,6 +1140,7 @@ export default {
   "lex-hobbies-upper-v-comic-timing": "hobbies-b40c82025a09e2df",
   "lex-hobbies-upper-v-dues": "hobbies-134ad6681c4f455e",
   "lex-hobbies-upper-v-eventful": "hobbies-6ad5a1f188f5b7fe",
+  "lex-hobbies-upper-v-fiddle": "hobbies-d0e77cc7070e1e14",
   "lex-hobbies-upper-v-improv": "hobbies-52c29efead47d7c9",
   "lex-hobbies-upper-v-intently": "hobbies-fb43764337d82653",
   "lex-hobbies-upper-v-knack": "hobbies-6c2b2e3c7a6de1be",
@@ -1029,55 +1148,83 @@ export default {
     "0": "hobbies-25a20a6c2297c213",
     "1": "hobbies-8898b1a3da70503d"
   },
+  "lex-hobbies-upper-v-niche": "hobbies-9c4163baacb0db41",
+  "lex-hobbies-upper-v-perfectionist": "hobbies-22a50df87a936f89",
   "lex-hobbies-upper-v-phase": "hobbies-2f326c021c014034",
   "lex-hobbies-upper-v-rut": "hobbies-9d962b1286938384",
   "lex-hobbies-upper-v-stoked": "hobbies-4f9c7c679048f687",
   "lex-home-advanced-e-boil-away": "home-e9068f77b184911f",
+  "lex-home-advanced-e-cobble-something-together": "home-7d9a36476a0f6f20",
   "lex-home-advanced-e-ice-up": "home-d515c955c71a8215",
+  "lex-home-advanced-e-in-each-others-pockets": "home-f6f71066ee8b557d",
   "lex-home-advanced-e-rifle-through": "home-733f0557c2688393",
+  "lex-home-advanced-e-stink-to-high-heaven": "home-94928cb925d609be",
+  "lex-home-advanced-e-track-something-in": "home-c03f5b8e398787c3",
   "lex-home-advanced-v-aggravate": "home-feb11a2652c46c05",
+  "lex-home-advanced-v-clank": "home-37f2af831732638b",
   "lex-home-advanced-v-commandeer": "home-61faa9a84c1ec9b7",
   "lex-home-advanced-v-dampen": "home-90e74992aa189bd6",
   "lex-home-advanced-v-grating": "home-336983fa15e04637",
   "lex-home-advanced-v-ingenious": "home-784ec02323fe2453",
+  "lex-home-advanced-v-sludge": "home-148072a6e633cc69",
   "lex-home-advanced-v-unsanitary": "home-8f8e203b830899d6",
+  "lex-home-advanced-v-watertight": "home-06f2151f227478a0",
   "lex-home-upper-e-be-done-for": "home-4bdcf36c00e91466",
   "lex-home-upper-e-burn-out": "home-13df67a900cf6402",
+  "lex-home-upper-e-chuck-something-out": "home-5e18d2dfd2019fe5",
+  "lex-home-upper-e-come-apart": "home-cc5d6bfce50f8457",
+  "lex-home-upper-e-fish-something-out": "home-3f4ed8b1c330a0f7",
   "lex-home-upper-e-fog-up": {
     "0": "home-fb8aef59828de958",
     "1": "home-06bba6ebe624a590"
   },
+  "lex-home-upper-e-get-in-someones-hair": "home-77c9825367e480a1",
   "lex-home-upper-e-go-kaput": "home-0ec57b8203e26d14",
   "lex-home-upper-e-hook-something-up": "home-94ab02647f7a3ae5",
+  "lex-home-upper-e-hose-something-down": "home-2adc2ecffab453a7",
+  "lex-home-upper-e-knock-something-over": "home-51dc3dea5ccd6ed0",
+  "lex-home-upper-e-leave-someone-in-peace": "home-b615aa54310e5a37",
   "lex-home-upper-e-lock-up": {
     "0": "home-3df9e9b74634f13f",
     "1": "home-5af9708b8a3d049c"
   },
+  "lex-home-upper-e-lose-it": "home-8bf03ea7cf765e47",
+  "lex-home-upper-e-put-something-back-together": "home-fc370000a249ca8f",
   "lex-home-upper-e-sand-something-down": "home-9b859162b9ad9f61",
+  "lex-home-upper-e-scrub-something-down": "home-b309aff620636d7c",
   "lex-home-upper-e-slack-off": {
     "0": "home-0dcd97f8109753c3",
     "1": "home-e6fc9ab392fee3f6"
   },
   "lex-home-upper-e-stink-up": "home-1dafa8257fb6e8af",
+  "lex-home-upper-e-tape-something-down": "home-e8d64f735cabf579",
   "lex-home-upper-e-under-your-breath": {
     "0": "home-a495afafd457386e",
     "1": "home-32ed3a30403f6321"
   },
   "lex-home-upper-v-blockage": "home-b419492ae3f3e369",
   "lex-home-upper-v-clatter": "home-25c3a3de137c6e49",
+  "lex-home-upper-v-hoard": "home-6ca23218b7720c04",
   "lex-home-upper-v-hog": {
     "0": "home-564fd9213657f1ae",
     "1": "home-b4554f262787a628"
   },
   "lex-home-upper-v-imperfection": "home-7531e05beb4c6609",
+  "lex-home-upper-v-jumble": "home-04b963032178e81e",
+  "lex-home-upper-v-moldy": "home-ddf9e4a6c5192f10",
+  "lex-home-upper-v-nippy": "home-61558f39df57ea90",
   "lex-home-upper-v-pesky": "home-5c5efa5cb725f1ef",
+  "lex-home-upper-v-plunger": "home-adfcc340a4a7ec3e",
   "lex-home-upper-v-reek": {
     "0": "home-3ba85945ea665eb3",
     "1": "home-1646661f65f6dff4"
   },
   "lex-home-upper-v-slack": "home-f55702eaede31399",
+  "lex-home-upper-v-stench": "home-714617c1212eaa3b",
   "lex-home-upper-v-stiffen": "home-dc326a81ff47bace",
+  "lex-home-upper-v-stopper": "home-5dd500cc91748829",
   "lex-home-upper-v-suffice": "home-40997559b1a194a5",
+  "lex-home-upper-v-tiptoe": "home-b833549006d1f398",
   "lex-home-upper-v-unsettling": "home-706b3a5348fcad04",
   "lex-home-upper-v-unstable": "home-fe2418d6468d9f16",
   "lex-hosting-advanced-e-call-in-the-cavalry": "hosting-23b76234658497bd",
@@ -1085,13 +1232,18 @@ export default {
     "0": "hosting-698307487fe89c0c",
     "1": "hosting-f8af74139b648da6"
   },
+  "lex-hosting-advanced-e-freshen-someones-drink": "hosting-7246bc02a55ec208",
   "lex-hosting-advanced-e-make-a-production-of": {
     "0": "hosting-e3f0dcfec146e688",
     "1": "hosting-d51401500b2bf1b2"
   },
   "lex-hosting-advanced-e-make-your-excuses": "hosting-6deae78d01db24aa",
+  "lex-hosting-advanced-e-on-the-wagon": "hosting-f595baedae46b4a4",
+  "lex-hosting-advanced-e-pick-your-poison": "hosting-c60af32d2d96e7cc",
   "lex-hosting-advanced-v-boisterous": "hosting-c7b0d74b95e25750",
+  "lex-hosting-advanced-v-festivities": "hosting-3797f2f808feb386",
   "lex-hosting-advanced-v-fiasco": "hosting-d788b79bebfc4690",
+  "lex-hosting-advanced-v-shindig": "hosting-ef3c2fb5401d9961",
   "lex-hosting-beginner-c-after-you": "hosting-8698dede093a0764",
   "lex-hosting-beginner-c-dont-get-up": "hosting-bf766ebcbb007a1b",
   "lex-hosting-intermediate-c-i-insist": "hosting-9ecd85a3eab1934c",
@@ -1099,25 +1251,33 @@ export default {
   "lex-hosting-intermediate-v-honored": "hosting-9e6eb202e26ac705",
   "lex-hosting-upper-c-dont-mind-if-i-do": "hosting-dc614a1e499ef823",
   "lex-hosting-upper-c-you-shouldnt-have": "hosting-01cae498a9ce8cb6",
+  "lex-hosting-upper-e-an-open-house": "hosting-3ab466898af96b10",
   "lex-hosting-upper-e-bottoms-up": "hosting-005fa336d29c1839",
   "lex-hosting-upper-e-by-all-means": {
     "0": "hosting-bf475a3777360ac8",
     "1": "hosting-ad2066065e71d295"
   },
+  "lex-hosting-upper-e-come-as-you-are": "hosting-a6ad14680ad60aa2",
+  "lex-hosting-upper-e-crash-a-party": "hosting-c19ed4c12f6e4714",
   "lex-hosting-upper-e-down-the-hatch": "hosting-6703569339d3b436",
+  "lex-hosting-upper-e-drink-to-something": "hosting-0bb3c3ce009873d8",
   "lex-hosting-upper-e-fill-up-on": "hosting-4dff64db3ea16451",
   "lex-hosting-upper-e-give-it-up-for": "hosting-9ca94a2e72917e56",
   "lex-hosting-upper-e-outdo-yourself": {
     "0": "hosting-82e640f3eb8c4d8a",
     "1": "hosting-5a4d6697804ce6f7"
   },
+  "lex-hosting-upper-e-plate-something-up": "hosting-38c5b8908bb0e84b",
   "lex-hosting-upper-e-see-yourself-out": {
     "0": "hosting-7021d0449f28c575",
     "1": "hosting-6a92e08c270d077f"
   },
   "lex-hosting-upper-e-show-someone-in": "hosting-8085e1a42492e1b9",
   "lex-hosting-upper-v-bash": "hosting-9488466ca4e8130d",
+  "lex-hosting-upper-v-boozy": "hosting-cdde4ec59b943874",
+  "lex-hosting-upper-v-carve": "hosting-1b21b2e7d32b543c",
   "lex-hosting-upper-v-cookout": "hosting-cf47dbc8f071e652",
+  "lex-hosting-upper-v-dietary": "hosting-e7c1fa0ab5f6a561",
   "lex-hosting-upper-v-flop": {
     "0": "hosting-f054022452ea5315",
     "1": "hosting-1d1727638c5cf596"
@@ -1216,11 +1376,13 @@ export default {
   "lex-housesitting-upper-c-would-an-afternoon-visit-work-in-place-of-the-morning-one": "housesitting-231f2003789cd4e4",
   "lex-housesitting-upper-c-would-it-be-enough-if-i-stopped-by-twice-a-week": "housesitting-6964dd83f24c8938",
   "lex-housing-advanced-e-call-a-halt-to-something": "housing-e09f7300b1ac4e91",
+  "lex-housing-advanced-e-give-way": "housing-d625925ca60c4b97",
   "lex-housing-advanced-e-go-to-rack-and-ruin": "housing-2fcacbe34c5aec2f",
   "lex-housing-advanced-e-have-good-bones": {
     "0": "housing-741885466647d46e",
     "1": "housing-39e970badcae3db2"
   },
+  "lex-housing-advanced-e-jut-out": "housing-7f5c53f12cd55c48",
   "lex-housing-advanced-e-pull-up-stakes": "housing-157ae936cdc834ce",
   "lex-housing-advanced-e-strip-something-back": "housing-2081a70d49e898ee",
   "lex-housing-advanced-e-stump-up": {
@@ -1235,6 +1397,7 @@ export default {
     "0": "housing-7d8f103431a395a4",
     "1": "housing-6d8dd17d3e05c898"
   },
+  "lex-housing-advanced-v-claustrophobic": "housing-de17f835f6d7f951",
   "lex-housing-advanced-v-corrosion": "housing-37e715e276f8161e",
   "lex-housing-advanced-v-evict": "housing-fc56441afdea19c0",
   "lex-housing-advanced-v-furnace": "housing-631b6ea94e7c99df",
@@ -1289,6 +1452,7 @@ export default {
   },
   "lex-housing-upper-v-drainpipe": "housing-37785407660a2fef",
   "lex-housing-upper-v-exterminator": "housing-37ed396409193224",
+  "lex-housing-upper-v-floorboard": "housing-76cdab10fa887c04",
   "lex-housing-upper-v-freeloader": "housing-d838063a56cba97e",
   "lex-housing-upper-v-gripe": {
     "0": "housing-efda47f673fb51ec",
@@ -1300,10 +1464,13 @@ export default {
     "0": "housing-60c3c9e049899863",
     "1": "housing-41b1b33ae07e3120"
   },
+  "lex-housing-upper-v-pane": "housing-5d215021420dbc5e",
+  "lex-housing-upper-v-peephole": "housing-f725f22540481a48",
   "lex-housing-upper-v-perk": {
     "0": "housing-02a9d867817ec417",
     "1": "housing-aa1bfd422bd62438"
   },
+  "lex-housing-upper-v-pest": "housing-252cd3939ccb8577",
   "lex-housing-upper-v-remodel": "housing-9cc7f5d9379aee33",
   "lex-housing-upper-v-showing": {
     "0": "housing-6ab17e77aac4763c",
@@ -1311,6 +1478,10 @@ export default {
   },
   "lex-housing-upper-v-wiring": "housing-4ec7de53dd55fd39",
   "lex-interviews-advanced-e-count-against-someone": "interviews-e50bc20ec8d550b6",
+  "lex-interviews-advanced-v-dejected": "interviews-c4e096d9c8609e17",
+  "lex-interviews-upper-e-be-cut-out-for-something": "interviews-1771d1fad858aac4",
+  "lex-interviews-upper-v-networking": "interviews-9c9c2b105c881f7b",
+  "lex-interviews-upper-v-recommendation": "interviews-0d76589e5e642f08",
   "lex-laundry-advanced-c-can-i-get-the-revised-quote-in-writing": "laundry-390dadb4892c77e1",
   "lex-laundry-advanced-c-can-i-have-the-order-kept-open": "laundry-61d9d1b803ac1016",
   "lex-laundry-advanced-c-can-we-check-the-label-together": "laundry-f03d7368b2afe421",
@@ -1391,6 +1562,7 @@ export default {
   "lex-laundry-upper-c-the-machine-kept-my-money": "laundry-65030e8fb8c4554a",
   "lex-laundry-upper-c-weve-got-enough-room-for-yours-too": "laundry-e61e13719bd1e7db",
   "lex-laundry-upper-c-which-service-did-you-put-me-down-for": "laundry-23c5f52d9c742936",
+  "lex-laundry-upper-e-a-royal-pain": "laundry-b8c119ac426efca1",
   "lex-libraries-advanced-c-am-i-allowed-to-photograph-my-notes-beside-the-document": "libraries-4fbbc3b621e4b365",
   "lex-libraries-advanced-c-can-i-cite-the-online-copy-by-its-printed-page-numbers": "libraries-cc1e339e15385f09",
   "lex-libraries-advanced-c-can-i-have-the-charge-put-on-hold-while-you-check": "libraries-01bab7954bbc057b",
@@ -1696,12 +1868,14 @@ export default {
     "0": "misunderstandings-29861b0069b2b26e",
     "1": "misunderstandings-47355d54d8a8751b"
   },
+  "lex-misunderstandings-upper-v-clueless": "misunderstandings-0687f1d36684ebb1",
   "lex-misunderstandings-upper-v-dodge": "misunderstandings-ee7a6cbc08a1bfd6",
   "lex-misunderstandings-upper-v-fixable": {
     "0": "misunderstandings-cc7d07ca3c20a5ad",
     "1": "misunderstandings-88f67dc5cec45dd5"
   },
   "lex-misunderstandings-upper-v-fumble": "misunderstandings-8b11946c65ecb049",
+  "lex-misunderstandings-upper-v-irritated": "misunderstandings-5813dab8580df788",
   "lex-misunderstandings-upper-v-literal": "misunderstandings-0c91dedb099d331b",
   "lex-misunderstandings-upper-v-misunderstand": {
     "0": "misunderstandings-9ea977cea142f2c2",
@@ -1712,6 +1886,7 @@ export default {
   "lex-misunderstandings-upper-v-stumble": "misunderstandings-5c68c6ae8d88d7ee",
   "lex-misunderstandings-upper-v-takeaway": "misunderstandings-288d6286e8aa2095",
   "lex-money-advanced-e-a-tidy-sum": "money-91611bbb1a69494b",
+  "lex-money-advanced-e-bleed-money": "money-0942c7174a911216",
   "lex-money-advanced-e-blow-through": "money-86ecbea10d6c0f90",
   "lex-money-advanced-e-chump-change": {
     "0": "money-8f10df180e95c2f4",
@@ -1719,11 +1894,14 @@ export default {
   },
   "lex-money-advanced-e-cook-the-books": "money-79405545f1d749df",
   "lex-money-advanced-e-cost-a-pretty-penny": "money-5a1c503b04dfd14b",
+  "lex-money-advanced-e-deep-pockets": "money-1187731f7d39b573",
   "lex-money-advanced-e-its-a-wash": {
     "0": "money-15b730d818d90d7a",
     "1": "money-99f9fd9e41677dea"
   },
   "lex-money-advanced-e-nothing-to-scoff-at": "money-e1990b53e494b9f2",
+  "lex-money-advanced-e-pay-dearly": "money-661511b3185a4a5a",
+  "lex-money-advanced-e-play-hardball": "money-dae0db7b00e14f0e",
   "lex-money-advanced-e-put-your-hand-in-your-pocket": "money-afd43febbba6839a",
   "lex-money-advanced-e-rake-it-in": "money-3bd0ac4cd783cb6d",
   "lex-money-advanced-e-scrimp-and-save": "money-8477ec427203da87",
@@ -1741,8 +1919,11 @@ export default {
   "lex-money-advanced-v-pitiful": "money-5154fe9a7015a43b",
   "lex-money-advanced-v-weighted": "money-48a249dc0e125eda",
   "lex-money-advanced-v-whopping": "money-c929aa66c1ce38ed",
+  "lex-money-advanced-v-withholding": "money-13f31bc456697ba2",
   "lex-money-upper-e-a-piece-of-the-pie": "money-8c1d43235502a424",
   "lex-money-upper-e-ante-up": "money-5977ee5ac9b024e0",
+  "lex-money-upper-e-blow-money-on": "money-a93150351d7f3a30",
+  "lex-money-upper-e-cash-out": "money-071e0039c3c8487a",
   "lex-money-upper-e-chalk-up": "money-8e28d26ffb0fff58",
   "lex-money-upper-e-chicken-feed": "money-6f62e189be42c17e",
   "lex-money-upper-e-crunch-the-numbers": {
@@ -1753,6 +1934,7 @@ export default {
   "lex-money-upper-e-easy-come-easy-go": "money-cde7e9537fe4c7fc",
   "lex-money-upper-e-eat-the-cost": "money-1a9af6978863d557",
   "lex-money-upper-e-flat-broke": "money-a25007e2f3ea3a72",
+  "lex-money-upper-e-go-broke": "money-b9909091b85de994",
   "lex-money-upper-e-go-under": "money-743e4c8825361f77",
   "lex-money-upper-e-in-the-hole": "money-9a21ac6cf98f5d4c",
   "lex-money-upper-e-kick-in": {
@@ -1769,15 +1951,20 @@ export default {
     "0": "money-d9236fae4519f978",
     "1": "money-2899d97986881df6"
   },
+  "lex-money-upper-e-pocket-change": "money-5f5bd2f5c48b7fe2",
   "lex-money-upper-e-pony-up": {
     "0": "money-90b67060c2148358",
     "1": "money-48131d30d83fda00"
   },
+  "lex-money-upper-e-run-dry": "money-84a92a2a941dedbc",
   "lex-money-upper-e-scrape-by": "money-f52e22ea570ad410",
+  "lex-money-upper-e-sink-money-into": "money-735ee42aabcc892d",
   "lex-money-upper-e-sock-away": "money-85bb6d1267cdf559",
   "lex-money-upper-e-spend-money-like-water": "money-f9937981686abe95",
   "lex-money-upper-e-strike-a-bargain": "money-d5fbe9c0a5eadc8d",
+  "lex-money-upper-e-weigh-someone-down": "money-93f861ea625da2be",
   "lex-money-upper-e-zero-out": "money-73ebe9c2359092de",
+  "lex-money-upper-v-asset": "money-6d979f285e545d11",
   "lex-money-upper-v-assets": "money-d7ce95f1adf8d87a",
   "lex-money-upper-v-astronomical": "money-a77b25d0103a6fd1",
   "lex-money-upper-v-bonanza": "money-467abcbb424ae0af",
@@ -1786,34 +1973,46 @@ export default {
     "1": "money-47b1160cab1e3162"
   },
   "lex-money-upper-v-contest": "money-57a9ba583f545b8d",
+  "lex-money-upper-v-financing": "money-528673565f6d94ac",
   "lex-money-upper-v-frills": "money-2ba9720a334f494b",
   "lex-money-upper-v-ludicrous": "money-8d541d054aefeb0a",
   "lex-money-upper-v-miscalculation": "money-4b7460c80df7f846",
   "lex-money-upper-v-miser": "money-32c763d44e80e4f5",
   "lex-money-upper-v-payout": "money-12a5069b025ff6cf",
+  "lex-money-upper-v-pension": "money-12dd17a07f103c36",
   "lex-money-upper-v-pledge": "money-62ab8e3c2392bdec",
   "lex-money-upper-v-repayment": "money-cea52f5033648148",
   "lex-money-upper-v-runaway": "money-b2d77d4d0b8475d9",
+  "lex-money-upper-v-skint": "money-8d1143f373f17c60",
+  "lex-money-upper-v-skyrocket": "money-fa2bdafd34efaa8b",
+  "lex-money-upper-v-spike": "money-15b0041f9f3952f8",
   "lex-money-upper-v-teller": "money-f602ae3ef8c76c1f",
   "lex-money-upper-v-temptation": "money-f5c28dd8968bee33",
   "lex-money-upper-v-thrift": "money-e0a4a73ac76b2885",
+  "lex-neighborhood-advanced-e-bang-on-about-something": "neighborhood-8b8a12dc52e62d42",
+  "lex-neighborhood-advanced-e-face-off": "neighborhood-66347921df414c41",
+  "lex-neighborhood-advanced-e-go-ballistic": "neighborhood-d3ee4178667ab6de",
   "lex-neighborhood-advanced-e-grate-on-someone": {
     "0": "neighborhood-db5662077bd83330",
     "1": "neighborhood-ebc6f250a3ec6fbe"
   },
   "lex-neighborhood-advanced-e-on-nodding-terms": "neighborhood-e17ef338d6b82c6c",
   "lex-neighborhood-advanced-e-raise-hell": "neighborhood-c5426deff888cda1",
+  "lex-neighborhood-advanced-e-see-someone-home": "neighborhood-99bc378851fc5920",
   "lex-neighborhood-advanced-e-the-gloves-are-off": "neighborhood-17b2e8ece919c98f",
   "lex-neighborhood-advanced-v-affluent": "neighborhood-48202ca805aeecb6",
   "lex-neighborhood-advanced-v-din": "neighborhood-741d4bc80b43989d",
   "lex-neighborhood-advanced-v-meddlesome": "neighborhood-fe11daa540e85794",
   "lex-neighborhood-advanced-v-mediation": "neighborhood-3f3522ca4bcd288f",
+  "lex-neighborhood-advanced-v-nondescript": "neighborhood-020a84ceb103d6bd",
+  "lex-neighborhood-advanced-v-showdown": "neighborhood-e07df07ad9a8c800",
   "lex-neighborhood-advanced-v-uproar": "neighborhood-fe1be6da3317e76a",
   "lex-neighborhood-upper-e-fence-something-off": "neighborhood-3a3645aa5346b0d6",
   "lex-neighborhood-upper-e-mind-your-own-business": {
     "0": "neighborhood-ae7f66af0898a3c4",
     "1": "neighborhood-8a12559afe136eb8"
   },
+  "lex-neighborhood-upper-e-pop-by": "neighborhood-87bd38d6140eb340",
   "lex-neighborhood-upper-e-step-in": {
     "0": "neighborhood-a7e79ab09c99c8a3",
     "1": "neighborhood-c380149d657b6d25"
@@ -1824,6 +2023,8 @@ export default {
   },
   "lex-neighborhood-upper-e-tuck-away": "neighborhood-1e5354f367037977",
   "lex-neighborhood-upper-v-backlash": "neighborhood-1856bced25098144",
+  "lex-neighborhood-upper-v-busybody": "neighborhood-fd5956beb02e5651",
+  "lex-neighborhood-upper-v-hedge": "neighborhood-1b765f42b2f49082",
   "lex-neighborhood-upper-v-scandal": "neighborhood-a78731c5dc2eba71",
   "lex-neighborhood-upper-v-stomp": "neighborhood-ce7dcdeeda458469",
   "lex-neighborhood-upper-v-unwritten": "neighborhood-2f6ac172c66ba5d8",
@@ -1844,44 +2045,78 @@ export default {
   "lex-opinions-advanced-e-a-matter-of-degree": "opinions-d6f5689f534d4bca",
   "lex-opinions-advanced-e-a-stroke-of-genius": "opinions-e46d1eb55037a8f2",
   "lex-opinions-advanced-e-as-such": "opinions-05cdb190699cea72",
+  "lex-opinions-advanced-e-beats-me": "opinions-3fcd527a8d470e87",
   "lex-opinions-advanced-e-break-the-tie": {
     "0": "opinions-662af4e565431ca8",
     "1": "opinions-4d9d1be0c79c580c"
   },
   "lex-opinions-advanced-e-by-the-looks-of-it": "opinions-0372d1f5d7fd3eef",
+  "lex-opinions-advanced-e-cast-doubt-on": "opinions-42f21e07a076ea1c",
+  "lex-opinions-advanced-e-come-off-as": "opinions-a5027ba79030cf94",
+  "lex-opinions-advanced-e-double-down-on": "opinions-957cd16a9c98fe33",
+  "lex-opinions-advanced-e-fall-in-line": "opinions-b2eb994c4f320c23",
   "lex-opinions-advanced-e-gamble-on": "opinions-e80804ad5c20f62a",
+  "lex-opinions-advanced-e-get-at": "opinions-999c0999078035fa",
   "lex-opinions-advanced-e-hazard-a-guess": "opinions-0e67588358ac3d70",
+  "lex-opinions-advanced-e-hold-firm": "opinions-a66b8ad5eff01b1a",
   "lex-opinions-advanced-e-if-i-may-say-so": "opinions-8246f0c363872ad0",
   "lex-opinions-advanced-e-if-that": {
     "0": "opinions-9d5e078630d04b4a",
     "1": "opinions-4fbfc340e4c14852"
   },
+  "lex-opinions-advanced-e-in-all-fairness": "opinions-86f4bf1af819cb82",
   "lex-opinions-advanced-e-in-and-of-itself": "opinions-a34a2f3c5937ae5a",
   "lex-opinions-advanced-e-in-the-abstract": "opinions-a1bc5468db718cc2",
+  "lex-opinions-advanced-e-make-too-much-of": "opinions-6094512fb4a5b002",
   "lex-opinions-advanced-e-much-as": "opinions-9671445ce60ce856",
+  "lex-opinions-advanced-e-not-by-a-long-shot": "opinions-ac97bb56bb6d23d2",
+  "lex-opinions-advanced-e-nothing-short-of": "opinions-4fa177a3f88cd04d",
+  "lex-opinions-advanced-e-on-the-flip-side": "opinions-e5233d5e9e1d6de6",
+  "lex-opinions-advanced-e-run-counter-to": "opinions-2ee4136597183b3e",
+  "lex-opinions-advanced-e-smell-fishy": "opinions-db72fb06439afd49",
+  "lex-opinions-advanced-e-stand-to-reason": "opinions-299b42722e10107c",
+  "lex-opinions-advanced-e-that-tracks": "opinions-8a9e9b4e116854b6",
+  "lex-opinions-advanced-e-to-say-the-least": "opinions-f932846c897906f1",
   "lex-opinions-advanced-e-unless-im-mistaken": "opinions-97b24c0f66d62254",
+  "lex-opinions-advanced-e-wave-something-away": "opinions-aa165e861bf3da8d",
   "lex-opinions-advanced-e-win-out": {
     "0": "opinions-9629b75afc91659d",
     "1": "opinions-96c2da44dc43d647"
   },
+  "lex-opinions-advanced-v-appalling": "opinions-c6658d30a185ef01",
+  "lex-opinions-advanced-v-brutal": "opinions-93d8677ad464a8fe",
   "lex-opinions-advanced-v-certainty": "opinions-84d8ccb5694661b0",
+  "lex-opinions-advanced-v-confrontational": "opinions-b2ed765cd5bdfa4f",
   "lex-opinions-advanced-v-considered": "opinions-1530d1a6bd00269e",
   "lex-opinions-advanced-v-credence": "opinions-00d61234259be285",
+  "lex-opinions-advanced-v-deceiving": "opinions-11b1cfcf291f706b",
   "lex-opinions-advanced-v-decidedly": "opinions-c6a99e47680c5c13",
   "lex-opinions-advanced-v-equate": "opinions-abb49c491fca6bf4",
+  "lex-opinions-advanced-v-fickle": "opinions-b05e1288f9e635f4",
+  "lex-opinions-advanced-v-glaring": "opinions-59e2371a0ffe2825",
+  "lex-opinions-advanced-v-grim": "opinions-1288c414ca4d73e1",
+  "lex-opinions-advanced-v-hypocritical": "opinions-362fdb14800b1827",
+  "lex-opinions-advanced-v-indicative": "opinions-b06ff41a24775f32",
+  "lex-opinions-advanced-v-inherently": "opinions-954bb30dac1f0657",
   "lex-opinions-advanced-v-irrefutable": "opinions-5fba03677c32d784",
+  "lex-opinions-advanced-v-laughable": "opinions-6772ed3b4afabf08",
   "lex-opinions-advanced-v-marginally": "opinions-d489ba011164307d",
+  "lex-opinions-advanced-v-pessimistic": "opinions-c187f7a375e5c96d",
   "lex-opinions-advanced-v-remotely": {
     "0": "opinions-2661932fc4eb588f",
     "1": "opinions-1bd456ba148b9bb0"
   },
+  "lex-opinions-advanced-v-scoff": "opinions-dc268e7ee3fd6f4b",
+  "lex-opinions-advanced-v-speculate": "opinions-a6d00232eaa6695f",
   "lex-opinions-advanced-v-telling": "opinions-9b9e4f6d4443a925",
   "lex-opinions-advanced-v-tenuous": "opinions-cd1be9e7b16c2e67",
   "lex-opinions-advanced-v-thorny": {
     "0": "opinions-8e725bc7881cc6af",
     "1": "opinions-49f28ea820a485f8"
   },
+  "lex-opinions-advanced-v-troubling": "opinions-0773cd21f6d39b3e",
   "lex-opinions-advanced-v-undeniably": "opinions-0ec5fbe41046ccf7",
+  "lex-opinions-advanced-v-wildly": "opinions-f4c179fee1488f73",
   "lex-opinions-intermediate-e-maybe-so": "opinions-502adb386f00a44d",
   "lex-opinions-intermediate-e-on-the-other-hand": "opinions-939f9ce078ed6454",
   "lex-opinions-intermediate-e-quite-the-opposite": "opinions-e6ffe9ef9f1c44e0",
@@ -1928,6 +2163,7 @@ export default {
   },
   "lex-opinions-upper-v-borderline": "opinions-b7778b31be5f4b8c",
   "lex-opinions-upper-v-chiefly": "opinions-fb8e1171202499ae",
+  "lex-opinions-upper-v-cynical": "opinions-22ab56885b83fb33",
   "lex-opinions-upper-v-divided": "opinions-819a33a9277e373e",
   "lex-opinions-upper-v-downside": {
     "0": "opinions-932c55287c711f9b",
@@ -1959,10 +2195,13 @@ export default {
     "0": "opinions-0209a8b2aae0326c",
     "1": "opinions-0843a3b3bb138280"
   },
+  "lex-outdoors-upper-e-a-lone-wolf": "outdoors-9ffc49a7639c9a5a",
   "lex-outdoors-upper-e-no-joke": {
     "0": "outdoors-ced7efa1f117d0f6",
     "1": "outdoors-943455d89d79511f"
   },
+  "lex-pets-upper-v-mourn": "pets-fa1f1d2a284c35f5",
+  "lex-pets-upper-v-softie": "pets-ffba70b0652dd6cf",
   "lex-phone-advanced-v-tinny": {
     "0": "phone-2e8a021cab7324d9",
     "1": "phone-19cbc705f3c8310c"
@@ -2078,6 +2317,8 @@ export default {
   "lex-photos-upper-c-would-you-prefer-not-to-be-in-the-picture": "photos-911cd470d69c6ba7",
   "lex-photos-upper-c-would-you-take-one-in-both-directions": "photos-6b8f80a9a2a73f96",
   "lex-photos-upper-c-you-can-take-it-but-please-keep-it-off-the-group-page": "photos-328cab4802c42f42",
+  "lex-photos-upper-e-scout-something-out": "photos-4f7131fed101164e",
+  "lex-photos-upper-v-vain": "photos-b1072c40ff5552b3",
   "lex-plans-advanced-e-a-coin-toss": "plans-10ed300888ec4076",
   "lex-plans-advanced-e-a-fly-in-the-ointment": "plans-d692a4cfdd2089c0",
   "lex-plans-advanced-e-at-a-push": {
@@ -2119,6 +2360,13 @@ export default {
   "lex-plans-intermediate-e-the-trouble-is": "plans-3b100eb7a99ffe7c",
   "lex-plans-intermediate-v-letdown": "plans-0f02849e5c901fdf",
   "lex-plans-upper-e-a-deals-a-deal": "plans-da3f27df777e2a10",
+  "lex-plans-upper-e-a-matter-of-time": "plans-fc465f862713f485",
+  "lex-plans-upper-e-a-night-on-the-town": "plans-1bccfadfd9c0973f",
+  "lex-plans-upper-e-a-party-pooper": "plans-960b128f319a2d36",
+  "lex-plans-upper-e-a-time-crunch": "plans-b58f183d13db72f1",
+  "lex-plans-upper-e-a-ways-off": "plans-142e5f20fd28756e",
+  "lex-plans-upper-e-any-minute-now": "plans-e59329660e9f148b",
+  "lex-plans-upper-e-ask-someone-along": "plans-8687fa599db677f5",
   "lex-plans-upper-e-at-best": "plans-67a992fc80a88eb9",
   "lex-plans-upper-e-back-out": {
     "0": "plans-1c46703bfee25470",
@@ -2130,13 +2378,21 @@ export default {
     "0": "plans-f9c4a200e9419e35",
     "1": "plans-56e391fe9f4e68b8"
   },
+  "lex-plans-upper-e-before-long": "plans-fedd9b9c0e882963",
   "lex-plans-upper-e-beg-off": "plans-a868be14955fc5ea",
+  "lex-plans-upper-e-book-up": "plans-efc397ae7ae6c2b9",
+  "lex-plans-upper-e-bump-back": "plans-4bb7918ab31ed181",
+  "lex-plans-upper-e-day-in-and-day-out": "plans-0a9f7fec87b475d4",
+  "lex-plans-upper-e-every-so-often": "plans-e07590afc9ccbac7",
   "lex-plans-upper-e-first-dibs-on-something": "plans-dfeec607bdbbf2c1",
   "lex-plans-upper-e-fly-solo": {
     "0": "plans-2c330ebfb60c5f6b",
     "1": "plans-93d3083faafd6238"
   },
+  "lex-plans-upper-e-grab-a-bite": "plans-4e383a3f78249045",
   "lex-plans-upper-e-hedge-your-bets": "plans-af36bff08ae3e980",
+  "lex-plans-upper-e-in-due-course": "plans-cf2de602f0cdb59f",
+  "lex-plans-upper-e-lose-track-of-time": "plans-a0c6d73da4a6f73e",
   "lex-plans-upper-e-off-the-table": {
     "0": "plans-4ed84526aea9517a",
     "1": "plans-673f763e7e4f4371"
@@ -2149,6 +2405,7 @@ export default {
     "0": "plans-136e975f2ce6b2bb",
     "1": "plans-e579d97fade924ad"
   },
+  "lex-plans-upper-e-run-long": "plans-10c73732ab0485fa",
   "lex-plans-upper-e-shake-a-leg": "plans-9016f2be3a38a090",
   "lex-plans-upper-e-shoehorn-something-in": "plans-4340af29cf445b2e",
   "lex-plans-upper-e-shoot-for-something": "plans-a745f629963c64ab",
@@ -2156,7 +2413,9 @@ export default {
     "0": "plans-5c91c54ff777d934",
     "1": "plans-f8cba6e845bffe7a"
   },
+  "lex-plans-upper-e-sneak-up-on": "plans-0f29b03f10ace7a7",
   "lex-plans-upper-e-take-a-pass": "plans-a4453828a783125b",
+  "lex-plans-upper-e-wait-around": "plans-0d606c5675834ce1",
   "lex-plans-upper-e-worth-a-shot": {
     "0": "plans-819352ec0bc1c7ff",
     "1": "plans-039e8803ed5e62ef"
@@ -2175,6 +2434,9 @@ export default {
     "0": "plans-51efcf7d7e5cc1d3",
     "1": "plans-1a3d43da1f803660"
   },
+  "lex-plans-upper-v-hurried": "plans-f6edb6c603c95f26",
+  "lex-plans-upper-v-increasingly": "plans-18c70907aa8e23ac",
+  "lex-plans-upper-v-midway": "plans-03bdb2b1c74d28ac",
   "lex-plans-upper-v-mindless": {
     "0": "plans-869c38972cf96395",
     "1": "plans-06b59e2425f11de5"
@@ -2184,6 +2446,9 @@ export default {
   "lex-plans-upper-v-rethink": "plans-fc85dfa2dd6e99bf",
   "lex-plans-upper-v-sacrifice": "plans-e829400739a21863",
   "lex-plans-upper-v-settled": "plans-21d547746eabda69",
+  "lex-plans-upper-v-swift": "plans-2ebd93e06d37888f",
+  "lex-plans-upper-v-tardy": "plans-068d0eabd74a67a7",
+  "lex-plans-upper-v-untimely": "plans-f404090a9b610722",
   "lex-pools-advanced-c-are-those-arrows-for-both-lanes-or-just-this-one": "pools-828d15a9fb53d9de",
   "lex-pools-advanced-c-can-i-meet-my-child-on-the-pool-deck-when-the-lesson-finishes": "pools-4ce3201d740f87f0",
   "lex-pools-advanced-c-can-we-arrange-for-the-pool-lift-to-be-ready-when-i-arrive": "pools-beb1c5226e184626",
@@ -2375,6 +2640,7 @@ export default {
   "lex-rehearsals-advanced-c-what-should-the-audience-hear-as-the-main-idea-here": "rehearsals-ecc86507e6f3893b",
   "lex-rehearsals-advanced-c-what-would-help-you-hear-yourself-without-turning-everything-up": "rehearsals-3fed339ac252247e",
   "lex-rehearsals-advanced-c-would-a-smaller-gesture-keep-the-tempo-clearer": "rehearsals-0356361c3eddefa4",
+  "lex-rehearsals-advanced-e-hog-the-spotlight": "rehearsals-a41e644121552b35",
   "lex-rehearsals-beginner-c-can-i-sing-the-low-part": "rehearsals-0a0c21dd2a8c58a6",
   "lex-rehearsals-beginner-c-can-we-sit-down-to-sing": "rehearsals-4f64d496ed6d1ff2",
   "lex-rehearsals-beginner-c-can-you-hear-the-drum": "rehearsals-f60bb2a74ed2ba43",
@@ -2424,6 +2690,7 @@ export default {
   "lex-rehearsals-upper-c-that-was-a-stronger-entrance-from-the-back-row": "rehearsals-05e302e35d4d243d",
   "lex-rehearsals-upper-c-the-lights-are-blocking-my-view-of-your-hands": "rehearsals-6cf48cabd4cb8e0f",
   "lex-rehearsals-upper-c-we-can-move-the-stand-so-you-wont-have-to-turn-away": "rehearsals-2dcba91479f249c0",
+  "lex-rehearsals-upper-v-crushed": "rehearsals-157ec5edfba6d301",
   "lex-rehearsals-upper-v-debut": "rehearsals-15b60e8f2f8c205a",
   "lex-salons-advanced-c-can-i-come-back-if-it-still-falls-into-my-eyes": "salons-8d81a8a2b1d1fde1",
   "lex-salons-advanced-c-can-we-agree-on-the-length-before-you-wet-it": "salons-7cb709cad83fed3e",
@@ -2536,6 +2803,7 @@ export default {
   "lex-secondhand-advanced-c-the-price-reflects-the-missing-drawer-even-if-you-dont-need-it": "secondhand-c40d6bcc07de7b9e",
   "lex-secondhand-advanced-c-would-seeing-the-two-side-by-side-help-you-choose": "secondhand-ecb8280f23c4f26a",
   "lex-secondhand-advanced-c-would-the-repair-receipt-settle-the-question-for-you": "secondhand-5c72e9ad6036d8f2",
+  "lex-secondhand-advanced-e-bid-something-up": "secondhand-55a31eafa3079ee4",
   "lex-secondhand-advanced-e-pennies-on-the-dollar": {
     "0": "secondhand-8153324852f80f79",
     "1": "secondhand-b7c826bcd38393dd"
@@ -2590,6 +2858,7 @@ export default {
   "lex-secondhand-upper-c-would-you-mind-measuring-across-the-shoulders": "secondhand-d7c7fffd91a056f8",
   "lex-secondhand-upper-c-would-you-take-a-little-less-if-i-collect-both-today": "secondhand-b51b68ef5a8eafee",
   "lex-secondhand-upper-v-bid": "secondhand-46ce617ec7090c14",
+  "lex-secondhand-upper-v-priceless": "secondhand-86a44e39897871b2",
   "lex-secondhand-upper-v-untrustworthy": "secondhand-4e30ef6572e83fa8",
   "lex-services-advanced-e-a-clean-bill-of-health": "services-37d3494dab799c43",
   "lex-services-advanced-e-back-away-from-something": "services-9a00d771735fdb44",
@@ -2599,6 +2868,7 @@ export default {
     "0": "services-c39f1a4cf379c4f5",
     "1": "services-532858e301516762"
   },
+  "lex-services-advanced-e-cut-a-check": "services-0d2173b90f8482ab",
   "lex-services-advanced-e-die-away": "services-34ee5b236e5a4ec3",
   "lex-services-advanced-e-done-and-dusted": {
     "0": "services-3d9b0a0a695086eb",
@@ -2629,6 +2899,7 @@ export default {
   "lex-services-advanced-v-groundless": "services-875dd1ba84d2f6ed",
   "lex-services-advanced-v-imbalance": "services-e78797a17e2c7eb3",
   "lex-services-advanced-v-intervention": "services-d6a003a87b4f517b",
+  "lex-services-advanced-v-notarized": "services-dc875edd127fe8b0",
   "lex-services-advanced-v-notary": "services-0b6bb5da3a1eff2f",
   "lex-services-advanced-v-onset": "services-cb62bc71ee9134b0",
   "lex-services-advanced-v-particulars": "services-38c72ac1a12c15d1",
@@ -2638,9 +2909,11 @@ export default {
     "1": "services-dc2dd24602b70f9a"
   },
   "lex-services-upper-e-chase-something-down": "services-e3d8a7fd0b4a2482",
+  "lex-services-upper-e-come-cheap": "services-2fe5d06628bc776c",
   "lex-services-upper-e-hang-tight": "services-ad2a824525e63273",
   "lex-services-upper-e-hunt-something-down": "services-53b7990308f199f2",
   "lex-services-upper-e-kill-time": "services-feba55e66ccb56d8",
+  "lex-services-upper-e-make-a-fuss": "services-cc454399fbde277a",
   "lex-services-upper-e-make-amends": {
     "0": "services-fd62c728f5b3206a",
     "1": "services-8a9934028be9244f"
@@ -2650,6 +2923,7 @@ export default {
     "1": "services-45544ceb0fb815ec"
   },
   "lex-services-upper-e-once-and-for-all": "services-77f9152cee1a1a06",
+  "lex-services-upper-e-pay-out": "services-fb9b5a87ffbe61b7",
   "lex-services-upper-e-plow-through": "services-79ebd53a195a9ec6",
   "lex-services-upper-e-reach-out-to-someone": "services-ed5576aa4a5fda74",
   "lex-services-upper-v-civil": "services-cfd360b7d8dc2dbf",
@@ -2657,6 +2931,7 @@ export default {
   "lex-services-upper-v-compressor": "services-7c4c2f68afb4ad88",
   "lex-services-upper-v-confrontation": "services-1702c546b4cda01d",
   "lex-services-upper-v-exceptional": "services-48006cd07eb473db",
+  "lex-services-upper-v-extras": "services-619a93abef3b11a5",
   "lex-services-upper-v-inspector": "services-19d984d5e063f0de",
   "lex-services-upper-v-mistaken": "services-582426cb5a89b6ff",
   "lex-services-upper-v-modification": "services-d5ef50ce21f769e5",
@@ -2682,8 +2957,10 @@ export default {
     "0": "shopping-aba1f702a2261644",
     "1": "shopping-7703c906a7e6b958"
   },
+  "lex-shopping-advanced-v-liquidation": "shopping-de7093e60e250230",
   "lex-shopping-advanced-v-plummet": "shopping-1b5fbbc6e7aa6a03",
   "lex-shopping-advanced-v-preclude": "shopping-59b599de2d4d0507",
+  "lex-shopping-advanced-v-tariff": "shopping-1bc8b36a65e66eb6",
   "lex-shopping-advanced-v-unconditional": "shopping-dbde899400b0be59",
   "lex-shopping-upper-e-ask-for-the-moon": "shopping-92fb83dd4aa7ed56",
   "lex-shopping-upper-e-call-around": {
@@ -2692,12 +2969,16 @@ export default {
   },
   "lex-shopping-upper-e-cart-something-around": "shopping-5513a5b69c0b9b12",
   "lex-shopping-upper-e-come-off-worse": "shopping-b0a4fc8fee1028b1",
+  "lex-shopping-upper-e-cut-in-line": "shopping-1e0382f1ee52a494",
   "lex-shopping-upper-e-daylight-robbery": "shopping-14a6074f01d8fc48",
   "lex-shopping-upper-e-drive-something-down": "shopping-23b327e0abb9c026",
+  "lex-shopping-upper-e-get-a-jump-on-something": "shopping-a29e2cbd0f4f7a4e",
   "lex-shopping-upper-e-lose-out": {
     "0": "shopping-a9587724c1b581d8",
     "1": "shopping-946bac40207844f4"
   },
+  "lex-shopping-upper-e-price-something-out": "shopping-2e6bbcdf60a3b744",
+  "lex-shopping-upper-e-ring-something-through": "shopping-cb3f979d32492129",
   "lex-shopping-upper-e-scoop-something-up": "shopping-e0d704d124054b28",
   "lex-shopping-upper-e-strike-out": {
     "0": "shopping-aed04cb39cdd5958",
@@ -2708,8 +2989,11 @@ export default {
     "1": "shopping-a99fa5868a0455a4"
   },
   "lex-shopping-upper-e-up-to-par": "shopping-3ebb91ff3c1b4d45",
+  "lex-shopping-upper-v-boutique": "shopping-b96df61707f0eba3",
   "lex-shopping-upper-v-cloudy": "shopping-d607041548f0f663",
   "lex-shopping-upper-v-competitor": "shopping-69698c8a04865fc9",
+  "lex-shopping-upper-v-craze": "shopping-ca1525888ad3e977",
+  "lex-shopping-upper-v-drugstore": "shopping-90b311756cf6c5b3",
   "lex-shopping-upper-v-enticing": "shopping-26852a8121ff3814",
   "lex-shopping-upper-v-fad": "shopping-e53cb97d8ce21352",
   "lex-shopping-upper-v-freebie": {
@@ -2720,6 +3004,7 @@ export default {
   "lex-shopping-upper-v-inflate": "shopping-bcc3d0853d272319",
   "lex-shopping-upper-v-legit": "shopping-2eed321135caf89e",
   "lex-shopping-upper-v-outrageous": "shopping-487be2c1d066bf12",
+  "lex-shopping-upper-v-posh": "shopping-9006ff09e4bf43ba",
   "lex-shopping-upper-v-reliability": "shopping-18ab09ccf7cae409",
   "lex-shopping-upper-v-resell": "shopping-b7929e179ecb3cad",
   "lex-shopping-upper-v-rust": "shopping-f14ba672a01eee40",
@@ -2742,6 +3027,7 @@ export default {
   },
   "lex-smalltalk-advanced-e-make-of-that-what-you-will": "smalltalk-cfb4640de170a056",
   "lex-smalltalk-advanced-e-move-up-in-the-world": "smalltalk-5304da9280ad7d6a",
+  "lex-smalltalk-advanced-e-peg-someone-as": "smalltalk-2a1a7945246a7a81",
   "lex-smalltalk-advanced-v-downright": "smalltalk-856b2d493e52d9cc",
   "lex-smalltalk-advanced-v-effectively": "smalltalk-7c6e694ea6d8a3ea",
   "lex-smalltalk-advanced-v-impertinent": "smalltalk-40926b8d525b3d08",
@@ -2782,6 +3068,7 @@ export default {
     "0": "smalltalk-0931329f4d396b88",
     "1": "smalltalk-43dfb4a04fe2a196"
   },
+  "lex-smalltalk-upper-e-crack-a-joke": "smalltalk-a9d66aca4cebcc60",
   "lex-smalltalk-upper-e-i-suppose": "smalltalk-b2a245db3d8027bf",
   "lex-smalltalk-upper-e-in-all-seriousness": "smalltalk-81b0962b02c16967",
   "lex-smalltalk-upper-e-in-passing": "smalltalk-65a50a1a9e8fa5c2",
@@ -2834,7 +3121,9 @@ export default {
     "1": "stories-80f530d91d70cd2b"
   },
   "lex-stories-advanced-v-fateful": "stories-454dc60a0ba2835d",
+  "lex-stories-advanced-v-gruesome": "stories-896ce28c6b01019b",
   "lex-stories-advanced-v-mercifully": "stories-ee9f38de00c106ef",
+  "lex-stories-advanced-v-reenact": "stories-e684bf779a4ab62f",
   "lex-stories-advanced-v-riveting": "stories-c0f9f6d07b080646",
   "lex-stories-advanced-v-saga": "stories-38e82ec8f55c36cc",
   "lex-stories-beginner-c-whys-that": "stories-cae8c907f792683a",
@@ -2845,31 +3134,49 @@ export default {
   "lex-stories-intermediate-e-for-context": "stories-ecb1e588c6e801be",
   "lex-stories-intermediate-v-strangely": "stories-ef3f7f686ac35249",
   "lex-stories-upper-c-where-was-i": "stories-0e579091db064bb0",
+  "lex-stories-upper-e-act-something-out": "stories-9448cee43313fb1f",
   "lex-stories-upper-e-be-dying-to": "stories-7e6d79fec70ef96a",
+  "lex-stories-upper-e-break-into-song": "stories-38c2d402ce66c1b6",
   "lex-stories-upper-e-come-out-with-something": "stories-29a0b99e0925914b",
+  "lex-stories-upper-e-double-over": "stories-91ed94c408a72928",
+  "lex-stories-upper-e-drag-something-out": "stories-3fa5d934279aed45",
+  "lex-stories-upper-e-fill-in-the-gaps": "stories-af35d7ca60ebd3fd",
   "lex-stories-upper-e-for-the-life-of-me": "stories-85ff227d638f985f",
+  "lex-stories-upper-e-get-old": "stories-8e8abe492a7644f4",
   "lex-stories-upper-e-go-on": {
     "0": "stories-c4d88fe6394a0c8d",
     "1": "stories-8aa29a0e173b31ed"
   },
   "lex-stories-upper-e-jump-ahead": "stories-750f32de5465d08e",
   "lex-stories-upper-e-lead-off-with-something": "stories-5fb7046b3e0e171e",
+  "lex-stories-upper-e-pull-someone-in": "stories-7a59a67606609a86",
+  "lex-stories-upper-e-scare-the-pants-off-someone": "stories-f9d29b684740428b",
   "lex-stories-upper-e-somewhere-along-the-line": "stories-515c98e4c8211888",
   "lex-stories-upper-e-sum-something-up": "stories-cdcdad4a4ffaadb2",
   "lex-stories-upper-e-to-give-you-an-idea": "stories-f533a6a80db1fab7",
+  "lex-stories-upper-e-to-top-it-off": "stories-7df6c5216a9d2e01",
   "lex-stories-upper-e-turn-out": {
     "0": "stories-7349cc8c28a40014",
     "1": "stories-deca3721f037f39b"
   },
   "lex-stories-upper-e-turn-up": "stories-ffa16092bde2983d",
   "lex-stories-upper-e-wait-for-it": "stories-2b32ab46d93534db",
+  "lex-stories-upper-v-chilling": "stories-ea740504b792e06a",
   "lex-stories-upper-v-cringe": {
     "0": "stories-1494f0c5053cdd72",
     "1": "stories-4501e6cd1ec51fcb"
   },
+  "lex-stories-upper-v-hysterical": "stories-5fef69721f6e4c44",
   "lex-stories-upper-v-incidentally": "stories-eefc66137345a684",
+  "lex-stories-upper-v-suspenseful": "stories-978cbccecd6cab2f",
+  "lex-study-advanced-e-hang-over-someone": "study-8121e47b6ae02665",
+  "lex-study-advanced-e-rough-something-out": "study-bb7529229d247af0",
+  "lex-study-advanced-v-elated": "study-8bd029a496c2db27",
+  "lex-study-advanced-v-plagiarism": "study-8d97af493c622ef9",
+  "lex-study-advanced-v-skewed": "study-ca515f1d95a4febc",
   "lex-study-advanced-v-slog": "study-3a40d048dd9a8e4f",
   "lex-study-upper-e-count-for-something": "study-e7702751ba24dcb1",
+  "lex-study-upper-e-give-up-on-someone": "study-3fe750a55f304469",
   "lex-study-upper-e-kick-yourself": {
     "0": "study-87ab96fcc7663dfa",
     "1": "study-1e8c18a30033633d"
@@ -2882,9 +3189,16 @@ export default {
     "0": "study-259225ec1d110cb5",
     "1": "study-2f71d60b3a73bf7a"
   },
+  "lex-study-upper-e-team-up": "study-3539e34776edac34",
+  "lex-study-upper-v-alumni": "study-0b61c33e98894be5",
   "lex-study-upper-v-blip": "study-8a9c7321e3dc72e1",
+  "lex-study-upper-v-cram": "study-67beecac34e3fe55",
+  "lex-study-upper-v-disciplined": "study-f2459f0e6e4cd717",
+  "lex-study-upper-v-faculty": "study-f2996dc4945b8ce2",
   "lex-study-upper-v-flounder": "study-362d1a0634195575",
   "lex-study-upper-v-guidance": "study-f8e3d4aaf1518950",
+  "lex-study-upper-v-proofread": "study-6ee4c9a999496e35",
+  "lex-study-upper-v-thesis": "study-335b0b3e94f03dc2",
   "lex-study-upper-v-thrive": {
     "0": "study-60636d9f643ba8f9",
     "1": "study-a38fc65be5d08d04"
@@ -2973,6 +3287,7 @@ export default {
   "lex-subscriptions-upper-c-which-email-is-linked-to-the-plan": "subscriptions-8be5aaba8badb07b",
   "lex-subscriptions-upper-c-would-you-stop-the-next-payment": "subscriptions-79ccea2368f01f16",
   "lex-subscriptions-upper-c-youve-answered-my-billing-question": "subscriptions-f7f3270f3ae708ff",
+  "lex-tickets-advanced-v-nab": "tickets-a44ac2cc65a8a0e7",
   "lex-tickets-upper-e-tack-something-on": {
     "0": "tickets-f4ed2b947b910ab9",
     "1": "tickets-8d4ab9b1deee0203"
@@ -3013,6 +3328,7 @@ export default {
     "1": "trains-2ae2d3410c6f0d8c"
   },
   "lex-trains-advanced-e-catch-someone-flat-footed": "trains-69e9ea20441539e5",
+  "lex-trains-advanced-e-cut-it-close": "trains-c309760ecb57b134",
   "lex-trains-advanced-e-leg-it": {
     "0": "trains-2559d946f8d9db5d",
     "1": "trains-ab7fb1fa44181ff7"
@@ -3101,26 +3417,33 @@ export default {
     "0": "transport-4c2084891ddac4d5",
     "1": "transport-230ef4299c99d05e"
   },
+  "lex-transport-upper-e-hop-in": "transport-e741d7b3b671f4c5",
   "lex-transport-upper-e-in-a-jiffy": "transport-983a2cdc53d2ffdb",
   "lex-transport-upper-e-inch-along": {
     "0": "transport-0fc328ff8e361055",
     "1": "transport-68831d1a56e7ef46"
   },
+  "lex-transport-upper-e-on-the-hour": "transport-b908ac729d426b5d",
   "lex-transport-upper-e-pull-away": {
     "0": "transport-42f97781d6ab98af",
     "1": "transport-f4ccd6a2748bc078"
   },
+  "lex-transport-upper-e-pull-up": "transport-a3f7d01bd333d3da",
+  "lex-transport-upper-e-scoot-over": "transport-0c63073b64d222a9",
   "lex-transport-upper-v-cabbie": "transport-6f87e5df6b24270f",
   "lex-transport-upper-v-carsick": {
     "0": "transport-615085e053ad72e3",
     "1": "transport-57c3718a2167f996"
   },
+  "lex-transport-upper-v-cyclist": "transport-76930dc19e023661",
   "lex-transport-upper-v-dire": "transport-e8e47e0d5fedc2ce",
   "lex-transport-upper-v-holdup": {
     "0": "transport-2152eab031914d01",
     "1": "transport-0f4b3910d3201b52"
   },
+  "lex-transport-upper-v-hub": "transport-6e6d7108dd4e60d2",
   "lex-transport-upper-v-impassable": "transport-f1065d8b0fc42bc3",
+  "lex-transport-upper-v-meter": "transport-8ab008cd16170ed6",
   "lex-transport-upper-v-nonexistent": "transport-2cb09ff0feaa4619",
   "lex-transport-upper-v-rammed": "transport-4cc45e5a528ef540",
   "lex-transport-upper-v-swipe": {
@@ -3129,18 +3452,24 @@ export default {
   },
   "lex-transport-upper-v-torrential": "transport-2627ac9bef5fc9d7",
   "lex-transport-upper-v-upstream": "transport-946e31dbc6e51014",
+  "lex-transport-upper-v-whiz": "transport-3910f582b6309bf4",
   "lex-travel-advanced-e-a-saving-grace": {
     "0": "travel-66abfc423d243004",
     "1": "travel-1423ec84e2416551"
   },
+  "lex-travel-advanced-e-cold-comfort": "travel-c5d7d93d4d892e3c",
+  "lex-travel-advanced-e-hightail-it": "travel-8702b85edba44b8d",
   "lex-travel-advanced-e-hunker-down": "travel-7a5cd8d212379d0f",
   "lex-travel-advanced-e-look-someone-up": {
     "0": "travel-eaba66798696ed35",
     "1": "travel-9706e285b29e4dd1"
   },
   "lex-travel-advanced-v-arduous": "travel-fa202c3feed692ae",
+  "lex-travel-advanced-v-crisscross": "travel-1dc78b93802bd0f2",
   "lex-travel-advanced-v-foresight": "travel-626aa8a355e30f81",
   "lex-travel-advanced-v-harrowing": "travel-1db7b0fb614b0a24",
+  "lex-travel-advanced-v-mosey": "travel-c250d86740e2be84",
+  "lex-travel-advanced-v-orient": "travel-8fa291d08c976c99",
   "lex-travel-advanced-v-unscathed": "travel-526608900c8ef46d",
   "lex-travel-intermediate-c-no-such-luck": "travel-28c6c01c6f996dde",
   "lex-travel-intermediate-e-in-the-meantime": "travel-bac868d2853218e6",
@@ -3148,33 +3477,42 @@ export default {
   "lex-travel-upper-e-by-that-stage": "travel-aa7d52dd7bd0a072",
   "lex-travel-upper-e-double-up": "travel-15d0dd93c88a94bf",
   "lex-travel-upper-e-get-your-sea-legs": "travel-3fa84b2479a78cea",
+  "lex-travel-upper-e-go-flat": "travel-8bdd37f38b222cb1",
   "lex-travel-upper-e-pay-the-price": "travel-a1c9fb6e1e58a78a",
   "lex-travel-upper-e-soldier-on": {
     "0": "travel-97b37063a0879ed2",
     "1": "travel-92f14795f0988c6d"
   },
+  "lex-travel-upper-e-straggle-in": "travel-3f9d60d1840f9df1",
   "lex-travel-upper-v-dumbfounded": "travel-8a8751164aadf869",
   "lex-travel-upper-v-hindrance": "travel-31501292017c55f8",
   "lex-travel-upper-v-landslide": "travel-983ffb5fbc3be9af",
+  "lex-travel-upper-v-misery": "travel-774459369834569a",
   "lex-travel-upper-v-mishap": "travel-52f6332cce178cb1",
   "lex-travel-upper-v-terrain": "travel-b6f35ca5d51ee4ee",
   "lex-travel-upper-v-toiletries": "travel-742a4790a93bbb5c",
+  "lex-travel-upper-v-valuables": "travel-96e4df01b46ab278",
   "lex-volunteering-advanced-e-an-unsung-hero": {
     "0": "volunteering-629098b4d6655de9",
     "1": "volunteering-39713e72ea2fcdd9"
   },
+  "lex-volunteering-advanced-e-draft-someone-in": "volunteering-94448abe28657d54",
   "lex-volunteering-advanced-e-fresh-blood": "volunteering-d5199da892fac2ff",
   "lex-volunteering-advanced-e-give-of-yourself": "volunteering-a9dec33ac75a7bae",
   "lex-volunteering-advanced-v-answerable": "volunteering-15b9a48e2d244e7b",
   "lex-volunteering-advanced-v-bolster": "volunteering-f3f32830e09ad008",
+  "lex-volunteering-advanced-v-disillusioned": "volunteering-df07ef08d2677ac0",
   "lex-volunteering-advanced-v-gratifying": "volunteering-987dd287fdc33576",
+  "lex-volunteering-upper-e-divide-and-conquer": "volunteering-d524926cbc6af897",
   "lex-volunteering-upper-e-front-and-center": {
     "0": "volunteering-b3b6a1eba1364a46",
     "1": "volunteering-2d3a7ece332a4983"
   },
+  "lex-volunteering-upper-e-gear-up": "volunteering-263c026549cc01cf",
   "lex-volunteering-upper-e-give-someone-a-shout-out": "volunteering-7ec85921d17b9c49",
   "lex-volunteering-upper-e-keep-the-faith": "volunteering-c6f6a79503430e9a",
   "lex-volunteering-upper-e-step-down": "volunteering-b059118354a4b88f",
+  "lex-volunteering-upper-e-take-the-reins": "volunteering-6adf12ed4566e87c",
   "lex-volunteering-upper-v-charismatic": "volunteering-862de5c1a7c31d50",
   "lex-volunteering-upper-v-fulfilling": "volunteering-fe84301d1b844eda",
   "lex-volunteering-upper-v-humbled": "volunteering-4cfce2203f42267d",
@@ -3210,6 +3548,8 @@ export default {
   "lex-weddings-advanced-c-would-a-private-moment-before-the-ceremony-suit-you-better": "weddings-420615bf234060c2",
   "lex-weddings-advanced-c-would-it-feel-strange-to-ask-someone-else-to-walk-you-in": "weddings-b907f21ff4cd68c0",
   "lex-weddings-advanced-c-would-you-like-us-to-mention-her-by-name": "weddings-6dcd875f0b4b1bbd",
+  "lex-weddings-advanced-e-your-nearest-and-dearest": "weddings-5b86caaf655cf5f0",
+  "lex-weddings-advanced-v-elope": "weddings-079797c6758ac490",
   "lex-weddings-beginner-c-do-these-chairs-go-with-this-table": "weddings-35d5b2bc2b3df524",
   "lex-weddings-beginner-c-i-know-the-groom-from-work": "weddings-6957ebd2d376da24",
   "lex-weddings-beginner-c-ill-keep-your-seat": "weddings-c87894e818caf826",
@@ -3260,6 +3600,8 @@ export default {
   "lex-weddings-upper-c-would-you-mind-using-the-side-entrance-during-the-reading": "weddings-2f9664c612e5cbd3",
   "lex-weddings-upper-c-you-dont-need-to-explain-why-you-cant-come": "weddings-3558addc93615725",
   "lex-weddings-upper-e-come-together": "weddings-37263ccf5fa3ca57",
+  "lex-weddings-upper-v-engaged": "weddings-cc379bf02660aaa9",
+  "lex-weddings-upper-v-teary": "weddings-2c5105662ee0fa29",
   "lex-wellbeing-advanced-e-claw-your-way-back": "wellbeing-1218770303274836",
   "lex-wellbeing-advanced-e-come-unglued": "wellbeing-4f4eb6cfc103bbf7",
   "lex-wellbeing-advanced-e-power-through": "wellbeing-339ad5ece2198bd8",
@@ -3298,6 +3640,7 @@ export default {
     "0": "wellbeing-ec2be209079bcc26",
     "1": "wellbeing-aaf5ce0792e652b7"
   },
+  "lex-wellbeing-upper-e-feel-sorry-for-yourself": "wellbeing-6ecc7fe51f9e8417",
   "lex-wellbeing-upper-e-fight-off": {
     "0": "wellbeing-c6cb739c2e56b4cc",
     "1": "wellbeing-0efa9a37e85d7395"
@@ -3314,6 +3657,7 @@ export default {
     "0": "wellbeing-109ca2abea8a07c4",
     "1": "wellbeing-d8b0410820eb3927"
   },
+  "lex-wellbeing-upper-e-in-a-bad-place": "wellbeing-ce559bc538e9b4c8",
   "lex-wellbeing-upper-e-in-a-rut": "wellbeing-3bc2337b884a701d",
   "lex-wellbeing-upper-e-in-the-pit-of-your-stomach": "wellbeing-a892a65b48cf6841",
   "lex-wellbeing-upper-e-maxed-out": "wellbeing-537ee2137ac19434",
@@ -3364,7 +3708,10 @@ export default {
     "0": "wellbeing-143e2b0bd5b342f4",
     "1": "wellbeing-067a693d25e4e7c7"
   },
+  "lex-wellbeing-upper-v-heartburn": "wellbeing-15b2cab56d36695e",
+  "lex-wellbeing-upper-v-indigestion": "wellbeing-8a7fae2079378fd9",
   "lex-wellbeing-upper-v-livid": "wellbeing-c36aef8100183032",
+  "lex-wellbeing-upper-v-mope": "wellbeing-fe107801a5275c90",
   "lex-wellbeing-upper-v-nagging": "wellbeing-3f0e123d9f3e4868",
   "lex-wellbeing-upper-v-nauseous": "wellbeing-7440d60f43644928",
   "lex-wellbeing-upper-v-peckish": {
@@ -3389,7 +3736,9 @@ export default {
   "lex-wellbeing-upper-v-taxing": "wellbeing-75af2e48f644da97",
   "lex-wellbeing-upper-v-throbbing": "wellbeing-98cc696094c18d84",
   "lex-wellbeing-upper-v-tonic": "wellbeing-056bf66b77944016",
+  "lex-wellbeing-upper-v-workaholic": "wellbeing-59eaaa6e4b67c407",
   "lex-work-advanced-e-a-kick-in-the-teeth": "work-12c2dbdcd9558850",
+  "lex-work-advanced-e-a-power-trip": "work-82eeaf3d1a80b439",
   "lex-work-advanced-e-all-but": "work-050b8c5121c70590",
   "lex-work-advanced-e-at-a-stroke": "work-58b04e72c63d23a8",
   "lex-work-advanced-e-at-full-stretch": "work-bf70bf11bb3de8b5",
@@ -3400,10 +3749,12 @@ export default {
   "lex-work-advanced-e-be-up-against-it": "work-76dca12818860624",
   "lex-work-advanced-e-by-extension": "work-0ccf0973e8ba81aa",
   "lex-work-advanced-e-come-in-for-something": "work-2fb5e908a13e0daf",
+  "lex-work-advanced-e-crank-something-out": "work-9c3397c63e00fb77",
   "lex-work-advanced-e-fight-fire-with-fire": "work-c89053eaeeca4f57",
   "lex-work-advanced-e-foist-something-on-someone": "work-2941528363a19ec6",
   "lex-work-advanced-e-for-practical-purposes": "work-fd32f72effb02d3c",
   "lex-work-advanced-e-give-ground": "work-36051f994007e083",
+  "lex-work-advanced-e-go-to-the-mat": "work-c001a9db8dccb1f6",
   "lex-work-advanced-e-knuckle-under": "work-c9094ac9501b3578",
   "lex-work-advanced-e-let-someone-off-lightly": "work-caa4c7aaea8e3276",
   "lex-work-advanced-e-on-deck": {
@@ -3414,16 +3765,20 @@ export default {
     "0": "work-2d715d3ea75377ef",
     "1": "work-463b695f54d06c94"
   },
+  "lex-work-advanced-e-pass-someone-over": "work-0557757c59ca1ae3",
   "lex-work-advanced-e-per-se": "work-212880cf8358015c",
   "lex-work-advanced-e-run-interference": {
     "0": "work-9fd55232f7573be5",
     "1": "work-a1734aa05e048c16"
   },
+  "lex-work-advanced-e-square-something-away": "work-3a3367747929c937",
   "lex-work-advanced-e-square-with-something": "work-deb8b41b75f6e269",
+  "lex-work-advanced-e-steady-the-ship": "work-c69d22215ce161ca",
   "lex-work-advanced-e-take-point": {
     "0": "work-89c79de8402e6efe",
     "1": "work-9e16e5248198b159"
   },
+  "lex-work-advanced-e-take-the-floor": "work-715bb30d7cbdc0d3",
   "lex-work-advanced-e-take-the-liberty-of": "work-2193fe3e485717da",
   "lex-work-advanced-e-tee-something-up": "work-3579913e0c8cbbd5",
   "lex-work-advanced-e-thread-the-needle": {
@@ -3435,16 +3790,21 @@ export default {
     "1": "work-5d95325fac64190f"
   },
   "lex-work-advanced-e-trade-barbs": "work-9f89502fdd3d7d72",
+  "lex-work-advanced-e-wave-something-through": "work-0fc2f2eed6fc2ad4",
   "lex-work-advanced-v-aggrieved": "work-080bebacdd4bfe58",
   "lex-work-advanced-v-categorically": "work-c7e32f262e957e78",
+  "lex-work-advanced-v-collaborative": "work-6b529be94d9099ab",
   "lex-work-advanced-v-complacent": "work-0d8d636d0eb647ff",
   "lex-work-advanced-v-crunch": "work-d436ad6d4836e295",
+  "lex-work-advanced-v-deputy": "work-a8e69934f5cd7498",
+  "lex-work-advanced-v-documentation": "work-15cbfa468bc32f96",
   "lex-work-advanced-v-extenuating": "work-9cc794490dbf9877",
   "lex-work-advanced-v-fallout": {
     "0": "work-0d4156d9fcfd15d6",
     "1": "work-423169b8fe786d6e"
   },
   "lex-work-advanced-v-flatly": "work-1bbea6056fae1ec9",
+  "lex-work-advanced-v-hinder": "work-ee5053555f5d6827",
   "lex-work-advanced-v-hypothesis": "work-8f8934dbae851fea",
   "lex-work-advanced-v-imperative": "work-ad049aeda175c9df",
   "lex-work-advanced-v-implode": "work-eb887c5379e2ee8e",
@@ -3454,6 +3814,7 @@ export default {
   },
   "lex-work-advanced-v-infallible": "work-ffaab56de820b6eb",
   "lex-work-advanced-v-intangible": "work-66eaf56057f9efb9",
+  "lex-work-advanced-v-metric": "work-aa0bd5db75a6bd76",
   "lex-work-advanced-v-mired": "work-001a12e312b931fd",
   "lex-work-advanced-v-mistrust": "work-080178d46a12ac53",
   "lex-work-advanced-v-ostensibly": "work-80e53a3ac665889f",
@@ -3461,6 +3822,7 @@ export default {
   "lex-work-advanced-v-preemptive": "work-ecc88f5205c80e1c",
   "lex-work-advanced-v-reconvene": "work-5da6ebce8e0deab6",
   "lex-work-advanced-v-refine": "work-e4b6145d0d03d365",
+  "lex-work-advanced-v-seething": "work-c8c71fa8114fbf5a",
   "lex-work-advanced-v-stellar": "work-2bdece5239e66bdf",
   "lex-work-advanced-v-stoic": "work-1dccac86cfed5b30",
   "lex-work-advanced-v-synonymous": "work-f040371a332f96fb",
@@ -3487,6 +3849,7 @@ export default {
     "0": "work-7365d8c5b11aa6ec",
     "1": "work-439d7fb740d59ece"
   },
+  "lex-work-upper-e-head-something-up": "work-59b5055c373eec8c",
   "lex-work-upper-e-i-take-it": "work-89cdda543428c833",
   "lex-work-upper-e-if-i-follow-you": "work-28f2432c56117612",
   "lex-work-upper-e-kick-into-gear": "work-65e994f52c15c765",
@@ -3517,6 +3880,8 @@ export default {
     "1": "work-1dd9f40a4313be21"
   },
   "lex-work-upper-e-press-ahead": "work-3d224b5cae7e9af9",
+  "lex-work-upper-e-push-for-something": "work-4fb47cc2fb741430",
+  "lex-work-upper-e-ramp-something-up": "work-84a036c8fbe70ff0",
   "lex-work-upper-e-rest-assured": "work-07442b1c5453a1c5",
   "lex-work-upper-e-run-over": {
     "0": "work-02e9bd941648991c",
@@ -3536,6 +3901,9 @@ export default {
     "0": "work-4bbb5315b7e2dd25",
     "1": "work-67e3408fc8cff7d9"
   },
+  "lex-work-upper-e-stand-up-for-someone": "work-7f2d8cf021fa36f5",
+  "lex-work-upper-e-suck-up-to-someone": "work-7d888b2108a9314a",
+  "lex-work-upper-e-sync-up": "work-acb7a9a27adb36bb",
   "lex-work-upper-e-take-credit-for": {
     "0": "work-5c8173266779f64e",
     "1": "work-a9bb7616f864e3c3"
@@ -3563,20 +3931,27 @@ export default {
   "lex-work-upper-v-devote": "work-d1caadb580e47fa5",
   "lex-work-upper-v-diligent": "work-abcf7c50e965bc9e",
   "lex-work-upper-v-disengaged": "work-f57ba1c17dafc2bf",
+  "lex-work-upper-v-driven": "work-a7f9c8eb1e305a0f",
+  "lex-work-upper-v-farewell": "work-2cb661b765f183bd",
   "lex-work-upper-v-freelance": "work-a363219cb5e254ec",
   "lex-work-upper-v-frenzy": "work-b3329a9964289ab0",
   "lex-work-upper-v-grueling": "work-e51ad1f067cb456c",
+  "lex-work-upper-v-gutsy": "work-4d07e23da6c6b6a7",
   "lex-work-upper-v-handpicked": "work-9dc157470d65643b",
+  "lex-work-upper-v-intern": "work-becf37e6ca968d04",
   "lex-work-upper-v-juggling": "work-2d2db910b4c17e8e",
   "lex-work-upper-v-kudos": "work-b783af01420baf6a",
   "lex-work-upper-v-mixer": "work-1df0f839a5a1069a",
   "lex-work-upper-v-namely": "work-3bdd68e4e7dca4b1",
   "lex-work-upper-v-norm": "work-0aad0193dc513026",
+  "lex-work-upper-v-output": "work-41d9ba011f20c596",
   "lex-work-upper-v-overlapping": "work-ac78868606352c0c",
   "lex-work-upper-v-overworked": "work-f08cf391a51d1bed",
+  "lex-work-upper-v-peer": "work-2e00fe8b76885113",
   "lex-work-upper-v-radical": "work-291f02622e5c513a",
   "lex-work-upper-v-reassign": "work-20366800273d52fe",
   "lex-work-upper-v-regrettable": "work-e76f776ae3f63bd7",
+  "lex-work-upper-v-reorganize": "work-7364f7880f6e42e4",
   "lex-work-upper-v-resourcefulness": "work-96e33447f1b2ab60",
   "lex-work-upper-v-shorthanded": {
     "0": "work-8594087bf094c390",

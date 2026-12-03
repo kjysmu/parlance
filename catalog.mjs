@@ -42,6 +42,7 @@ import situationWordbank, {situationVariants} from "./situation-wordbank.mjs?v=1
 import conversationSkills from "./conversation-skills.mjs?v=18";
 import everydayRoleplay from "./everyday-roleplay.mjs?v=19";
 import naturalReplies from "./natural-replies.mjs?v=20";
+import realLifeTalk from "./real-life-talk.mjs?v=23";
 import activeWords from "./active-words.mjs?v=22";
 import everydaySpeaking from "./everyday-speaking.mjs?v=21";
 import {corePack,mergedHeads} from "./core-idioms.mjs?v=12";
@@ -160,11 +161,25 @@ const speakingSituations = {
   spending:["Deciding what to buy","소비와 예산"],
   downtime:["Time off","취미와 여가"]
 };
+const realLifeTopics = {
+  "real-character":["Describing people","성격과 사람 묘사"],
+  "real-feelings":["Emotions and support","감정과 위로"],
+  "real-social":["Relationships","친구·연애·가족"],
+  "real-household":["Around the house","집안일과 이웃"],
+  "real-eating":["Food and hosting","음식과 손님맞이"],
+  "real-transit":["Getting around","여행과 이동"],
+  "real-teamwork":["Working together","직장과 협업"],
+  "real-money":["Shopping and money","소비와 돈"],
+  "real-stories":["Stories and hobbies","이야기와 취미"],
+  "real-judgment":["Expressing an opinion","의견과 판단"],
+  "real-timing":["Timing and plans","시간과 일정"]
+};
 export const conversationSets = {
+  "real-life-talk":realLifeTopics,
   "everyday-speaking":speakingSituations,
   "natural-replies":replySituations, "everyday-roleplay":roleplayScenes, "conversation-skills":conversationMoves
 };
-export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations,...speakingSituations};
+export const conversationGoals = {...conversationMoves,...roleplayScenes,...replySituations,...speakingSituations,...realLifeTopics};
 export const hasDialoguePair = q => Boolean(q.samples?.[0]?.dialogue && q.samples[1]?.dialogue);
 export const wordFormats = {
   definition: ["English definitions", "영어 뜻 고르기"],
@@ -289,6 +304,8 @@ const situationEntries = parsePack(situationWordbank);
 const conversationEntries = parsePack(conversationSkills,"move");
 const roleplayEntries = parsePack(everydayRoleplay,"move");
 const replyEntries = parsePack(naturalReplies,"move");
+const realEntries = parsePack(realLifeTalk,"move");
+export const realTalkIds = new Set(realEntries.map(q=>q.id));
 const activeEntries = parsePack(activeWords,"move");
 export const activeWordIds = new Set(activeEntries.map(q => q.id));
 const speakingEntries = [...parsePack(everydaySpeaking,"move"),...activeEntries];
@@ -298,7 +315,7 @@ export const roleplayIds = new Set(roleplayEntries.map(q => q.id));
 export const conversationSkillIds = new Set(conversationEntries.map(q => q.id));
 export const everydaySituationIds = new Set(situationEntries.map(q => q.id));
 export const situationDecks = Object.fromEntries(Object.keys(situations).map(id => [id,situationEntries.filter(q => q.situation === id).map(q => q.id)]));
-const recentEntries = [...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries,...speakingEntries];
+const recentEntries = [...additions,...thisUpdate,...newArrivals,...advancedUpdate,...situationEntries,...conversationEntries,...roleplayEntries,...replyEntries,...speakingEntries,...realEntries];
 const packed = [...originalPacks.flatMap(source => parsePack(source)),...latest,...essentials,...core,...recentEntries];
 export const advancedUpdateIds = new Set(advancedUpdate.map(q => q.id));
 export const newArrivalIds = new Set(newArrivals.map(q => q.id));

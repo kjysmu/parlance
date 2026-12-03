@@ -49,7 +49,7 @@
 .conversation-goals h2 { margin: 0 0 .55rem; font: 650 1.1rem/1.35 var(--sans); }
 .conversation-goals .chips { gap: .4rem; }
 .conversation-goals .choice-chip { min-height: 38px; }
-.collection-practice .reply-shortcut { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; }
+.collection-practice :is(.reply-shortcut,.shadow-shortcut) { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; }
 .paired-controls {
   grid-column: 1 / -1;
   margin-top: .5rem;
@@ -270,7 +270,7 @@
   .phrasebook .collection-practice > #collection-controls { grid-column: 1 / -1; grid-row: 2; }
   .phrasebook-start { grid-column: 2; grid-row: 1; margin-top: 0; }
   .phrasebook-start .mode-start { padding-inline: .7rem; }
-  .collection-practice .reply-shortcut { grid-column: 1 / -1; justify-self: start; }
+  .collection-practice :is(.reply-shortcut,.shadow-shortcut) { grid-column: 1 / -1; justify-self: start; }
   .phrasebook-disclosure { min-height: 39px; }
   .phrasebook-filter-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding-bottom: .4rem; }
   .phrasebook-filter-more { grid-column: 1 / -1; }

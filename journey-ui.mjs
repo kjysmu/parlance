@@ -1,6 +1,6 @@
-import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=22";
-import { questionFor } from "./exercises.mjs?v=22";
-import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=22";
+import { entryTypes, levels, modes, skillKorean, topics } from "./catalog.mjs?v=23";
+import { questionFor } from "./exercises.mjs?v=23";
+import { dailyGoal, examFocus, examResult } from "./journey.mjs?v=23";
 import { icon } from "./icons.mjs?v=15";
 
 function journeyViews({t,esc,date}) {
@@ -51,13 +51,13 @@ function journeyViews({t,esc,date}) {
     const item = a.deck[a.index], q = questionFor(item), typed = item.form === "recall", length = a.deck.length;
     const focused = a.kind === "checkpoint", last = a.index + 1 === length;
     const scene = item.form === "meaning" ? `${esc(q.before)}<mark>${esc(q.surface)}</mark>${esc(q.after)}` : esc(q.scene);
-    const prompt = audio || `<div class="situation"><span class="eyebrow">${t(...levels[q.level])} · ${t(...topics[q.topic].slice(0,2))}</span>
+    const prompt = audio || `<div class="situation"><span class="eyebrow">${item.form==="nuance"?t("Meaning and tone","의미와 말투"):t(...levels[q.level])+" · "+t(...topics[q.topic].slice(0,2))}</span>
       <p class="scene" lang="${item.form === "ko-en" ? "ko" : "en"}">${scene}</p>${typed ? `<p class="meaning-cue">${esc(q.meaning)}<span class="ko-text" lang="ko">${esc(q.ko.term)}</span></p>` : ""}</div>`;
     const options = typed ? `<label for="written-answer" class="writing-label">${t("Your English answer","내 영어 답")}</label><input id="written-answer" class="written-answer" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(a.draft)}">` :
       `<div class="options">${item.order.map((choice,i) => `<label class="option"><input type="radio" name="choice" value="${choice}" ${a.selected === choice ? "checked" : ""}><span class="option-letter">${"ABCD"[i]}</span><span class="option-text" lang="${item.form === "en-ko" || audio ? "ko" : "en"}">${esc(q.options[choice])}</span></label>`).join("")}</div>`;
     return `<div class="study-shell" data-session="${esc(a.id)}" data-index="${a.index}">
-      <div class="study-top"><span class="eyebrow">${icon("list",17)}${focused ? t("Skill check","영역 점검") : t("Proficiency exam","영어 실력 시험")}</span><a class="pause-link" href="${focused ? "#goals/"+esc(a.sourceId) : "#exam"}">${icon("pause",15)}${t("Pause check","점검 잠시 멈추기")}</a></div>
-      <h1 class="study-title">${esc(title)}</h1><div class="question-position"><span>${t("Question","문제")} <b>${a.index+1}</b> / ${length}</span><span class="type-label ${q.mode}"><span></span>${t(...entryTypes[q.type].badge)}</span></div>
+      <div class="study-top"><span class="eyebrow">${icon("list",17)}${a.kind==="weekly" ? t("Weekly test","주간 실력 테스트") : focused ? t("Skill check","영역 점검") : t("Proficiency exam","영어 실력 시험")}</span><a class="pause-link" href="${a.kind==="weekly" ? "#weekly" : focused ? "#goals/"+esc(a.sourceId) : "#exam"}">${icon("pause",15)}${t("Pause check","점검 잠시 멈추기")}</a></div>
+      <h1 class="study-title">${esc(title)}</h1><div class="question-position"><span>${t("Question","문제")} <b>${a.index+1}</b> / ${length}</span>${item.form==="nuance"?"":`<span class="type-label ${q.mode}"><span></span>${t(...entryTypes[q.type].badge)}</span>`}</div>
       <progress class="long-progress" value="${a.index}" max="${length}" aria-label="${t("Assessment progress","점검 진행률")}"></progress>
       <section class="question-panel">${prompt}<fieldset class="answer-set" ${audio && !a.listenVia?.[a.index] ? "disabled" : ""}><legend>${esc(t(q.ask,q.ko.ask))}</legend>${options}</fieldset>
       <div class="quiz-actions">${typed ? `<button type="button" class="text-button" data-act="checkpoint-skip">${t("I don’t know","잘 모르겠어요")}</button>` : `<span class="keyboard-note">${t("Answers and explanations appear at the end.","정답과 해설은 점검을 마치면 볼 수 있어요.")}</span>`}

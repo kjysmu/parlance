@@ -1,5 +1,5 @@
 import { icon } from "./icons.mjs?v=15";
-import { listeningLessons, recordedAudio, recordedIds } from "./listening-lessons.mjs?v=22";
+import { listeningLessons, recordedAudio, recordedIds } from "./listening-lessons.mjs?v=23";
 
 const lessonNotes = {
   airports:["Follow a conversation at the gate or the baggage counter.","탑승구와 수하물 창구에서 오가는 대화를 들어 보세요."],
@@ -39,7 +39,7 @@ function listeningViews({t,esc}) {
   function controls(a,q,item,player) {
     const src = recordedAudio(item), available = player.canPlay(src), answered = a.answers[a.index] !== undefined;
     const key = a.id + "/" + a.index, state = player.state(), phase = state.key === key ? state.phase : "idle";
-    const exam = a.kind === "checkpoint";
+    const exam = a.kind === "checkpoint" || a.kind === "weekly";
     const shown = !exam && (a.transcriptIndex === a.index || answered);
     const type = q.lines.length === 2 ? t("Two-speaker conversation","두 사람의 대화") : item.form === "listen-word" ? t("Word or expression","단어 또는 표현") : t("Spoken sentence","영어 문장");
     return `<div class="listening-prompt" data-listening-key="${esc(key)}">

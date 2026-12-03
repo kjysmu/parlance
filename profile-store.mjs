@@ -10,12 +10,14 @@ const isObject = value => value !== null && typeof value === "object" && !Array.
 const isSession = key => key.startsWith("attempt.") || key.startsWith("flash.");
 const deckKey = key => key.startsWith("attempt.") ? "deck." + key.slice(8) : "flashdeck." + key.slice(6);
 const isRecordKey = key => typeof key === "string" && key.length <= 500 &&
-  (/^(attempt|flash|saved)\.[\w.+-]+$/.test(key) || ["preferences","activity.practice","activity.library","dialogueCue","library.beforeTone"].includes(key));
+  (/^(attempt|flash|saved|coach)\.[\w.+-]+$/.test(key) || ["preferences","activity.practice","activity.library","dialogueCue","library.beforeTone"].includes(key));
 
 function validRecord(record) {
   if (!record || !isRecordKey(record.key) || !Number.isSafeInteger(record.t) || record.t < 0 || typeof record.w !== "string") return false;
   const {key,value,deck} = record;
   if (key.startsWith("saved.") || key === "dialogueCue") return typeof value === "boolean";
+  if (key.startsWith("coach.")) return value===null || (isObject(value) && Number.isFinite(value.time) &&
+    typeof value.original==="string" && typeof value.revision==="string" && typeof value.reason==="string");
   if (key === "preferences") return isObject(value);
   if (key === "library.beforeTone") return Array.isArray(value);
   if (key.startsWith("activity.")) return ["quiz","cards","speaking"].includes(value);

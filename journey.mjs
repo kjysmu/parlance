@@ -1,5 +1,5 @@
-import { byId, levels, lexicon, modes } from "./catalog.mjs?v=22";
-import { makeItem, shuffle } from "./exercises.mjs?v=22";
+import { byId, levels, lexicon, modes } from "./catalog.mjs?v=23";
+import { makeItem, shuffle } from "./exercises.mjs?v=23";
 
 export const dailyGoal = 5;
 const bands = Object.keys(levels), skills = Object.keys(modes);
@@ -25,7 +25,7 @@ export function assessmentPicker(entries,previous,random) {
   };
 }
 
-export const isAssessment = kind => kind === "exam" || kind === "checkpoint";
+export const isAssessment = kind => kind === "exam" || kind === "checkpoint" || kind === "weekly";
 
 export function buildExam(previous = [], random = Math.random) {
   const pick = assessmentPicker(lexicon.filter(q => q.mode !== "conversation" || q.dialogue),previous,random);
